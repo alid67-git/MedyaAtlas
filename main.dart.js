@@ -458,7 +458,7 @@ break
 default:s=null}s=A.Y(s,t.N)
 return s},
 bih(){var s=A.dC().b,r=s==null?null:s.canvasKitVariant
-s=A.bly(A.aYe(B.M1,r==null?"auto":r))
+s=A.bly(A.aYe(B.M2,r==null?"auto":r))
 return new A.a9(s,new A.aNB(),A.Z(s).i("a9<1,n>"))},
 bkx(a,b){return b+a},
 a8r(){var s=0,r=A.r(t.m),q,p,o,n
@@ -1333,9 +1333,9 @@ q.toString
 r.setAttribute("aria-live",q)
 return r},
 bik(a){var s=a.a
-if(s.y)return B.a3K
-else if(s.d!==B.M)return B.a3L
-else return B.a3J},
+if(s.y)return B.a3L
+else if(s.d!==B.M)return B.a3M
+else return B.a3K},
 b_q(a,b){var s=new A.at_(A.cu(v.G.document,"input"),new A.rr(a.p3,B.dM),b,a),r=A.uJ(s.c9(0),a)
 s.a!==$&&A.bd()
 s.a=r
@@ -8681,13 +8681,13 @@ case 1:s=B.f0
 break
 case 2:s=B.os
 break}break
-case 1:switch(b.a){case 0:s=B.a3N
+case 1:switch(b.a){case 0:s=B.a3O
 break
 case 1:s=B.f0
 break
-case 2:s=B.a3P
+case 2:s=B.a3Q
 break}break
-case 2:switch(b.a){case 0:s=B.a3O
+case 2:switch(b.a){case 0:s=B.a3P
 break
 case 1:s=B.oq
 break
@@ -9280,7 +9280,7 @@ j=A.ad(m.h(l,"message"))
 i=typeof k=="string"?A.lZ(k,null):A.e8(k)
 h=A.b([],t.fh)
 if(m.a7(l,"errors")&&n.b(m.h(l,"errors"))){n=J.d3(n.a(m.h(l,"errors")),new A.aQY(),t.bk)
-h=A.Y(n,n.$ti.i("aq.E"))}throw A.e(A.aXQ(i,j,h,t.a.a(o)))}case 6:throw A.e(A.aXQ(g,"No error details. HTTP status was: "+g+".",B.Mp,null))
+h=A.Y(n,n.$ti.i("aq.E"))}throw A.e(A.aXQ(i,j,h,t.a.a(o)))}case 6:throw A.e(A.aXQ(g,"No error details. HTTP status was: "+g+".",B.Mq,null))
 case 4:q=a
 s=1
 break
@@ -9690,7 +9690,7 @@ _.e=d
 _.f=e
 _.r=f},
 bb0(a){if(a<0||a>=14)return new A.fd(a,0,"Unknown",!1,!1)
-return B.Mc[a]},
+return B.Md[a]},
 fd:function fd(a,b,c,d,e){var _=this
 _.a=a
 _.b=b
@@ -9982,8 +9982,8 @@ return s},
 aTv(a,b,c){var s,r,q=new A.v3(a,b,c,new A.bA(A.b([],t.G),t.R),new A.eX(A.w(t.M,t.S),t.PD))
 if(b!=null)if(a.gt(a)===b.gt(b)){q.a=b
 q.b=null
-s=b}else{if(a.gt(a)>b.gt(b))q.c=B.a56
-else q.c=B.a55
+s=b}else{if(a.gt(a)>b.gt(b))q.c=B.a57
+else q.c=B.a56
 s=a}else s=a
 s.fp(q.gtK())
 s=q.gM8()
@@ -13732,7 +13732,7 @@ case 4:s=l.a
 s===$&&A.a()
 s=A.bU(s,200)
 r=A.bU(A.add(l,B.qD,B.Lu),24)
-q=A.bU(A.add(l,B.qD,B.Mb),32)
+q=A.bU(A.add(l,B.qD,B.Mc),32)
 p=A.bU(l.a,10)
 o=A.bU(l.a,12)
 l.d===$&&A.a()
@@ -13742,8 +13742,8 @@ break
 case 5:s=l.a
 s===$&&A.a()
 s=A.bU(A.F3(s+240),40)
-r=A.bU(A.add(l,B.qF,B.N_),24)
-q=A.bU(A.add(l,B.qF,B.N0),32)
+r=A.bU(A.add(l,B.qF,B.N0),24)
+q=A.bU(A.add(l,B.qF,B.N1),32)
 p=A.bU(l.a+15,8)
 o=A.bU(l.a+15,12)
 l.d===$&&A.a()
@@ -14277,9 +14277,9 @@ _.Q=l
 _.as=m},
 a04:function a04(){},
 aSd(a,b,c){var s=null
-return new A.DA(B.a43,b,s,s,s,c,B.z,s,!1,s,!0,s,a,s)},
+return new A.DA(B.a44,b,s,s,s,c,B.z,s,!1,s,!0,s,a,s)},
 DB(a,b){var s=null
-return new A.DA(B.a44,b,s,s,s,s,B.z,s,!1,s,!0,s,a,s)},
+return new A.DA(B.a45,b,s,s,s,s,B.z,s,!1,s,!0,s,a,s)},
 bb7(a,b,c,d,e,f){var s,r,q,p,o,n,m,l=null
 A:{s=l
 if(b==null)break A
@@ -15443,7 +15443,7 @@ _.f=a2
 _.$ti=a3},
 TB:function TB(){},
 KA:function KA(){},
-bb_(a,b,c,d){var s=new A.p9(new A.kJ(b,new A.bA(A.b([],t.G),t.R),0),new A.aeT(),new A.aeU(),d,null),r=A.Fb(a,B.a4r,t.X)
+bb_(a,b,c,d){var s=new A.p9(new A.kJ(b,new A.bA(A.b([],t.G),t.R),0),new A.aeT(),new A.aeU(),d,null),r=A.Fb(a,B.a4s,t.X)
 r=r==null?null:r.gl7()
 if(r===!1)return s
 if(b.gaR(0).gkg())r=A.ab(a).ax.k2
@@ -16651,7 +16651,7 @@ bfG(a){if(a===B.De||a===B.nQ)return 14.5
 return 9.5},
 bfI(a,b){if(a===0)return b===1?B.nQ:B.Dd
 if(a===b-1)return B.De
-return B.a53},
+return B.a54},
 bfH(a){var s,r=null,q=a.a.a
 switch(q){case 1:s=A.zu(r,r,r,r).ax.k3===a.k3
 break
@@ -16950,7 +16950,7 @@ if(s==null)s=a.i3.c
 return new A.Tz(a,b,B.nF,b.a,b.b,b.c,b.d,b.e,b.f,s,b.w)},
 bgb(a){var s
 A:{if(B.a9===a||B.A===a||B.aX===a){s=B.eK
-break A}if(B.aQ===a||B.ax===a||B.aR===a){s=B.a3z
+break A}if(B.aQ===a||B.ax===a||B.aR===a){s=B.a3A
 break A}s=null}return s},
 bgc(a,b,c){var s,r
 if(a===b)return a
@@ -22088,7 +22088,7 @@ r.toString
 A.dP(r)
 q=a.h(0,"swipeEdge")
 q.toString
-return new A.pS(s,r,B.LU[A.en(q)])},
+return new A.pS(s,r,B.LV[A.en(q)])},
 HR:function HR(a,b){this.a=a
 this.b=b},
 pS:function pS(a,b,c){this.a=a
@@ -24398,9 +24398,9 @@ if(a.as!==q)return q?-1:1
 return 0},
 baK(a,b){var s=A.Z(b).i("a9<1,et>")
 s=A.Y(new A.a9(b,new A.ae6(),s),s.i("aq.E"))
-return A.ba_(!0,s,a,B.MA,!0,B.Hc,null)},
+return A.ba_(!0,s,a,B.MB,!0,B.Hc,null)},
 aS6(a){var s
-try{a.eB()}catch(s){a.VO()}a.w=B.a3X
+try{a.eB()}catch(s){a.VO()}a.w=B.a3Y
 try{a.bB(A.blu())}catch(s){}},
 baI(a){a.bQ()
 a.bB(A.b3e())},
@@ -24926,7 +24926,7 @@ _.as=!0
 _.at=!1
 _.$ti=d},
 SF(a,b){var s
-if(a.j(0,b))return new A.PO(B.Ml)
+if(a.j(0,b))return new A.PO(B.Mm)
 s=A.b([],t.fJ)
 A.c7()
 a.ll(new A.aib(b,A.aG(t.u),s))
@@ -26378,7 +26378,7 @@ Bc:function Bc(){},
 Fb(a,b,c){var s=A.bP(a,b,t.Fe)
 s=s==null?null:s.Q
 return c.i("eK<0>?").a(s)},
-aZu(a){var s=A.Fb(a,B.a4q,t.X)
+aZu(a){var s=A.Fb(a,B.a4r,t.X)
 return s==null?null:s.gkh()},
 bdZ(a,b,c,d,e,f,g,h,i,j,a0,a1){var s=null,r=A.b([],t.Zt),q=$.a6,p=A.j1(B.bY),o=A.b([],t.wi),n=$.aB(),m=$.a6,l=a1.i("a0<0?>"),k=a1.i("aS<0?>")
 return new A.pV(f,c,d,b,j,i,a,!1,s,a0,s,r,A.aG(t.f9),new A.bJ(s,a1.i("bJ<l0<0>>")),new A.bJ(s,t.B),new A.uc(),s,0,new A.aS(new A.a0(q,a1.i("a0<0?>")),a1.i("aS<0?>")),p,o,g,B.j2,new A.bw(s,n,t.XR),new A.aS(new A.a0(m,l),k),new A.aS(new A.a0(m,l),k),a1.i("pV<0>"))},
@@ -31355,7 +31355,7 @@ var $async$aNV=A.t(function(a,b){if(a===1){o.push(b)
 s=p}for(;;)switch(s){case 0:p=4
 k=t.N
 s=7
-return A.i(A.aV4(A.fJ("https://alid67-git.github.io/MedyaAtlas/version.json"),A.P(["User-Agent","MediaAtlas/1.0.111"],k,k)).pc(0,B.Hl),$async$aNV)
+return A.i(A.aV4(A.fJ("https://alid67-git.github.io/MedyaAtlas/version.json"),A.P(["User-Agent","MediaAtlas/1.0.112"],k,k)).pc(0,B.Hl),$async$aNV)
 case 7:n=b
 if(n.b!==200){q=null
 s=1
@@ -31449,7 +31449,7 @@ aO0(a){var s=0,r=A.r(t.nA),q,p,o
 var $async$aO0=A.t(function(b,c){if(b===1)return A.o(c,r)
 for(;;)switch(s){case 0:p=t.N
 s=3
-return A.i(A.aV4(A.fJ("https://api.github.com/repos/alid67-git/MedyaAtlas/releases/tags/"+a),A.P(["Accept","application/vnd.github+json","User-Agent","MediaAtlas/1.0.111"],p,p)).pc(0,B.pm),$async$aO0)
+return A.i(A.aV4(A.fJ("https://api.github.com/repos/alid67-git/MedyaAtlas/releases/tags/"+a),A.P(["Accept","application/vnd.github+json","User-Agent","MediaAtlas/1.0.112"],p,p)).pc(0,B.pm),$async$aO0)
 case 3:o=c
 if(o.b!==200){q=null
 s=1
@@ -31463,7 +31463,7 @@ var $async$aOj=A.t(function(a,b){if(a===1){o.push(b)
 s=p}for(;;)switch(s){case 0:p=4
 h=t.N
 s=7
-return A.i(A.aV4(A.fJ("https://api.github.com/repos/alid67-git/MedyaAtlas/releases?per_page=15"),A.P(["Accept","application/vnd.github+json","User-Agent","MediaAtlas/1.0.111"],h,h)).pc(0,B.pm),$async$aOj)
+return A.i(A.aV4(A.fJ("https://api.github.com/repos/alid67-git/MedyaAtlas/releases?per_page=15"),A.P(["Accept","application/vnd.github+json","User-Agent","MediaAtlas/1.0.112"],h,h)).pc(0,B.pm),$async$aOj)
 case 7:n=b
 if(n.b!==200){q=null
 s=1
@@ -31931,7 +31931,7 @@ case 3:s=6
 return A.i(new A.RC(p).aGB(0,"nextPageToken,files(id,name,mimeType,size,modifiedTime,imageMediaMetadata)","user",100,o,'(mimeType contains "image/" or mimeType contains "video/") and trashed = false',"drive"),$async$aPH)
 case 6:n=a4
 m=n.a
-if(m==null)m=B.Mn
+if(m==null)m=B.Mo
 l=m.length
 k=0
 for(;k<m.length;m.length===l||(0,A.y)(m),++k){j=m[k]
@@ -31956,7 +31956,7 @@ a=null}a0.push(new A.DM(i,f,"drive/"+h+"/"+i,null,e,b,a,null,new A.aPI(a1,h)))
 if(a0.length>=400)break}o=n.d
 a2.$1("Drive: "+a0.length+" medya\u2026")
 case 4:if(o!=null&&a0.length<400){s=3
-break}case 5:q=new A.ly("Google Drive ("+a1.a+")",a0,B.Mo)
+break}case 5:q=new A.ly("Google Drive ("+a1.a+")",a0,B.Mp)
 s=1
 break
 case 1:return A.p(q,r)}})
@@ -32517,7 +32517,7 @@ aIp:function aIp(){},
 aVk(a,b,c){var s=null
 if(!A.mE(a))return s
 a.toString
-return new A.tz(A.b_g(b,s,new A.yg(a,1,s,B.a3A),!1),new A.aQm(),new A.aQn(),s,c,!0,s)},
+return new A.tz(A.b_g(b,s,new A.yg(a,1,s,B.a3B),!1),new A.aQm(),new A.aQn(),s,c,!0,s)},
 aQm:function aQm(){},
 aQn:function aQn(){},
 a8A(a,b,c){var s=0,r=A.r(t.jI),q,p,o
@@ -32629,7 +32629,7 @@ aVh(a){var s=0,r=A.r(t.y),q,p
 var $async$aVh=A.t(function(b,c){if(b===1)return A.o(c,r)
 for(;;)switch(s){case 0:p=window
 p.toString
-q=B.a3C.aK6(p,a).bT(new A.aQj(),t.y).i0(new A.aQk())
+q=B.a3D.aK6(p,a).bT(new A.aQj(),t.y).i0(new A.aQk())
 s=1
 break
 case 1:return A.p(q,r)}})
@@ -33248,7 +33248,7 @@ q=s.a+"/"+r
 if(q==="application/json")return!0
 if(q==="text/json")return!0
 return B.d.f2(r,"+json")},
-b3g(a,b){return(B.ML[(a^b)&255]^B.f.bP(a,8))>>>0},
+b3g(a,b){return(B.MM[(a^b)&255]^B.f.bP(a,8))>>>0},
 blF(a,b,c,d){var s,r,q,p,o,n=A.w(d,c.i("K<0>"))
 for(s=c.i("E<0>"),r=0;r<1;++r){q=a[r]
 p=b.$1(q)
@@ -33959,7 +33959,7 @@ agY(a){var s=a/100
 return(s<=0.0031308?s*12.92:1.055*Math.pow(s,0.4166666666666667)-0.055)*255},
 aSm(a){var s=Math.pow(Math.abs(a),0.42)
 return A.lN(a)*400*s/(s+27.13)},
-aSn(a){var s=A.aSJ(a,B.MZ),r=A.aSm(s[0]),q=A.aSm(s[1]),p=A.aSm(s[2])
+aSn(a){var s=A.aSJ(a,B.N_),r=A.aSm(s[0]),q=A.aSm(s[1]),p=A.aSm(s[2])
 return Math.atan2((r+q-2*p)/9,(11*r+-12*q+p)/11)},
 bbA(a,b){var s,r,q,p,o,n=B.f.aV(b,4)<=1?0:100,m=(b&1)===0?0:100
 if(b<4){s=(a-n*0.7152-m*0.0722)/0.2126
@@ -33994,7 +33994,7 @@ if(q!==p){if(q<p){o=B.e.dR(A.agY(q)-0.5)
 n=B.e.fe(A.agY(a[r])-0.5)}else{o=B.e.fe(A.agY(q)-0.5)
 n=B.e.dR(A.agY(a[r])-0.5)}for(m=0;m<8;++m)if(Math.abs(n-o)<=1)break
 else{l=B.e.dR((o+n)/2)
-k=B.Nd[l]
+k=B.Ne[l]
 q=c[r]
 j=(k-q)/(a[r]-q)
 q=c[0]
@@ -34963,7 +34963,7 @@ $iT6:1}
 A.aNB.prototype={
 $1(a){var s=A.dC().b
 s=s==null?null:s.canvasKitBaseUrl
-return(s==null?"https://www.gstatic.com/flutter-canvaskit/371f77202a73e8dff57a8b3bff75bca55c090aee/":s)+a},
+return(s==null?"https://www.gstatic.com/flutter-canvaskit/243fd893673d44defeb76ee3f6d310a5f386b419/":s)+a},
 $S:55}
 A.PV.prototype={
 m(){if(this.b)return
@@ -35603,7 +35603,7 @@ zP(){var s=this.as
 s===$&&A.a()
 return s},
 zQ(a,b,c,d){var s,r,q,p
-if(a<0||b<0)return B.My
+if(a<0||b<0)return B.Mz
 s=this.a
 s===$&&A.a()
 s=s.a
@@ -35622,7 +35622,7 @@ l.push(new A.f3(n[0],n[1],n[2],n[3],B.lN[m]))}return l},
 ds(a){var s,r,q=this.a
 q===$&&A.a()
 s=q.a.getGlyphPositionAtCoordinate(a.a,a.b)
-r=B.LW[J.aM(s.affinity.value)]
+r=B.LX[J.aM(s.affinity.value)]
 return new A.av(J.aM(s.pos),r)},
 R9(a){var s=this.a
 s===$&&A.a()
@@ -38313,7 +38313,7 @@ q=s}return q},
 K2(a){var s,r,q=this,p=q.a1a(a),o=q.c
 if(p==o)return
 if(p==null){o.toString
-s=new A.zP(o,B.a3w,B.CM)}else{o=q.a.b.h(0,p)
+s=new A.zP(o,B.a3x,B.CM)}else{o=q.a.b.h(0,p)
 r=o==null?null:o.geC().a
 s=new A.zP(p,B.nz,a!=null&&J.d(a,r)?q.d:B.CM)}q.M6(q.c,!0)
 q.M6(p,!1)
@@ -38365,7 +38365,7 @@ $S:0}
 A.ay7.prototype={
 $1(a){var s=!1
 if(A.dy(a,"KeyboardEvent")){s=a.shiftKey
-if(s==null)s=!1}if(s)this.a.d=B.a3v},
+if(s==null)s=!1}if(s)this.a.d=B.a3w},
 $S:2}
 A.ay8.prototype={
 $1(a){this.a.d=B.CN},
@@ -39447,7 +39447,7 @@ j(a,b){if(b==null)return!1
 if(!(b instanceof A.t3))return!1
 return b.d===this.d&&b.b==this.b&&A.iH(b.c,this.c)},
 gA(a){var s=this,r=s.c
-return A.R(s.d,s.a,s.b,A.bM(r==null?B.Mz:r),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
+return A.R(s.d,s.a,s.b,A.bM(r==null?B.MA:r),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
 $ijC:1}
 A.pd.prototype={
 af8(a,b,c,d){var s=this,r=A.b9C(a,s,"BackendImage",new A.aem(),new A.aen(),t.ay,t.u2)
@@ -41637,14 +41637,14 @@ akO(){var s=this,r=s.r
 if(r==null){r=s.r=new A.OU(s.c)
 r.d=new A.aeK(s)}return r},
 Q3(a){var s,r=this
-if(B.c.n(B.N7,a.type)){s=r.akO()
+if(B.c.n(B.N8,a.type)){s=r.akO()
 s.toString
 s.saCd(r.c.$0().t5(5e5))
 if(r.f!==B.q1){r.f=B.q1
 r.Yi()}}return r.d.a.aae(a)},
 Yi(){var s,r
 for(s=this.w,r=0;r<s.length;++r)s[r].$1(this.f)},
-aad(a){if(B.c.n(B.Mf,a))return this.f===B.ii
+aad(a){if(B.c.n(B.Mg,a))return this.f===B.ii
 return!1}}
 A.aeL.prototype={
 $0(){return new A.by(Date.now(),0,!1)},
@@ -49666,7 +49666,7 @@ if(s==null||s.length<b)s=this.c=new Uint8Array(b)
 return J.dR(B.k.gaD(s),s.byteOffset,b)}}
 A.azx.prototype={
 C(a,b){this.B7(0,b,0,J.bF(b),!1)},
-av(a){this.B7(0,B.Mj,0,0,!0)},
+av(a){this.B7(0,B.Mk,0,0,!0)},
 e7(a,b,c,d){A.dB(b,c,a.length,null,null)
 this.B7(0,a,b,c,d)}}
 A.azj.prototype={
@@ -53777,8 +53777,8 @@ case 1:return A.p(q,r)}})
 return A.q($async$rs,r)},
 auE(a,b,c,d,e,f,g,h){var s,r,q={}
 if(d==null)d=A.w(t.N,t.yp)
-if(g!==B.km)d.l(0,"alt",B.MR)
-else d.l(0,"alt",B.MK)
+if(g!==B.km)d.l(0,"alt",B.MS)
+else d.l(0,"alt",B.ML)
 q.a=null
 s=this.b
 q.b=B.d.n(B.d.b1(a,"/")?q.a=s+B.d.c2(a,1):q.a=s+this.c+a,"?")
@@ -53908,8 +53908,8 @@ m.dW(8)
 return!0}}return!0},
 au3(a){var s,r,q,p
 for(s=!0,r=!0,q=0;q<6;++q){p=a.dW(8)
-if(p!==B.Nc[q])r=!1
-if(p!==B.LO[q])s=!1
+if(p!==B.Nd[q])r=!1
+if(p!==B.LP[q])s=!1
 if(!s&&!r)return-1}return r?0:2},
 au4(d4,d5){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0=this,d1=4294967295,d2=d4.dW(1),d3=((d4.dW(8)<<8|d4.dW(8))<<8|d4.dW(8))>>>0
 d0.c=new Uint8Array(16)
@@ -54611,7 +54611,7 @@ if(r>19)return-1
 q=new Uint8Array(19)
 for(p=0;p<r;++p){o=i.jH(3)
 if(o===-1)return-1
-q[B.MQ[p]]=o}n=A.So(q)
+q[B.MR[p]]=o}n=A.So(q)
 m=h+s
 l=new Uint8Array(m)
 k=J.dR(B.k.gaD(l),0,h)
@@ -54624,11 +54624,11 @@ if(r<0||r>285)return-1
 if(r===256)break
 if(r<256){s.f8(r&255)
 continue}q=r-257
-p=B.MT[q]
-o=m.jH(B.Na[q])
+p=B.MU[q]
+o=m.jH(B.Nb[q])
 n=m.KW(b)
 if(n<0||n>29)return-1
-s.aLd(B.MU[n]+m.jH(B.LB[n]),p+o)}while(s=m.e,s>=8){m.e=s-8
+s.aLd(B.MV[n]+m.jH(B.LB[n]),p+o)}while(s=m.e,s>=8){m.e=s-8
 s=m.glD()
 p=--s.c
 o=s.d
@@ -57481,7 +57481,7 @@ r=A.jN(B.Qf,B.h,r==null?1:r)
 r.toString
 q=p.an(0,q.gt(q))
 if(q==null)q=1
-return A.b05(A.b_5(null,B.z,new A.y1(q,B.LS,new A.dn(B.DD,this.e)),s,1,B.Vt),r)}}
+return A.b05(A.b_5(null,B.z,new A.y1(q,B.LT,new A.dn(B.DD,this.e)),s,1,B.Vt),r)}}
 A.Ns.prototype={
 m(){var s=this,r=s.bW$
 if(r!=null)r.I(0,s.gj6())
@@ -58353,7 +58353,7 @@ gks(){var s=this.c
 return s==null?this.x.c:s},
 gli(){var s=null,r=this.d
 if(r==null){r=this.x.w
-r=new A.aBI(r.a,r.b,B.a54,this.gf5(),s,s,s,s,s,s,s,s,s)}return r},
+r=new A.aBI(r.a,r.b,B.a55,this.gf5(),s,s,s,s,s,s,s,s,s)}return r},
 gmO(){var s=this.e
 return s==null?this.x.d:s},
 glq(){var s=this.f
@@ -59268,7 +59268,7 @@ if(r.at!=null)r.cL("onStart",new A.ag2(r,s))}}r.vY(a)},
 hz(a){var s=this,r=s.dy
 if(r===B.jJ)r=s.dy=B.CZ
 if(s.at!=null&&r===B.jK)s.cL("onStart",new A.ag0(s))},
-qC(a){var s=this,r=s.dy,q=r===B.jK||r===B.a46
+qC(a){var s=this,r=s.dy,q=r===B.jK||r===B.a47
 if(r===B.jJ){s.a2(B.at)
 return}if(q&&s.ch!=null)if(s.ch!=null)s.cL("onEnd",new A.ag1(s))
 s.dy=B.nH},
@@ -61220,7 +61220,7 @@ A.A3.prototype={
 H(){return"_CornerId."+this.b}}
 A.ok.prototype={}
 A.y6.prototype={
-mC(){var s,r,q,p=this,o=A.bjz(B.M8,new A.amc(p,p.b.gbd().M(0,p.a.gbd()))),n=p.a
+mC(){var s,r,q,p=this,o=A.bjz(B.M9,new A.amc(p,p.b.gbd().M(0,p.a.gbd()))),n=p.a
 n.toString
 s=o.a
 r=p.tb(n,s)
@@ -62504,7 +62504,7 @@ break
 case null:case void 0:s.d.$1(!1)
 break}},
 J(a){var s,r,q,p,o,n,m,l,k,j=this,i=null
-switch(0){case 0:s=new A.Rq(new A.Cn(j.c,j.d,i,i,i,i,!1,B.me,i,i,i,!1,i,i,!1,i,B.a3M,i),i)
+switch(0){case 0:s=new A.Rq(new A.Cn(j.c,j.d,i,i,i,i,!1,B.me,i,i,i,!1,i,i,!1,i,B.a3N,i),i)
 break}A.aZ8(a)
 r=j.go
 A:{if(B.qr===r){q=new A.ak(s,j.dy)
@@ -64377,7 +64377,7 @@ o=A.Sr(m,m,m,m,m,m,m,n.z,m,m,n.c,p,q,n.e,m,m,m)
 s=n.fr
 if(s!=null)o=s.br(o)
 if(o.ges()==null)o=o.aB3(o.gdS())
-return new A.LZ(m,o,m,B.a49,!1,n.ax,n.db,n.w,m,m,m,m)}}
+return new A.LZ(m,o,m,B.a4a,!1,n.ax,n.db,n.w,m,m,m,m)}}
 A.LZ.prototype={
 al(){return new A.a4m()}}
 A.a4m.prototype={
@@ -64431,7 +64431,7 @@ gbm(){var s,r=this,q=r.id
 if(q===$){s=A.ab(r.fy)
 r.id!==$&&A.aF()
 q=r.id=s.ax}return q},
-gcn(a){return B.a3B},
+gcn(a){return B.a3C},
 gdS(){return new A.bN(new A.aGq(this),t.b)},
 geR(){return new A.bN(new A.aGr(this),t.b)},
 ger(a){return B.ha},
@@ -65517,7 +65517,7 @@ return s.b}}
 A.kZ.prototype={
 H(){return"_ListTileSlot."+this.b}}
 A.a1g.prototype={
-gSj(){return B.M3},
+gSj(){return B.M4},
 a2i(a){var s,r=this
 switch(a.a){case 0:s=r.d
 break
@@ -65831,7 +65831,7 @@ r.f=s.d},
 $S:0}
 A.Tq.prototype={
 J(a){var s=this.c.R(0,new A.h(0,40.95))
-return A.b_5(A.p4(null,B.Gd,!0),B.J,new A.y1(1,B.MJ,new A.dn(B.DC,B.u)),s,1.25,B.Vu)}}
+return A.b_5(A.p4(null,B.Gd,!0),B.J,new A.y1(1,B.MK,new A.dn(B.DC,B.u)),s,1.25,B.Vu)}}
 A.tW.prototype={
 H(){return"MaterialType."+this.b}}
 A.F_.prototype={
@@ -66227,7 +66227,7 @@ $R:3,
 $S:277}
 A.Up.prototype={
 agl(a){var s=t.Tr
-s=A.Y(new A.a9(B.M7,new A.aoy(a),s),s.i("aq.E"))
+s=A.Y(new A.a9(B.M8,new A.aoy(a),s),s.i("aq.E"))
 return s},
 j(a,b){if(b==null)return!1
 if(this===b)return!0
@@ -66397,7 +66397,7 @@ if(!J.d(s.e,a)&&s.c!=null)s.K(new A.aJk(s,a))},
 sE5(a){var s=this
 if(!J.d(s.f,a)&&s.c!=null)s.K(new A.aJi(s,a))},
 a4D(a){var s,r,q,p=this
-p.sG1(B.a4S)
+p.sG1(B.a4T)
 s=a.a
 if(s!=null)s=a.b===0&&s.j(0,B.h)
 else s=!0
@@ -66413,11 +66413,11 @@ if(s!=null)s.a3k()
 p.sE5(a)
 p.sHH(a)
 return!0},
-a4J(a){this.sG1(B.a4T)
+a4J(a){this.sG1(B.a4U)
 this.a.d.aF4(1-a.b)
 this.sE5(a)},
 a4s(){var s=this
-s.sG1(B.a4U)
+s.sG1(B.a4V)
 s.a.d.ZG(!0)
 s.sE5(null)
 s.sHH(null)},
@@ -66529,7 +66529,7 @@ default:q===$&&A.a()
 r=q.a
 r=o.at=new A.h(q.b.an(0,r.gt(r)).a,o.BC(A.bP(a,B.D4,t.w).w.a.b))
 break}q=o.e.an(0,o.r.gt(0))
-p=A.bP(a,B.a4o,t.w).w.go
+p=A.bP(a,B.a4p,t.w).w.go
 return A.bfX(A.b05(A.aSQ(A.aba(p==null?A.hA(o.d.an(0,n.gt(0))):p,b),q),r),s)},
 $S:286}
 A.a7e.prototype={}
@@ -67270,7 +67270,7 @@ e=A.bP(a,B.bS,f).w
 l.gtz()
 q=A.bP(a,B.hg,f).w
 n=e.r.DW(q.f.d)
-e=A.bP(a,B.a4l,f).w
+e=A.bP(a,B.a4m,f).w
 l.gtz()
 f=A.bP(a,B.hg,f).w
 f=f.f.d!==0?0:k
@@ -70956,7 +70956,7 @@ gZ1(){var s=this.f
 return s==null?this.f=this.a.c.a2v():s},
 gP6(){var s,r,q,p=this,o=p.gjr(),n=p.r
 if(n!=null&&o.j(0,p.w))return n
-if(!isFinite(o.a)||!isFinite(o.b))s=B.MB
+if(!isFinite(o.a)||!isFinite(o.b))s=B.MC
 else if(o.j(0,B.h))s=p.gZ1()
 else{r=p.gZ1()
 q=A.Z(r).i("a9<1,pw>")
@@ -71372,7 +71372,7 @@ p=h.gpU(0)
 o=h.r
 o=o==null?g:o*a2+a1
 n=h.w
-n=n==null?g:B.Nb[B.f.c4(n.gqY(0),0,8)]
+n=n==null?g:B.Nc[B.f.c4(n.gqY(0),0,8)]
 m=h.y
 m=m==null?g:m*a6+a5
 l=h.z
@@ -79291,7 +79291,7 @@ if(s.y!=null)r.I(0,s.gma())
 s.a_=b
 if(s.y!=null)b.V(0,s.gma())
 s.Y()},
-sRN(a){var s=a==null?B.a4R:a
+sRN(a){var s=a==null?B.a4S:a
 if(s.j(0,this.aa))return
 this.aa=s
 this.Y()},
@@ -79762,19 +79762,19 @@ A.qA.prototype={
 H(){return"WrapAlignment."+this.b},
 Be(a,b,c,d){var s,r,q=this
 A:{if(B.cj===q){s=new A.ak(d?a:0,b)
-break A}if(B.a3D===q){s=B.cj.Be(a,b,c,!d)
-break A}r=B.a3F===q
+break A}if(B.a3E===q){s=B.cj.Be(a,b,c,!d)
+break A}r=B.a3G===q
 if(r&&c<2){s=B.cj.Be(a,b,c,d)
-break A}if(B.a3E===q){s=new A.ak(a/2,b)
+break A}if(B.a3F===q){s=new A.ak(a/2,b)
 break A}if(r){s=new A.ak(0,a/(c-1)+b)
-break A}if(B.a3G===q){s=a/c
+break A}if(B.a3H===q){s=a/c
 s=new A.ak(s/2,s+b)
-break A}if(B.a3H===q){s=a/(c+1)
+break A}if(B.a3I===q){s=a/(c+1)
 s=new A.ak(s,s+b)
 break A}s=null}return s}}
 A.IX.prototype={
 H(){return"WrapCrossAlignment."+this.b},
-gakd(){switch(this.a){case 0:var s=B.a3I
+gakd(){switch(this.a){case 0:var s=B.a3J
 break
 case 1:s=B.hb
 break
@@ -81378,7 +81378,7 @@ break
 case 1:return A.p(q,r)}})
 return A.q($async$K4,r)},
 akw(a,b){var s,r,q,p
-if(a===b)return B.Mw
+if(a===b)return B.Mx
 s=A.b([],t.QP)
 if(a==null)s.push(b)
 else{r=B.c.fg(B.fv,a)
@@ -83400,7 +83400,7 @@ A.nJ.prototype={}
 A.UX.prototype={
 ne(a,b,c){var s,r,q,p,o,n=$.a5.ab$.d.c
 if(n==null||n.e==null)return!1
-for(s=t.C,r=0;r<2;++r){q=B.Mg[r]
+for(s=t.C,r=0;r<2;++r){q=B.Mh[r]
 p=n.e
 p.toString
 o=A.aRu(p,q,s)
@@ -83512,7 +83512,7 @@ this.j7()}}
 A.A_.prototype={
 k(a){return"Entry#"+A.bE(this)+"("+this.d.k(0)+")"}}
 A.BM.prototype={
-al(){return new A.YJ(A.aG(t.me),B.Mm,null,null)},
+al(){return new A.YJ(A.aG(t.me),B.Mn,null,null)},
 aKE(a,b){return A.b2T().$2(a,b)},
 aGw(a,b){return A.bkc().$2(a,b)}}
 A.YJ.prototype={
@@ -83743,7 +83743,7 @@ r=m.gapl()
 q=m.a
 q=q.ch
 q.toString
-p=A.aZx(B.z,r,s,q,A.b3G(),m.garn(),l,m.gasp(),B.Ms,!0,"nav",B.a0t)
+p=A.aZx(B.z,r,s,q,A.b3G(),m.garn(),l,m.gasp(),B.Mt,!0,"nav",B.a0t)
 k.a=p
 s=p}else m.a.toString
 if(s!=null)k.a=A.bbi(!0,s,"Navigator Scope",!0,l,l,l,l)
@@ -83942,7 +83942,7 @@ if(s!=null){s.ac()
 s.eI()
 r.hK$=null}}},
 J(a){if(this.gvo()&&this.hK$==null)this.wy()
-return B.a4N}}
+return B.a4O}}
 A.a1Y.prototype={
 J(a){throw A.e(A.jz("Widgets that mix AutomaticKeepAliveClientMixin into their State must call super.build() but must ignore the return value of the superclass."))}}
 A.a6g.prototype={
@@ -85854,7 +85854,7 @@ s=o.grw()
 $.cN().a0u(s)}$.bV.ry$.push(new A.adT(o))}if(A.aT()!==B.A&&A.aT()!==B.a9)return
 s=o.c
 s.toString
-p=A.bP(s,B.a4p,t.w).w.grg(0)
+p=A.bP(s,B.a4q,t.w).w.grg(0)
 s=o.k1
 if(s==null){o.k1=p
 return}if(p!==s){o.k1=p
@@ -86255,7 +86255,7 @@ h.M5()
 r=h.galq()
 q=q.yE
 h.e!==$&&A.bd()
-h.e=new A.Wl(f,new A.bw(B.OK,l,t.kr),new A.tP(),p,B.ch,0,j,h.ganZ(),h.gao0(),r,B.ch,0,i,h.ganT(),h.ganV(),r,k,B.Mq,s,g.CW,g.cx,g.cy,o,g,n,m,g.x,q,new A.Ql(),new A.Ql())
+h.e=new A.Wl(f,new A.bw(B.OK,l,t.kr),new A.tP(),p,B.ch,0,j,h.ganZ(),h.gao0(),r,B.ch,0,i,h.ganT(),h.ganV(),r,k,B.Mr,s,g.CW,g.cx,g.cy,o,g,n,m,g.x,q,new A.Ql(),new A.Ql())
 return h},
 Bj(a,b){var s,r,q,p=this,o=p.a.c,n=o.a.a.length
 if(n<a.b||n<a.a)return
@@ -86844,8 +86844,8 @@ s=n.B
 if(s>=0&&s<=l.c.a.a.length){r=A.b([],t.s6)
 l=n.a
 q=l.c.a.a.length-n.B
-if(l.k2!==1){r.push(B.a52)
-r.push(new A.os(new A.I(n.gaq().gv(0).a,0),B.aD,B.ew,m,m))}else r.push(B.a51)
+if(l.k2!==1){r.push(B.a53)
+r.push(new A.os(new A.I(n.gaq().gv(0).a,0),B.aD,B.ew,m,m))}else r.push(B.a52)
 l=n.fr
 l===$&&A.a()
 s=A.b([A.f4(m,m,m,m,m,m,m,m,m,m,B.d.a1(n.a.c.a.a,0,q))],t.VO)
@@ -87067,7 +87067,7 @@ k=k.k2!==1?B.bi:B.cm
 s=m.ghW()
 r=m.a
 q=r.cj
-q=r.k2===1&&A.aT()===B.A?B.a4M:n
+q=r.k2===1&&A.aT()===B.A?B.a4N:n
 r=r.bk
 p=A.nS(a).aBM(!1,m.a.k2!==1)
 return A.avY(A.nr(new A.zE(j,new A.adA(m),new A.adB(),new A.adC(m),i,n,A.ku(!1,n,new A.e2(new A.adD(m),A.asy(k,B.J,s,r,!0,B.ag,m.ay,q,n,p,n,new A.adE(o.a,m,o.c,o.d,o.e,o.f,o.r)),n,t.WA),n,n,n,i,!1,n,n,n,n,n,n),n,t.pm),B.Cd,n,n,n,n),n,B.jv,l,new A.adF(m,a))},
@@ -89347,7 +89347,7 @@ j(a,b){var s=this
 if(b==null)return!1
 if(J.a_(b)!==A.F(s))return!1
 return b instanceof A.cq&&b.a===s.a&&b.b==s.b&&b.d===s.d&&A.cA(null,null)},
-gA(a){return A.R(this.a,this.b,null,this.d,A.bM(B.Mx),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
+gA(a){return A.R(this.a,this.b,null,this.d,A.bM(B.My),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
 k(a){return"IconData(U+"+B.d.dg(B.f.jw(this.a,16).toUpperCase(),5,"0")+")"}}
 A.ty.prototype={
 d5(a){return!this.w.j(0,a.w)},
@@ -89400,7 +89400,7 @@ s=r.c
 s.toString
 if(A.b00(s)){s=r.c
 s.toString
-s=A.c1(s,B.a4n)
+s=A.c1(s,B.a4o)
 s=s==null?null:s.ax
 s=s===!0}else s=!0
 r.ax=s
@@ -89419,7 +89419,7 @@ Ef(){this.ade()
 this.K(new A.aGC(this))},
 a0H(){var s=this.c
 s.toString
-s=A.c1(s,B.a4m)
+s=A.c1(s,B.a4n)
 s=s==null?null:s.Q
 if(s==null){s=$.uK.EI$
 s===$&&A.a()
@@ -89938,7 +89938,7 @@ s.ve(-b)
 s.d4(-q,-p,0,1)
 return s},
 Bu(a){var s
-A:{if(B.a47===a){s=!1
+A:{if(B.a48===a){s=!1
 break A}if(B.jL===a){this.a.toString
 s=!0
 break A}if(B.hf===a||a==null){s=this.a.y
@@ -90709,7 +90709,7 @@ a=a8?a2:a4.fx
 if(a==null)a=a3.b.f.z
 a4=a8?a2:a4.fy
 if(a4==null)a4=a3.b.f.Q
-a0=new A.F5(a5,a7,s,r,m,q,p,a6,f===!0,o,n,h,g,l,k,j,i,e,new A.x7(a2),B.Mt,d===!0,c,b,a,a4,A.bcJ(a3))
+a0=new A.F5(a5,a7,s,r,m,q,p,a6,f===!0,o,n,h,g,l,k,j,i,e,new A.x7(a2),B.Mu,d===!0,c,b,a,a4,A.bcJ(a3))
 if(!a0.j(0,a1.e))a1.K(new A.aHE(a1,a0))},
 Ef(){if(this.d==null)this.tN()},
 Ny(){this.tN()},
@@ -90988,7 +90988,7 @@ q=c.CW.x
 q===$&&A.a()
 s.st(0,q)}n.act(c)
 p.d=B.hh}if(a)n.qz(null)
-s=o===B.a5_||o===B.D9
+s=o===B.a50||o===B.D9
 q=b.w
 if(s){q.hu(0,new A.KO(n,d))
 if(d!=null&&d.c instanceof A.vl){t.sd.a(d.c)
@@ -91002,7 +91002,7 @@ r.C1()
 s.f=new A.oz(new ($.Oz())(a),t.xs)
 if(s.w!=null)a.f.a.bT(new A.aKF(s),t.P).i0(new A.aKG())},
 aED(a,b){var s,r=this
-r.d=B.a4W
+r.d=B.a4X
 s=r.a
 if((s.e.a.a&30)!==0)return!0
 if(!s.lZ(r.y)){r.d=B.hh
@@ -91018,11 +91018,11 @@ aAD(a,b,c,d){var s=this
 if(s.d.a>=10)return
 s.z=!0
 s.y=b
-s.d=B.a50
+s.d=B.a51
 s.x=!1},
 a2r(a,b,c,d){return this.aAD(0,b,c,d,t.z)},
 m(){var s,r,q,p,o,n,m,l=this,k={}
-l.d=B.a4Y
+l.d=B.a4Z
 s=l.a
 r=s.r
 q=new A.aKD()
@@ -91322,7 +91322,7 @@ a=!0
 switch(p.d.a){case 1:a0=a9.nZ(r-1,A.mG())
 a1=a0>=0?q[a0]:b0
 a1=a1==null?b0:a1.a
-p.d=B.a4Z
+p.d=B.a5_
 g.hu(0,new A.Az(p.a,a1))
 continue A
 case 2:if(d||e==null){a1=p.a
@@ -91381,14 +91381,14 @@ a1=a1.e.a
 if((a1.a&30)!==0)A.T(A.a2("Future already completed"))
 a1.kF(a2)
 p.y=null
-p.d=B.a4V
+p.d=B.a4W
 continue A
 case 10:if(!c&&p.a.b!=null){if(f!=null)p.F_(f)
 f=b0}a0=a9.nZ(r,A.Oc())
 a1=a0>=0?q[a0]:b0
 a1=a1==null?b0:a1.a
 a2=p.a
-if(a2.b===a9)p.d=B.a4X
+if(a2.b===a9)p.d=B.a4Y
 else p.d=B.jV
 if(p.z)m.hu(0,new A.KN(a2,a1))
 continue A
@@ -91560,7 +91560,7 @@ J(a){var s,r,q=this,p=null,o=q.ganm(),n=A.ph(a),m=q.cE$,l=q.d
 l===$&&A.a()
 s=q.a.ay
 if(l.gU()==null){r=q.gTO()
-r=J.tB(r.slice(0),A.Z(r).c)}else r=B.Mk
+r=J.tB(r.slice(0),A.Z(r).c)}else r=B.Ml
 return A.aYy(new A.e2(new A.anH(q,a),A.tL(B.c0,new A.OL(!1,A.aSf(A.ku(!0,p,A.axy(m,new A.yk(r,s,l)),p,p,p,q.y,!1,p,p,p,p,p,!0),p,n),p),p,o,q.gaqP(),p,p,p,p,o),p,t.em))}}
 A.anC.prototype={
 $1(a){var s,r=this.a
@@ -92791,7 +92791,7 @@ r===$&&A.a()
 r.e=A.e0(0,B.e.aC(0.15+l*0.02),0)
 r.m3(0,0)
 n.at=0.5
-n.a=B.a48}else{q=a.d
+n.a=B.a49}else{q=a.d
 if(q!=null){p=a.b.ga3()
 p.toString
 t.x.a(p)
@@ -97562,7 +97562,7 @@ r.CT()
 return s.aT()},
 m(){var s,r,q,p,o=this
 for(s=o.b,r=s.length,q=o.gK8(),p=0;p<s.length;s.length===r||(0,A.y)(s),++p)s[p].I(0,q)
-o.b=B.Mv
+o.b=B.Mw
 o.y=!1
 o.eI()},
 f0(a,b){return a.ot(b)},
@@ -102585,7 +102585,7 @@ return!0}else if(o.at!=null)a.C(0,p)
 if(q>e)return this.Ld(a,s,r,q,e)
 return!1},
 Le(a,b,c,d,e){var s,r,q,p,o,n,m,l,k,j,i
-for(s=d+1,r=s<e,q=2*b,p=2*c,o=this.a,n=this.e,m=0;m<4;++m){l=B.N2[m]
+for(s=d+1,r=s<e,q=2*b,p=2*c,o=this.a,n=this.e,m=0;m<4;++m){l=B.N3[m]
 k=q+l.a
 l=p+l.b
 j=new A.ey(s,k,l)
@@ -102628,7 +102628,7 @@ r=s==null?l:s.a
 if(r==null)r=A.T(A.a2(u.b))
 s=m.c
 s.toString
-s=A.pC(s,B.a45)
+s=A.pC(s,B.a46)
 q=s==null?l:s.b
 if(q==null)q=A.T(A.a2("`MapController.of()` should not be called outside a `FlutterMap` and its children"))
 s=m.e
@@ -102859,7 +102859,7 @@ p.l(0,"x",B.e.k(r))
 q=b.b
 p.l(0,"y",B.e.k(q))
 p.l(0,"z",B.f.k(s))
-r=B.M9[B.e.aV(r+q,3)]
+r=B.Ma[B.e.aV(r+q,3)]
 p.l(0,"s",r)
 r=c.dx
 r===$&&A.a()
@@ -102968,7 +102968,7 @@ d=k==null?null:A.a8j().b
 c=null
 if(d!=null){c=d
 b1=c.jx()
-a7=B.M0[A.G3(b1)-1]
+a7=B.M1[A.G3(b1)-1]
 b2=A.nI(b1)<=9?"0":""
 b3=B.f.k(A.nI(b1))
 b4=B.lJ[A.h_(b1)-1]
@@ -108525,7 +108525,7 @@ if(p.c==null){s=1
 break}if(o==null){if(a)p.K(new A.aDJ(p))
 s=1
 break}n=o.a
-if(A.aOQ(n,"1.0.111")<=0){p.ok=null
+if(A.aOQ(n,"1.0.112")<=0){p.ok=null
 if(a)p.K(new A.aDK(p))
 s=1
 break}if(!a&&p.ok===n){s=1
@@ -109966,7 +109966,7 @@ f=A.P([B.Va,f,B.n2,new A.aGf(q)],t.Vz,t.M)
 if(q.cy)i=B.Gn
 else{e=t.p
 d=A.b([A.ib(q.agL(l,k,o))],e)
-if(i.a.a>=960&&q.dy!=null)B.c.O(d,A.b([B.a3o,A.j9(new A.dE(new A.aGg(q,o),p),p,360)],e))
+if(i.a.a>=960&&q.dy!=null)B.c.O(d,A.b([B.a3p,A.j9(new A.dE(new A.aGg(q,o),p),p,360)],e))
 i=A.j7(d,B.aa,B.ap,0)}e=t.p
 i=A.b([A.G1(0,i)],e)
 if(q.as||q.at||q.CW!=null)i.push(A.G1(0,A.fU(B.ag,B.Gq,B.Y,!1,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,new A.aGh(q),p,p,p,!1,B.aP)))
@@ -109990,7 +109990,7 @@ h=q.Q
 d=h?p:q.galf()
 i.push(A.pR(m,A.hJ(!1,B.K,!0,p,A.hF(p,p,h?B.Vy:B.Jf,p,p,d,p,p,"Konumum (son g\xfcnler)"),B.z,B.bZ,4,p,p,B.Fi,p,p,B.bm),p,p,p,14,p,p))}m=A.b([new A.PL(f,A.ku(!0,p,A.b_k(p,B.fa,A.GV(!0,A.h1(B.br,i,B.J,B.bx),B.ae,!0)),p,p,p,p,!0,p,p,p,p,p,p),p)],e)
 return A.h1(B.br,m,B.J,B.bx)},
-aqe(a,b,c,a0,a1,a2){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=A.ib(A.b_O(A.f4(A.b([A.f4(h,h,h,h,h,h,h,h,h,A.ex(h,h,B.l.dZ(0.55),h,h,h,h,h,h,h,h,14,h,h,B.ca,h,h,!0,h,h,h,h,h,h,h,h),"  v1.0.111")],t.VO),h,h,h,h,h,h,h,h,B.Yp,"MediaAtlas"),h,h)),f=a0.gS7(),e=i.f?h:new A.aEQ(i),d=t.p
+aqe(a,b,c,a0,a1,a2){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=A.ib(A.b_O(A.f4(A.b([A.f4(h,h,h,h,h,h,h,h,h,A.ex(h,h,B.l.dZ(0.55),h,h,h,h,h,h,h,h,14,h,h,B.ca,h,h,!0,h,h,h,h,h,h,h,h),"  v1.0.112")],t.VO),h,h,h,h,h,h,h,h,B.Yp,"MediaAtlas"),h,h)),f=a0.gS7(),e=i.f?h:new A.aEQ(i),d=t.p
 e=A.b([A.j7(A.b([g,new A.l4(f,B.J6,h,!1,e,h)],d),B.aa,B.ap,0),B.VA,A.bD(a0.ga3d()+": Ali Din\xe7er",h,h,A.ex(h,h,B.l.dZ(0.55),h,h,h,h,h,h,h,h,13,h,h,h,h,h,!0,h,h,h,h,h,h,h,h),h)],d)
 if(!i.f){g=a0.gaax()
 f=i.as
@@ -110253,10 +110253,10 @@ A.aDJ.prototype={
 $0(){return this.a.cx="S\xfcr\xfcm kontrol\xfc ba\u015far\u0131s\u0131z (a\u011f)."},
 $S:0}
 A.aDK.prototype={
-$0(){return this.a.cx="G\xfcncelsiniz: v1.0.111"},
+$0(){return this.a.cx="G\xfcncelsiniz: v1.0.112"},
 $S:0}
 A.aFd.prototype={
-$1(a){var s=null,r=this.b,q=A.bD("Sizin: v1.0.111\nG\xfcncel: v"+r.a,s,s,s,s),p=A.Xo(B.a0g,new A.aFb(a),s)
+$1(a){var s=null,r=this.b,q=A.bD("Sizin: v1.0.112\nG\xfcncel: v"+r.a,s,s,s,s),p=A.Xo(B.a0g,new A.aFb(a),s)
 return A.aRw(A.b([p,A.aSd(A.bD(r.d===B.dG?"Yenile":"G\xfcncelle",s,s,s,s),new A.aFc(this.a,r,a),s)],t.p),s,s,q,s,B.a0d)},
 $S:131}
 A.aFb.prototype={
@@ -111240,7 +111240,7 @@ A.aN_.prototype={
 $0(){return this.a.e=!1},
 $S:0}
 A.MI.prototype={
-al(){return new A.a5S(B.Mr)}}
+al(){return new A.a5S(B.Ms)}}
 A.a5S.prototype={
 ar(){this.aP()
 this.Z6()},
@@ -111362,7 +111362,7 @@ for(s=0;s<3;++s){r=B.qH[s]
 i.push(new A.PR(A.bD(n.aGp(r),o,o,o,o),new A.aQ6(b,r),b.b===r,o))}i=A.Yp(B.cj,i,B.hb,0,8)
 q=A.py(!1,B.ae,o,o,!0,o,o,!0,o,o,o,o,o,o,o,!1,o,o,o,o,B.a0c,o,A.bD(n.ga3d(),o,o,o,o),o,o,o)
 p=A.bD(n.gaL0(0),o,o,o,o)
-j=A.b([m,B.Vz,l,B.C3,k,B.cf,i,B.cf,q,A.py(!1,B.ae,o,o,!0,o,o,!0,o,o,o,o,o,o,o,!1,o,o,o,o,A.bD("v1.0.111",o,o,o,o),o,p,o,o,o)],j)
+j=A.b([m,B.Vz,l,B.C3,k,B.cf,i,B.cf,q,A.py(!1,B.ae,o,o,!0,o,o,!0,o,o,o,o,o,o,o,!1,o,o,o,o,A.bD("v1.0.112",o,o,o,o),o,p,o,o,o)],j)
 j.push(A.py(!1,B.ae,o,o,!0,o,o,!0,o,B.Js,o,o,o,o,new A.aQ7(this.b,this.a),!1,o,o,o,o,A.bD("Web: GitHub s\xfcr\xfcm\xfc \u2192 sayfa yenile",o,o,o,o),o,B.a0a,o,o,o))
 j.push(A.py(!1,B.ae,o,o,!0,o,o,!0,o,o,o,o,o,o,new A.aQ8(a),!1,o,o,o,o,o,o,A.bD(n.ga7Z(),o,o,o,o),o,B.Jp,o))
 j.push(B.cf)
@@ -111390,7 +111390,7 @@ $R:3,
 $S:706}
 A.aQf.prototype={
 $2(a,b){var s=null,r=this.a,q=t.p
-return A.eT(A.b([B.nc,A.jt(s,s,B.z,new A.es(B.kE,s,s,A.hA(99),s,s,B.bj),4,s,s,40),new A.bT(B.pv,A.j7(A.b([A.ib(A.bD(r.ga7Z(),s,s,B.nn,s)),A.hF(s,s,B.ip,s,s,new A.aQc(a),s,s,r.glV(0))],q),B.aa,B.ap,0),s),A.ib(A.aZb(b,new A.aQd(this.b),103,B.ps,new A.aQe()))],q),B.aa,B.ac,B.ap)},
+return A.eT(A.b([B.nc,A.jt(s,s,B.z,new A.es(B.kE,s,s,A.hA(99),s,s,B.bj),4,s,s,40),new A.bT(B.pv,A.j7(A.b([A.ib(A.bD(r.ga7Z(),s,s,B.nn,s)),A.hF(s,s,B.ip,s,s,new A.aQc(a),s,s,r.glV(0))],q),B.aa,B.ap,0),s),A.ib(A.aZb(b,new A.aQd(this.b),104,B.ps,new A.aQe()))],q),B.aa,B.ac,B.ap)},
 $S:707}
 A.aQc.prototype={
 $0(){A.eL(this.a,!1).i9(null)
@@ -111400,7 +111400,7 @@ A.aQe.prototype={
 $2(a,b){return B.e2},
 $S:193}
 A.aQd.prototype={
-$2(a,b){var s=null,r=B.Ne[b],q=A.bD("v"+r.a,s,s,B.XB,s)
+$2(a,b){var s=null,r=B.LH[b],q=A.bD("v"+r.a,s,s,B.XB,s)
 return A.py(!1,B.ae,s,s,!0,s,s,!0,s,s,s,s,s,s,s,!1,s,s,s,s,new A.bT(B.HG,A.bD(r.aKl(0,this.a.b),s,s,s,s),s),s,q,s,s,s)},
 $S:183}
 A.aQ_.prototype={
@@ -111859,7 +111859,7 @@ r=l.d
 q=l.c
 p=l.b
 o=t.t_
-s.sAq(new A.G8(B.E,0.5,B.dE,k,0,A.b([r.dZ(0.95),q.dZ(0.55),p.dZ(0.22),p.dZ(0)],o),B.MW,k).a3_(0,A.m2(j,i)))
+s.sAq(new A.G8(B.E,0.5,B.dE,k,0,A.b([r.dZ(0.95),q.dZ(0.55),p.dZ(0.22),p.dZ(0)],o),B.MX,k).a3_(0,A.m2(j,i)))
 a.kZ(j,i,s)
 n=A.aZ()
 m=i*0.72
@@ -112055,7 +112055,7 @@ $S:263}
 A.UA.prototype={
 J(a){var s,r=null,q=A.aX8(B.l,3),p=t.p,o=A.b([new A.a2d(this.c,this.d,r)],p),n=this.e
 if(n>1){s=A.hA(8)
-o.push(A.pR(2,A.jt(r,A.bD(n>99?"99+":""+n,r,r,B.XR,r),B.z,new A.es(B.Gl,r,r,s,r,r,B.bj),r,r,B.I_,r),r,r,r,2,r,r))}return A.j9(A.eT(A.b([A.jt(r,new A.Q3(A.h1(B.br,o,B.J,B.ne),r),B.z,new A.es(r,r,q,r,B.MC,r,B.hs),48,r,r,48),A.iK(r,r,!1,r,new A.a2e(r),B.Vm,!1)],p),B.aa,B.ac,B.bb),57,48)}}
+o.push(A.pR(2,A.jt(r,A.bD(n>99?"99+":""+n,r,r,B.XR,r),B.z,new A.es(B.Gl,r,r,s,r,r,B.bj),r,r,B.I_,r),r,r,r,2,r,r))}return A.j9(A.eT(A.b([A.jt(r,new A.Q3(A.h1(B.br,o,B.J,B.ne),r),B.z,new A.es(r,r,q,r,B.MD,r,B.hs),48,r,r,48),A.iK(r,r,!1,r,new A.a2e(r),B.Vm,!1)],p),B.aa,B.ac,B.bb),57,48)}}
 A.a2e.prototype={
 aB(a,b){var s=new A.bR($.a3().r,B.F,null,null,A.b([],t.v)),r=b.a
 s.aH(new A.fj(r/2,b.b))
@@ -112111,7 +112111,7 @@ a8y(a){var s=0,r=A.r(t.jI),q,p=2,o=[],n,m,l
 var $async$$1=A.t(function(b,c){if(b===1){o.push(c)
 s=p}for(;;)switch(s){case 0:if(a.length===0||!A.mE(a)){q=null
 s=1
-break}n=new A.v7(A.fJ(a).k(0),B.a3u,$.aB())
+break}n=new A.v7(A.fJ(a).k(0),B.a3v,$.aB())
 p=4
 s=7
 return A.i(J.a9_(n),$async$$1)
@@ -112952,7 +112952,7 @@ A.j_.prototype={
 H(){return"PermissionStatus."+this.b}}
 A.pM.prototype={}
 A.bZ.prototype={
-k(a){return"Permission."+B.MH[this.a]},
+k(a){return"Permission."+B.MI[this.a]},
 j(a,b){if(b==null)return!1
 if(this===b)return!0
 if(J.a_(b)!==A.F(this))return!1
@@ -114604,12 +114604,12 @@ if(!p.d){p.d=!0
 s=p.b
 r=A.bkM(s.duration)
 q=isFinite(s.videoHeight)?new A.I(s.videoWidth,s.videoHeight):null
-p.a.C(0,new A.k2(B.a3p,r,q,null,null))}},
+p.a.C(0,new A.k2(B.a3q,r,q,null,null))}},
 vN(a){var s,r=null
 if(this.e!==a){this.e=a
-s=a?B.a3s:B.a3t
+s=a?B.a3t:B.a3u
 this.a.C(0,new A.k2(s,r,r,r,r))}},
-a_9(){this.a.C(0,new A.k2(B.a3r,null,null,this.ax7(this.b.buffered),null))},
+a_9(){this.a.C(0,new A.k2(B.a3s,null,null,this.ax7(this.b.buffered),null))},
 ax7(a){var s,r=A.b([],t.SE)
 for(s=0;s<a.length;++s)r.push(new A.t1(new A.aV(1000*B.e.aC(a.start(s)*1000)),new A.aV(1000*B.e.aC(a.end(s)*1000))))
 return r}}
@@ -114642,7 +114642,7 @@ $S:24}
 A.axY.prototype={
 $1(a){var s=null,r=this.a
 r.vN(!1)
-r.a.C(0,new A.k2(B.a3q,s,s,s,s))},
+r.a.C(0,new A.k2(B.a3r,s,s,s,s))},
 $S:24}
 A.axZ.prototype={
 $1(a){A.eo(a)
@@ -117744,7 +117744,7 @@ B.k=A.ns.prototype
 B.fM=A.Fy.prototype
 B.AR=J.UF.prototype
 B.nv=J.ml.prototype
-B.a3C=A.qz.prototype
+B.a3D=A.qz.prototype
 B.hk=new A.BG(0,"none")
 B.eS=new A.BG(1,"blockSubtree")
 B.k8=new A.BG(2,"blockNode")
@@ -117752,7 +117752,7 @@ B.dM=new A.wc(0,"nothing")
 B.k9=new A.wc(1,"requestedFocus")
 B.Df=new A.wc(2,"receivedDomFocus")
 B.Dg=new A.wc(3,"receivedDomBlur")
-B.a57=new A.a99(0,"unknown")
+B.a58=new A.a99(0,"unknown")
 B.Dl=new A.fb(1,1)
 B.HZ=new A.aQ(4,4,4,4)
 B.q8=new A.cq(58573,"MaterialIcons",!1)
@@ -117891,18 +117891,18 @@ B.o7=new A.lG(A.bmk(),A.al("lG<cf>"))
 B.kj=new A.lG(A.bmn(),A.al("lG<k>"))
 B.E3=new A.a9a()
 B.E5=new A.OW()
-B.a58=new A.Pt()
+B.a59=new A.Pt()
 B.kk=new A.Pr()
 B.o8=new A.Ps()
 B.o9=new A.aah()
 B.q=new A.aV(0)
 B.kl=new A.PN()
 B.hu=new A.Qt()
-B.a5i=new A.abK(1,"offset")
-B.a59=new A.abJ()
+B.a5j=new A.abK(1,"offset")
+B.a5a=new A.abJ()
 B.E6=new A.ac5()
 B.eV=new A.QJ(A.al("QJ<0&>"))
-B.a5a=new A.QH()
+B.a5b=new A.QH()
 B.E7=new A.QI()
 B.E8=new A.QK()
 B.E9=new A.QN(A.al("QN<@>"))
@@ -117920,13 +117920,13 @@ B.dS=new A.Rg()
 B.a2=new A.Rg()
 B.Ef=new A.aeM()
 B.cn=new A.aMo()
-B.a5r=new A.D(-20037508.342789244,-20037508.342789244,20037508.342789244,20037508.342789244)
+B.a5s=new A.D(-20037508.342789244,-20037508.342789244,20037508.342789244,20037508.342789244)
 B.hw=new A.auL()
-B.a5q=new A.ak(-180,180)
+B.a5r=new A.ak(-180,180)
 B.hv=new A.aeN()
 B.al=new A.aV(1e5)
 B.eW=new A.lw()
-B.a5b=new A.S1()
+B.a5c=new A.S1()
 B.Eh=new A.agI()
 B.Ei=new A.Sb()
 B.oe=new A.ahK()
@@ -118088,7 +118088,7 @@ B.Ey=new A.Up()
 B.av=new A.jT(4,"keyboard")
 B.kn=new A.nx()
 B.Ez=new A.aoZ()
-B.a5c=new A.apz()
+B.a5d=new A.apz()
 B.EB=new A.apD()
 B.ok=new A.pX()
 B.ED=new A.asi()
@@ -118122,10 +118122,10 @@ B.c7=new A.Y8()
 B.oI=new A.O(0.7,1,0,0,B.i)
 B.FS=new A.O(0.2,0.19607843137254902,0.19607843137254902,0.7843137254901961,B.i)
 B.p0=new A.O(0.5,0.7843137254901961,0.7843137254901961,0.7843137254901961,B.i)
-B.a5d=new A.ay0()
+B.a5e=new A.ay0()
 B.eJ=new A.zQ(0,0,0,0)
-B.Mt=s([],A.al("E<acQ>"))
-B.a5e=new A.ay2()
+B.Mu=s([],A.al("E<acQ>"))
+B.a5f=new A.ay2()
 B.aM=new A.ayL()
 B.hx=new A.YB()
 B.bY=new A.YC()
@@ -118136,7 +118136,7 @@ B.op=new A.ZG()
 B.EU=new A.a_5()
 B.da=new A.a_j()
 B.EV=new A.aBF()
-B.a5f=new A.a_n()
+B.a5g=new A.a_n()
 B.as=new A.a_q()
 B.f_=new A.aBS()
 B.C=new A.aC7()
@@ -118160,7 +118160,7 @@ B.F3=new A.a6q()
 B.F2=new A.a6r()
 B.F4=new A.a6K()
 B.ot=new A.aNh()
-B.a5g=new A.aar(0,"pixel")
+B.a5h=new A.aar(0,"pixel")
 B.F5=new A.lj("DirectoryIndex2",4,A.b3D())
 B.hy=new A.lj("DirectoryIndex",4,A.b3D())
 B.F6=new A.lj("FileIndex2",4,A.aVf())
@@ -118169,7 +118169,7 @@ B.kr=new A.lj("FileIndex",4,A.aVf())
 B.hz=new A.lj("CameraTemperature",1,A.bmi())
 B.Fb=new A.Ci(null,null,null,null,null,null,null)
 B.Fc=new A.Cj(null,null,null,null,null,null)
-B.a5w=new A.ayY(0,"material")
+B.a5x=new A.ayY(0,"material")
 B.ow=new A.rI(null,null,null,null,null,null,null,null)
 B.ks=new A.js(B.E,null,null,B.ow,null)
 B.a07=new A.dL("Bu g\xf6r\xfcn\xfcmde medya yok.",null,null,null,null,null,null)
@@ -118367,7 +118367,7 @@ B.b0=new A.eE(0.25,0.1,0.25,1)
 B.GH=new A.eE(0.075,0.82,0.165,1)
 B.df=new A.eE(0,0,0.58,1)
 B.kR=new A.eE(0.67,0.03,0.65,0.09)
-B.a5h=new A.abA(2,"large")
+B.a5i=new A.abA(2,"large")
 B.f5=new A.O(0.25098039215686274,0,0,0,B.i)
 B.hL=new A.O(0.25098039215686274,1,1,1,B.i)
 B.GI=new A.d0(B.f5,null,null,B.f5,B.hL,B.f5,B.hL,B.f5,B.hL,B.f5,B.hL)
@@ -118418,8 +118418,8 @@ B.FA=new A.O(1,0.10980392156862745,0.10980392156862745,0.11764705882352941,B.i)
 B.Ge=new A.O(1,0.1411764705882353,0.1411764705882353,0.14901960784313725,B.i)
 B.GP=new A.d0(B.l,"systemBackground",null,B.l,B.n,B.l,B.n,B.l,B.FA,B.l,B.Ge)
 B.pf=new A.d0(B.n,"label",null,B.n,B.l,B.n,B.l,B.n,B.l,B.n,B.l)
-B.a3S=new A.a_c(B.pf,B.hZ)
-B.nF=new A.a_e(null,B.cq,B.l,B.GJ,B.GP,B.cq,!1,B.a3S)
+B.a3T=new A.a_c(B.pf,B.hZ)
+B.nF=new A.a_e(null,B.cq,B.l,B.GJ,B.GP,B.cq,!1,B.a3T)
 B.cr=new A.x2(B.nF,null,null,null,null,null,null,null,null)
 B.aV=new A.Qw(0,"base")
 B.i_=new A.Qw(1,"elevated")
@@ -118436,13 +118436,13 @@ B.H2=new A.QC(0,"inverseHitTest")
 B.H3=new A.QC(1,"traversalOrder")
 B.dg=new A.QF(0,"background")
 B.H4=new A.QF(1,"foreground")
-B.a4P=new A.a1Z(null)
-B.e1=new A.p8(null,null,null,B.a4P,null)
+B.a4Q=new A.a1Z(null)
+B.e1=new A.p8(null,null,null,B.a4Q,null)
 B.Cr=new A.B(!0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.cC=new A.zs(0,"clip")
 B.b5=new A.aws(0,"parent")
-B.a4Q=new A.a20(null)
-B.pj=new A.x5(B.Cr,null,!0,B.cC,null,B.b5,null,B.a4Q,null)
+B.a4R=new A.a20(null)
+B.pj=new A.x5(B.Cr,null,!0,B.cC,null,B.b5,null,B.a4R,null)
 B.kS=new A.rV(!1)
 B.fg=new A.rV(!0)
 B.kT=new A.rW(!1)
@@ -118454,7 +118454,7 @@ B.H6=new A.x7(1)
 B.aH=new A.D_(3,"info")
 B.H7=new A.D_(5,"hint")
 B.H8=new A.D_(6,"summary")
-B.a5j=new A.mW(1,"sparse")
+B.a5k=new A.mW(1,"sparse")
 B.H9=new A.mW(10,"shallow")
 B.Ha=new A.mW(11,"truncateChildren")
 B.Hb=new A.mW(5,"error")
@@ -118535,7 +118535,7 @@ B.HX=new A.aQ(24,0,24,24)
 B.py=new A.aQ(36,120,36,72)
 B.HY=new A.aQ(40,24,40,24)
 B.c9=new A.aQ(4,0,4,0)
-B.a5k=new A.aQ(4,4,4,5)
+B.a5l=new A.aQ(4,4,4,5)
 B.I_=new A.aQ(5,1,5,1)
 B.I0=new A.aQ(6,6,6,6)
 B.fl=new A.aQ(8,0,8,0)
@@ -118549,8 +118549,8 @@ B.I4=new A.Dn(0,"noOpinion")
 B.I5=new A.Dn(1,"enabled")
 B.fm=new A.Dn(2,"disabled")
 B.I6=new A.Rf(null)
-B.LQ=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
-B.I7=new A.t3(null,null,B.LQ,B.oz)
+B.LR=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
+B.I7=new A.t3(null,null,B.LR,B.oz)
 B.pA=new A.ck(0,"incrementable")
 B.l0=new A.ck(1,"scrollable")
 B.l1=new A.ck(10,"link")
@@ -118650,7 +118650,7 @@ B.ie=new A.DH(1,"Update")
 B.ig=new A.DH(2,"End")
 B.pX=new A.pg(0,"touch")
 B.lB=new A.pg(1,"traditional")
-B.a5l=new A.afR(0,"automatic")
+B.a5m=new A.afR(0,"automatic")
 B.pY=new A.afV("focus")
 B.ca=new A.ie(600)
 B.bD=new A.ie(700)
@@ -118828,15 +118828,15 @@ B.Km=new A.tK(2,"top")
 B.qt=new A.tK(3,"center")
 B.Kn=new A.tK(4,"bottom")
 B.ao=s([82,9,106,213,48,54,165,56,191,64,163,158,129,243,215,251,124,227,57,130,155,47,255,135,52,142,67,68,196,222,233,203,84,123,148,50,166,194,35,61,238,76,149,11,66,250,195,78,8,46,161,102,40,217,36,178,118,91,162,73,109,139,209,37,114,248,246,100,134,104,152,22,212,164,92,204,93,101,182,146,108,112,72,80,253,237,185,218,94,21,70,87,167,141,157,132,144,216,171,0,140,188,211,10,247,228,88,5,184,179,69,6,208,44,30,143,202,63,15,2,193,175,189,3,1,19,138,107,58,145,17,65,79,103,220,234,151,242,207,206,240,180,230,115,150,172,116,34,231,173,53,133,226,249,55,232,28,117,223,110,71,241,26,113,29,41,197,137,111,183,98,14,170,24,190,27,252,86,62,75,198,210,121,32,154,219,192,254,120,205,90,244,31,221,168,51,136,7,199,49,177,18,16,89,39,128,236,95,96,81,127,169,25,181,74,13,45,229,122,159,147,201,156,239,160,224,59,77,174,42,245,176,200,235,187,60,131,83,153,97,23,43,4,126,186,119,214,38,225,105,20,99,85,33,12,125],t.t)
-B.a3x=new A.qx(0,"auto")
-B.a3y=new A.qx(1,"contain")
+B.a3y=new A.qx(0,"auto")
+B.a3z=new A.qx(1,"contain")
 B.CO=new A.qx(2,"cover")
-B.Kp=s([B.a3x,B.a3y,B.CO],A.al("E<qx>"))
+B.Kp=s([B.a3y,B.a3z,B.CO],A.al("E<qx>"))
 B.Kr=s([144,169],t.t)
-B.Ma=s([1373.2198709594231,-1100.4251190754821,-7.278681089101213],t.n)
-B.LR=s([-271.815969077903,559.6580465940733,-32.46047482791194],t.n)
+B.Mb=s([1373.2198709594231,-1100.4251190754821,-7.278681089101213],t.n)
+B.LS=s([-271.815969077903,559.6580465940733,-32.46047482791194],t.n)
 B.Nf=s([1.9622899599665666,-57.173814538844006,308.7233197812385],t.n)
-B.Ks=s([B.Ma,B.LR,B.Nf],t.zg)
+B.Ks=s([B.Mb,B.LS,B.Nf],t.zg)
 B.qu=s(["text","multiline","number","phone","datetime","emailAddress","url","visiblePassword","name","address","none","webSearch","twitter"],t.s)
 B.Kt=s([239,191,189],t.t)
 B.ma=new A.kD(0,"satellite")
@@ -118847,14 +118847,14 @@ B.qv=s([B.ma,B.OR,B.OS,B.OT],A.al("E<kD>"))
 B.lJ=s(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],t.s)
 B.KS=s([4,9,14,19],t.t)
 B.KT=s(["Paz","Pzt","Sal","\xc7ar","Per","Cum","Cmt"],t.s)
-B.MS=s([137,80,78,71,13,10,26,10],t.Z)
+B.MT=s([137,80,78,71,13,10,26,10],t.Z)
 B.JA=new A.pl(0,"png")
 B.JI=new A.lD(B.JA,!1,0,"png")
-B.Jy=new A.nh(B.MS,B.JI,0,"png")
-B.MV=s([71,73,70,56,55,97],t.Z)
-B.Jx=new A.nh(B.MV,B.iq,1,"gif87a")
-B.M6=s([71,73,70,56,57,97],t.Z)
-B.Jw=new A.nh(B.M6,B.iq,2,"gif89a")
+B.Jy=new A.nh(B.MT,B.JI,0,"png")
+B.MW=s([71,73,70,56,55,97],t.Z)
+B.Jx=new A.nh(B.MW,B.iq,1,"gif87a")
+B.M7=s([71,73,70,56,57,97],t.Z)
+B.Jw=new A.nh(B.M7,B.iq,2,"gif89a")
 B.Ku=s([255,216,255],t.Z)
 B.JB=new A.pl(2,"jpeg")
 B.JM=new A.lD(B.JB,!1,3,"jpeg")
@@ -118870,27 +118870,27 @@ B.nL=new A.LK(0,"named")
 B.Db=new A.LK(1,"anonymous")
 B.L3=s([B.nL,B.Db],A.al("E<LK>"))
 B.qw=s(["January","February","March","April","May","June","July","August","September","October","November","December"],t.s)
-B.LT=s([0.41233895,0.35762064,0.18051042],t.n)
+B.LU=s([0.41233895,0.35762064,0.18051042],t.n)
 B.Lw=s([0.2126,0.7152,0.0722],t.n)
-B.N5=s([0.01932141,0.11916382,0.95034478],t.n)
-B.L5=s([B.LT,B.Lw,B.N5],t.zg)
+B.N6=s([0.01932141,0.11916382,0.95034478],t.n)
+B.L5=s([B.LU,B.Lw,B.N6],t.zg)
 B.qx=s([0,4,12,1,5,13,3,7,15],t.t)
 B.L8=s([1,2,4,8,16,32,64,128,27,54,108,216,171,77,154,47,94,188,99,198,151,53,106,212,179,125,250,239,197,145],t.t)
 B.L9=s([65533],t.t)
 B.Lc=s([".THM",".thm",".JPG",".jpg",".JPEG",".jpeg",".PNG",".png",".WEBP",".webp"],t.s)
 B.lK=s(["https://www.googleapis.com/auth/drive.readonly"],t.s)
-B.a4a=new A.iy(0,1)
-B.a4f=new A.iy(0.5,1)
-B.a4i=new A.iy(0.5375,0.75)
-B.a4k=new A.iy(0.575,0.5)
-B.a4g=new A.iy(0.6125,0.25)
-B.a4e=new A.iy(0.65,0)
-B.a4d=new A.iy(0.85,0)
-B.a4j=new A.iy(0.8875,0.25)
-B.a4h=new A.iy(0.925,0.5)
-B.a4b=new A.iy(0.9625,0.75)
-B.a4c=new A.iy(1,1)
-B.Lj=s([B.a4a,B.a4f,B.a4i,B.a4k,B.a4g,B.a4e,B.a4d,B.a4j,B.a4h,B.a4b,B.a4c],A.al("E<iy>"))
+B.a4b=new A.iy(0,1)
+B.a4g=new A.iy(0.5,1)
+B.a4j=new A.iy(0.5375,0.75)
+B.a4l=new A.iy(0.575,0.5)
+B.a4h=new A.iy(0.6125,0.25)
+B.a4f=new A.iy(0.65,0)
+B.a4e=new A.iy(0.85,0)
+B.a4k=new A.iy(0.8875,0.25)
+B.a4i=new A.iy(0.925,0.5)
+B.a4c=new A.iy(0.9625,0.75)
+B.a4d=new A.iy(1,1)
+B.Lj=s([B.a4b,B.a4g,B.a4j,B.a4l,B.a4h,B.a4f,B.a4e,B.a4k,B.a4i,B.a4c,B.a4d],A.al("E<iy>"))
 B.cB=new A.o5(0,"left")
 B.eH=new A.o5(1,"right")
 B.h7=new A.o5(3,"justify")
@@ -118899,16 +118899,16 @@ B.jp=new A.o5(5,"end")
 B.Lk=s([B.cB,B.eH,B.cg,B.h7,B.bg,B.jp],A.al("E<o5>"))
 B.LE=s([2,1.13276676],t.n)
 B.Kx=s([2.18349805,1.20311921],t.n)
-B.MF=s([2.33888662,1.28698796],t.n)
-B.MI=s([2.48660575,1.36351941],t.n)
+B.MG=s([2.33888662,1.28698796],t.n)
+B.MJ=s([2.48660575,1.36351941],t.n)
 B.Lq=s([2.62226596,1.44717976],t.n)
 B.Lx=s([2.7514899,1.53385819],t.n)
-B.M4=s([3.36298265,1.98288283],t.n)
-B.LH=s([4.08649929,2.23811846],t.n)
-B.LV=s([4.85481134,2.47563463],t.n)
+B.M5=s([3.36298265,1.98288283],t.n)
+B.LI=s([4.08649929,2.23811846],t.n)
+B.LW=s([4.85481134,2.47563463],t.n)
 B.Lv=s([5.62945551,2.72948597],t.n)
 B.LF=s([6.43023796,2.98020421],t.n)
-B.qy=s([B.LE,B.Kx,B.MF,B.MI,B.Lq,B.Lx,B.M4,B.LH,B.LV,B.Lv,B.LF],t.zg)
+B.qy=s([B.LE,B.Kx,B.MG,B.MJ,B.Lq,B.Lx,B.M5,B.LI,B.LW,B.Lv,B.LF],t.zg)
 B.Ll=s([5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],t.t)
 B.Lm=s(["AM","PM"],t.s)
 B.qz=s(["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],t.s)
@@ -118977,56 +118977,161 @@ B.LG=s([B.q3,B.q4,B.q2,B.q5],A.al("E<tq>"))
 B.Ng=new A.tM("en",null,"US")
 B.lL=s([B.Ng],t.ss)
 B.qD=s([0,41,61,101,131,181,251,301,360],t.n)
-B.a3Y=new A.ol(0,0)
-B.a42=new A.ol(1,0.05)
-B.a40=new A.ol(3,0.08)
-B.a41=new A.ol(6,0.11)
-B.a4_=new A.ol(8,0.12)
-B.a3Z=new A.ol(12,0.14)
-B.qE=s([B.a3Y,B.a42,B.a40,B.a41,B.a4_,B.a3Z],A.al("E<ol>"))
+B.a27=new A.aA("1.0.112","iOS App Store / TestFlight: Development Team + Codemagic App Store imzalama yap\u0131land\u0131rmas\u0131 (Mac olmadan IPA).","iOS App Store / TestFlight: Development Team + Codemagic App Store signing config (IPA without a Mac).","iOS App Store / TestFlight: Development Team + Codemagic App-Store-Signatur (IPA ohne Mac).")
+B.a2G=new A.aA("1.0.111","Web/iPhone klas\xf6r ekleme art\u0131k h\u0131zl\u0131: dosya i\xe7eri\u011fi ve GPS okunmaz, yaln\u0131zca blob \xf6nizleme + indeks; GPS sonra \xabYeniden dene\xbb. \xd6nceki yol her dosyada head okudu\u011fu i\xe7in b\xfcy\xfck disklerde \xe7ok yava\u015ft\u0131.","Web/iPhone folder add is now fast: no per-file content/GPS reads \u2014 blob preview + index only; GPS later via Retry. The old path read file heads for every item and crawled on large disks.","Web/iPhone-Ordner-Import jetzt schnell: kein Inhalt/GPS pro Datei \u2014 nur Blob-Vorschau + Index; GPS sp\xe4ter \xfcber Erneut versuchen. Der alte Pfad las bei gro\xdfen Disks jeden Dateikopf.")
+B.a23=new A.aA("1.0.110","iPhone klas\xf6r tarama: ad\u0131m durumu (iOS listeliyor \u2192 ayr\u0131\u015ft\u0131rma \u2192 ekleme), \u0130ptal art\u0131k hemen i\u015fler; t\xfcm disk k\xf6k\xfc yerine DCIM/GoPro uyar\u0131s\u0131. 750GB k\xf6k se\xe7ince Safari native listeleme uzun s\xfcrer \u2014 alt klas\xf6r se\xe7in.","iPhone folder scan: step status (iOS listing \u2192 parse \u2192 add), Cancel responds immediately; warn to pick DCIM/GoPro not the whole disk root. A 750GB root makes Safari\u2019s native listing very slow \u2014 pick a subfolder.","iPhone-Ordnerscan: Schrittstatus (iOS listet \u2192 parsen \u2192 hinzuf\xfcgen), Abbrechen reagiert sofort; Warnung DCIM/GoPro statt ganzer Disk-Wurzel. 750GB-Wurzel macht natives Safari-Listing sehr langsam \u2014 Unterordner w\xe4hlen.")
+B.a2H=new A.aA("1.0.109","Android derleme: AGP 9.1.1 + Gradle 9.5 (Flutter 3.50 minimum). Web 1.0.108\u2019deki iPhone klas\xf6r/disk taramas\u0131 ayn\u0131.","Android build: AGP 9.1.1 + Gradle 9.5 (Flutter 3.50 minimum). Same iPhone folder/disk scan as web 1.0.108.","Android-Build: AGP 9.1.1 + Gradle 9.5 (Flutter-3.50-Minimum). Gleicher iPhone Ordner/Disk-Scan wie Web 1.0.108.")
+B.a2r=new A.aA("1.0.108","1.0.107 derleme d\xfczeltmesi: web\u2019de eksik import; Android Gradle 9.3.1 (Flutter minimum). iPhone klas\xf6r/disk taramas\u0131 bu s\xfcr\xfcmle yay\u0131nda.","1.0.107 build fix: missing web import; Android Gradle 9.3.1 (Flutter minimum). iPhone folder/disk scan ships in this release.","1.0.107 Build-Fix: fehlender Web-Import; Android Gradle 9.3.1 (Flutter-Minimum). iPhone Ordner/Disk-Scan in dieser Version live.")
+B.a2U=new A.aA("1.0.107","iPhone (Safari / Ana Ekran): Kaynaklar\u2019a \xabKlas\xf6r / disk (Dosyalar)\xbb eklendi \u2014 iOS 18.4+ Dosyalar se\xe7icisiyle harici HDD/USB klas\xf6r\xfc ve alt klas\xf6rleri tarayabilirsiniz; klas\xf6rdeki GPX/KML de otomatik iz olarak al\u0131n\u0131r. (Tak\u0131l\u0131nca otomatik de\u011fil; her seferinde klas\xf6r se\xe7ilir.)","iPhone (Safari / Home Screen): Sources now has \u201cFolder / disk (Files)\u201d \u2014 on iOS 18.4+ the Files picker can scan an external HDD/USB folder and subfolders; GPX/KML inside are imported as tracks automatically. (Not auto-on-plug; you pick the folder each time.)","iPhone (Safari / Home-Bildschirm): Quellen haben \u201eOrdner / Disk (Dateien)\u201c \u2014 unter iOS 18.4+ kann der Dateien-Dialog externe HDD/USB-Ordner inkl. Unterordner scannen; GPX/KML darin werden automatisch als Tracks \xfcbernommen. (Nicht automatisch beim Anstecken; Ordner jeweils w\xe4hlen.)")
+B.a1N=new A.aA("1.0.106","Performans: k\xfc\xe7\xfck pin/grid \xf6nizlemeleri art\u0131k tam \xe7\xf6z\xfcn\xfcrl\xfck yerine k\xfc\xe7\xfclt\xfclm\xfc\u015f decode ediliyor \u2014 binlerce medyal\u0131 k\xfct\xfcphanede bellek ve tak\u0131lma riskini d\xfc\u015f\xfcr\xfcr. Haritada gezinirken (pan) \u0131s\u0131 pinleri art\u0131k t\xfcm ekran\u0131 de\u011fil, yaln\u0131zca kendi dar katman\u0131n\u0131 yeniden \xe7iziyor.","Performance: small pin/grid thumbnails now decode at a reduced size instead of full resolution - cuts memory and jank risk in large libraries. Panning the map now only redraws the heat-pin layer itself, not the whole screen.","Performance: Kleine Pin-/Grid-Vorschauen werden jetzt verkleinert statt in voller Aufl\xf6sung dekodiert - reduziert Speicher- und Ruckelrisiko bei gro\xdfen Bibliotheken. Beim Verschieben der Karte wird nur noch die W\xe4rme-Pin-Ebene neu gezeichnet, nicht der ganze Bildschirm.")
+B.a3a=new A.aA("1.0.105",'A\xe7\u0131l\u0131\u015ftaki otomatik g\xfcncelleme kontrol\xfc art\u0131k tamamen sessiz: yeni bir s\xfcr\xfcm bulunca "G\xfcncelleme var, ister misin?" diye sormadan direkt indirip uyguluyor (Android\'de kurulum an\u0131nda Android\'in kendi kurulum onay ekran\u0131 yine de \xe7\u0131kar - bunu hi\xe7bir uygulama atlayamaz). Ayarlar\'daki elle "G\xfcncellemeleri kontrol et" h\xe2l\xe2 soruyor.','The automatic launch-time update check is now fully silent: when it finds a newer version, it downloads and applies it right away instead of asking "Update available, install it?" (on Android, the system\'s own install-confirmation screen still appears - no app can skip that). The manual "Check for updates" in Settings still asks first.','Die automatische Update-Pr\xfcfung beim Start ist jetzt v\xf6llig lautlos: Wird eine neuere Version gefunden, wird sie sofort heruntergeladen und angewendet, statt zu fragen "Update verf\xfcgbar, installieren?" (unter Android erscheint weiterhin der systemeigene Installationsbest\xe4tigungsbildschirm - das kann keine App umgehen). Die manuelle "Nach Updates suchen" in den Einstellungen fragt weiterhin zuerst.')
+B.a2t=new A.aA("1.0.104","Web 404 d\xfczeltmesi: GitHub Pages site kapal\u0131yken resmi Actions da\u011f\u0131t\u0131m\u0131 d\xfc\u015f\xfcyordu. Art\u0131k gh-pages dal\u0131na yay\u0131nlan\u0131yor ve workflow siteyi yeniden a\xe7may\u0131 deniyor.","Web 404 fix: official Actions deploy failed while GitHub Pages was disabled. Now publishes to the gh-pages branch and the workflow tries to re-enable the site.","Web-404-Fix: Offizielles Actions-Deploy scheiterte, solange GitHub Pages deaktiviert war. Jetzt Ver\xf6ffentlichung auf gh-pages; der Workflow versucht, die Site wieder zu aktivieren.")
+B.a2S=new A.aA("1.0.103","Web (GitHub Pages) yeniden yay\u0131nland\u0131: site kapal\u0131 kald\u0131\u011f\u0131 i\xe7in 404 veriyordu \u2014 resmi Pages da\u011f\u0131t\u0131m\u0131yla a\xe7\u0131l\u0131yor.","Web (GitHub Pages) republished: the site was disabled and returned 404 \u2014 now deployed with the official Pages action.","Web (GitHub Pages) neu ver\xf6ffentlicht: Die Site war deaktiviert und lieferte 404 \u2014 jetzt mit der offiziellen Pages-Aktion.")
+B.a1Z=new A.aA("1.0.102",'GPX/KML i\xe7e aktarma bazen sessizce hi\xe7bir \u015fey yapm\u0131yordu: taray\u0131c\u0131n\u0131n dosya se\xe7me penceresinde "cancel" olay\u0131, ger\xe7ekten bir dosya se\xe7ilmi\u015f olsa bile "change" olay\u0131ndan \xf6nce tetiklenebiliyordu; bu da se\xe7imi sessizce "hi\xe7bir \u015fey se\xe7ilmedi" say\u0131p yutuyordu. Art\u0131k sabit bir gecikme yerine, ger\xe7ek se\xe7im gelene kadar (en fazla ~2sn) kontrol tekrarlan\u0131yor.','GPX/KML import sometimes silently did nothing: the browser\'s file picker could fire its "cancel" event before the real "change" event even when a file was actually picked, silently swallowing the selection as "nothing chosen". Now it keeps re-checking (up to ~2s) until the real selection arrives instead of guessing a fixed delay.','Der GPX/KML-Import tat manchmal stillschweigend nichts: Der "cancel"-Event des Datei-Dialogs im Browser konnte vor dem echten "change"-Event ausgel\xf6st werden, selbst wenn tats\xe4chlich eine Datei ausgew\xe4hlt wurde, wodurch die Auswahl stillschweigend als "nichts gew\xe4hlt" verworfen wurde. Jetzt wird so lange erneut gepr\xfcft (bis zu ~2s), bis die echte Auswahl eintrifft, statt eine feste Verz\xf6gerung zu raten.')
+B.a3m=new A.aA("1.0.101",'Zorunlu g\xfcncelleme kilit ekran\u0131 kald\u0131r\u0131ld\u0131 \u2014 art\u0131k her g\xfcncelleme RideAtlas tarz\u0131: tek seferlik "G\xfcncelleme var" sorusu, ard\u0131ndan indirme arka planda s\xfcrerken haritay\u0131 hi\xe7 kilitlemiyor. \u0130ndirme y\xfczdesi art\u0131k alttaki durum \xe7ubu\u011funda g\xf6r\xfcn\xfcyor.','Removed the mandatory-update lock screen \u2014 every update is now RideAtlas-style: a one-time "Update available" prompt, then the download runs in the background without ever locking the map. Download percentage now shows in the bottom status chip.','Der Sperrbildschirm f\xfcr Pflicht-Updates wurde entfernt \u2014 jedes Update l\xe4uft jetzt im RideAtlas-Stil: eine einmalige Abfrage "Update verf\xfcgbar", danach l\xe4uft der Download im Hintergrund, ohne die Karte zu sperren. Der Download-Prozentsatz erscheint jetzt im unteren Statuschip.')
+B.a1M=new A.aA("1.0.100","En uzak zoom art\u0131k ekran geni\u015fli\u011fine tam d\xfcnyay\u0131 (360\xb0) s\u0131\u011fd\u0131r\u0131yor \u2014 gerekirse kutuplar \xfcstten/alttan kesilir. Bu zoom\u2019da sa\u011fa-sola kayd\u0131rma yine a\xe7\u0131k (\xf6nce yak\u0131nla\u015ft\u0131rma \u015fart de\u011fil).","Max zoom-out now fits the full world width (360\xb0) to the screen \u2014 poles may be cropped top/bottom if needed. Panning left/right stays enabled at that zoom (no need to zoom in first).","Maximaler Zoom-out passt jetzt die volle Weltbreite (360\xb0) auf den Bildschirm \u2014 Pole k\xf6nnen oben/unten beschnitten werden. Schwenken links/rechts bleibt auf diesem Zoom m\xf6glich (kein vorheriges Reinzoomen n\xf6tig).")
+B.a2y=new A.aA("1.0.99","Pine t\u0131klay\u0131nca \xf6nizleme art\u0131k yaln\u0131zca o k\xfcmenin birka\xe7 medyas\u0131n\u0131 de\u011fil, o an haritada g\xf6r\xfcnen T\xdcM medyay\u0131 listeliyor (harita g\xf6r\xfcn\xfcm\xfc bozulmadan).","Tapping a pin now previews ALL media currently visible on the map, not just the few items in that cluster \u2014 without zooming the map away.","Tippen auf einen Pin zeigt jetzt ALLE aktuell auf der Karte sichtbaren Medien in der Vorschau, nicht nur die wenigen des Clusters \u2014 ohne die Karte wegzuzoomen.")
+B.a3e=new A.aA("1.0.98","G\xfcncelleme: kurulum ekran\u0131 a\xe7\u0131l\u0131nca eski s\xfcre\xe7 art\u0131k tamamen kapan\u0131yor (g\xf6rev listesinden de silinir). Harita en uzak zoom\u2019da s\xfcr\xfcklenince u\xe7larda tak\u0131l\u0131p z\u0131plama hissi giderildi \u2014 tek d\xfcnya ortalan\u0131r, pan kilitlenir; yak\u0131nla\u015f\u0131nca yine kayd\u0131r\u0131labilir.","Update: when the installer opens, the old process now fully exits (also removed from recents). At max zoom-out, edge pan jitter is gone \u2014 the single world stays centered and panning locks until you zoom back in.","Update: Beim \xd6ffnen des Installers beendet sich der alte Prozess jetzt vollst\xe4ndig (auch aus den Letzten Apps). Beim maximalen Herauszoomen kein Kanten-Ruckeln mehr \u2014 die eine Welt bleibt zentriert, Schwenken ist gesperrt bis zum Reinzoomen.")
+B.a1S=new A.aA("1.0.97","\u0130z ismi etiketi ekran kenar\u0131nda kesiliyordu \u2014 art\u0131k ekran i\xe7inde kalacak \u015fekilde kayd\u0131r\u0131l\u0131yor.","Track name labels were clipped at the screen edge \u2014 they now stay fully inside the viewport.","Track-Namensschilder wurden am Bildschirmrand abgeschnitten \u2014 sie bleiben jetzt vollst\xe4ndig im sichtbaren Bereich.")
+B.a30=new A.aA("1.0.96",'Haritay\u0131 k\xfc\xe7\xfclt\xfcnce yan yana birden fazla d\xfcnya a\xe7\u0131lmas\u0131 engellendi \u2014 en uzak zoom art\u0131k ekran\u0131n s\u0131\u011fd\u0131rabildi\u011fi tek d\xfcnyan\u0131n tamam\u0131. "S\u0131\u011fd\u0131r" da ayn\u0131 tek-d\xfcnya taban\u0131na sayg\u0131 duyuyor.','Pinching out no longer tiles multiple worlds side by side \u2014 the farthest zoom is now exactly one full world that fits the screen. "Fit all" respects that same single-world floor.',"Herauszoomen zeigt keine mehreren Welten nebeneinander mehr \u2014 der weiteste Zoom ist genau eine volle Welt, die auf den Bildschirm passt. \u201eAlles einpassen\u201c respektiert dieselbe Ein-Welt-Untergrenze.")
+B.a2q=new A.aA("1.0.95",'"S\u0131\u011fd\u0131r" tu\u015fu d\xfcnya kenar-k\u0131s\u0131t\u0131 y\xfcz\xfcnden geni\u015f yay\u0131lan iz/medyay\u0131 (\xf6r. Amerika + Tayland) dikey telefonda hi\xe7 s\u0131\u011fd\u0131ram\u0131yordu \u2014 kamera art\u0131k yaln\u0131zca merkezi d\xfcnyada tutuyor; t\xfcm g\xf6r\xfcn\xfcr iz ve medya tek bak\u0131\u015fta s\u0131\u011fd\u0131r\u0131l\u0131yor.','"Fit all" could not fit widely spread tracks/media (e.g. America + Thailand) on a tall phone because the world edge constraint blocked the required zoom-out \u2014 the camera now only keeps its center in the world, so every visible track and media item fits in one view.','"Alles einpassen" konnte weit verstreute Tracks/Medien (z. B. Amerika + Thailand) auf einem hohen Telefon nicht einpassen, weil die Welt-Randbegrenzung den n\xf6tigen Zoom-out blockierte \u2014 die Kamera h\xe4lt jetzt nur noch ihren Mittelpunkt in der Welt, sodass alle sichtbaren Tracks und Medien in eine Ansicht passen.')
+B.a2l=new A.aA("1.0.94",'Android g\xfcncellemesi: kurulum ekran\u0131 a\xe7\u0131ld\u0131ktan sonra eski s\xfcre\xe7 art\u0131k kendini kapat\u0131yor \u2014 eskisine geri d\xf6n\xfclm\xfcyor. "S\u0131\u011fd\u0131r" tu\u015fu, harita zaten hedefteyken de reddedilmi\u015f say\u0131p anlams\u0131zca t\xfcm d\xfcnyaya zumluyordu \u2014 d\xfczeltildi. \u0130z art\u0131k sadece rozetinden de\u011fil, \xe7izginin herhangi bir noktas\u0131ndan da isim etiketini a\xe7\u0131p kapat\u0131yor. Bir pine t\u0131klay\u0131nca \xf6nizleme, t\u0131klanan tek medya yerine o an haritada g\xf6z\xfcken T\xdcM medyayla a\xe7\u0131l\u0131yor; \xf6nizleme kapan\u0131nca harita, k\xfcme i\xe7in zumlamadan \xf6nceki h\xe2line d\xf6n\xfcyor.','Android update: after the installer opens, the old process now closes itself instead of leaving you back in the stale version. "Fit all" was treating an already-on-target map as a rejection and zooming out to the whole world for no reason \u2014 fixed. Tracks now toggle their name label from any point along the line, not just the small badge. Tapping a pin now opens the preview with ALL media currently visible on the map, not just the one tapped; closing the preview returns the map to its view from before it zoomed into that cluster.','Android-Update: Nach dem \xd6ffnen des Installers beendet sich der alte Prozess jetzt selbst, statt in der alten Version zu bleiben. "Alles einpassen" behandelte eine bereits am Ziel befindliche Karte f\xe4lschlich als abgelehnt und zoomte grundlos auf die ganze Welt \u2014 behoben. Tracks zeigen ihr Namensschild jetzt bei Tipp auf einen beliebigen Punkt der Linie, nicht nur auf das kleine Abzeichen. Tippen auf einen Pin \xf6ffnet die Vorschau jetzt mit ALLEN aktuell auf der Karte sichtbaren Medien statt nur dem angetippten; beim Schlie\xdfen kehrt die Karte zur Ansicht vor dem Einzoomen in den Cluster zur\xfcck.')
+B.a2u=new A.aA("1.0.93",'"S\u0131\u011fd\u0131r" geni\u015f enlem/boylam yay\u0131l\u0131m\u0131nda (\xf6r. Amerika + Tayland + Avrupa) dar telefon ekran\u0131nda ortal\u0131yor ama kenarlardaki izleri d\u0131\u015far\u0131da b\u0131rak\u0131yordu \u2014 enlemi d\xfcnya s\u0131n\u0131r\u0131nda tutan zoom, boylam\u0131 s\u0131\u011fd\u0131rmak i\xe7in gerekenden daha yak\u0131n kal\u0131yordu. \u0130deal s\u0131\u011fd\u0131rma reddedilirse art\u0131k her noktay\u0131 kapsayan t\xfcm-d\xfcnya g\xf6r\xfcn\xfcm\xfcne d\xfc\u015f\xfcyor.','"Fit all" on a very wide spread (e.g. America + Thailand + Europe) centered on a narrow phone screen but left the edge tracks out of view \u2014 the zoom that kept latitude within world bounds stayed too close-in to also fit the longitude spread. When the ideal fit is rejected it now falls back to a whole-world view that always covers every point.','"Alles einpassen" bei sehr weiter Streuung (z. B. Amerika + Thailand + Europa) zentrierte auf einem schmalen Telefonbildschirm, lie\xdf aber die Tracks am Rand au\xdfen vor \u2014 der Zoom, der die Breite innerhalb der Weltgrenzen hielt, blieb zu nah, um auch die L\xe4ngengrad-Streuung einzupassen. Wird die ideale Einpassung abgelehnt, f\xe4llt es jetzt auf eine Weltansicht zur\xfcck, die immer jeden Punkt abdeckt.')
+B.a35=new A.aA("1.0.92","G\xfcncelleme: kurulumdan d\xf6n\xfcnce ayn\u0131 s\xfcr\xfcm\xfc tekrar tekrar \xf6nermiyordu; her zaman do\u011frudan en son APK (ara s\xfcr\xfcm yok).","Updates: no more re-prompting the same version after install; always jumps straight to the latest APK (skips intermediates).","Updates: dieselbe Version nach der Installation nicht erneut anbieten; immer direkt die neueste APK (Zwischenversionen \xfcberspringen).")
+B.a33=new A.aA("1.0.91","Zum / s\u0131\u011fd\u0131r ikonu: d\xfcnya-k\u0131s\u0131t\u0131 ideal zoom\u2019u reddedince harita hi\xe7 k\u0131p\u0131rdam\u0131yordu \u2014 art\u0131k en uygun zoom\u2019a d\xfc\u015f\xfcp yine s\u0131\u011fd\u0131r\u0131yor.","Fit/zoom icon: when the world-repeat guard rejected the ideal zoom the map did nothing \u2014 now climbs to the nearest allowed zoom and still fits.","Einpassen/Zoom: Wenn die Welt-Wiederholungsbegrenzung den Idealzoom ablehnte, bewegte sich die Karte nicht \u2014 jetzt zum n\xe4chsten erlaubten Zoom und trotzdem einpassen.")
+B.a2o=new A.aA("1.0.90","Uygulama ad\u0131 yeniden MediaAtlas oldu. \u0130z \xe7izgisindeki a\u015f\u0131r\u0131 ekran-\xfcst\xfc sadele\u015ftirme (2.5\u21920.4) da\u011f ge\xe7idi gibi virajl\u0131 yollarda k\xf6\u015feleri kesip yolu takip etmeyen kaba bir \xe7izgi b\u0131rak\u0131yordu \u2014 d\xfczeltildi. G\xf6r\xfcnt\xfcleyicide foto\u011fraf/video silme tu\u015fu eklendi. \u0130z rozetine t\u0131klay\u0131nca ismi bir etiket kutusunda g\xf6sterir, tekrar t\u0131klay\u0131nca gizler. Medya/iz/konum/t\xfcr a\xe7\u0131l\u0131r kutular\u0131 art\u0131k d\u0131\u015far\u0131ya t\u0131klay\u0131nca kapan\u0131yor.","App name is MediaAtlas again. Track lines had overly aggressive on-screen simplification (2.5\u21920.4) that cut corners on winding roads like mountain passes into a blocky line not following the road \u2014 fixed. Added a delete button in the media viewer. Tapping a track badge now shows its name in a label; tapping again hides it. The media/track/location/kind dropdown panels now close on an outside tap.","Der App-Name ist wieder MediaAtlas. Die Bildschirm-Vereinfachung der Track-Linien war zu aggressiv (2.5\u21920.4) und schnitt bei kurvenreichen Stra\xdfen wie Bergp\xe4ssen Ecken ab, sodass die Linie der Stra\xdfe nicht folgte \u2014 behoben. L\xf6sch-Button im Medienbetrachter hinzugef\xfcgt. Tippen auf ein Track-Abzeichen zeigt jetzt den Namen in einem Label; erneutes Tippen blendet ihn aus. Die Dropdown-Felder f\xfcr Medien/Tracks/Standort/Art schlie\xdfen sich jetzt bei einem Tipp au\xdferhalb.")
+B.a1W=new A.aA("1.0.89",'"S\u0131\u011fd\u0131r" h\xe2l\xe2 d\xfcnya \xe7ap\u0131nda yay\u0131lan veriyi tam g\xf6steremiyordu: b\xfcy\xfck dolgu (\xf6zellikle \xfcst bo\u015fluk), d\xfcnya-tekrar\u0131n\u0131 \xf6nleyen k\u0131s\u0131tla \xe7ak\u0131\u015f\u0131p gereken uzakla\u015fmay\u0131 engelliyordu. S\u0131n\u0131rlar zaten d\xfcnya \xf6l\xe7e\u011fine yak\u0131nsa dolgu otomatik azal\u0131yor.','"Fit all" still couldn\'t fully show world-spanning data: the large padding (especially the top gap) conflicted with the world-repeat guard, blocking the zoom-out it needed. Padding now shrinks automatically when the bounds are already near world scale.','"Alles einpassen" zeigte weltweit verteilte Daten immer noch nicht vollst\xe4ndig: der gro\xdfe Abstand (besonders oben) kollidierte mit dem Schutz gegen Weltwiederholung und blockierte das n\xf6tige Herauszoomen. Abstand schrumpft jetzt automatisch, wenn die Grenzen schon Weltma\xdfstab haben.')
+B.a37=new A.aA("1.0.88","\"S\u0131\u011fd\u0131r\", d\xfcnya \xe7ap\u0131nda yay\u0131lan izleri (\xf6r. Amerika + Tayland + Avrupa) tam g\xf6steremiyordu \u2014 1.0.84'te d\xfcnya tekrar\u0131n\u0131 \xf6nlemek i\xe7in eklenen sabit minZoom, gereken d\xfc\u015f\xfck zoom'u engelliyordu. Kald\u0131r\u0131ld\u0131.",'"Fit all" couldn\'t show tracks spread across the whole world (e.g. America + Thailand + Europe) - the fixed minZoom added in 1.0.84 to stop the world repeating was blocking the lower zoom that fit needed. Removed.','"Alles einpassen" konnte weltweit verteilte Tracks (z. B. Amerika + Thailand + Europa) nicht vollst\xe4ndig zeigen \u2014 der in 1.0.84 gegen die Weltwiederholung hinzugef\xfcgte feste minZoom blockierte den daf\xfcr n\xf6tigen niedrigeren Zoom. Entfernt.')
+B.a2_=new A.aA("1.0.87","\xc7ok say\u0131da iz a\xe7\u0131kken hepsi ayn\u0131 renkti \u2014 art\u0131k her iz farkl\u0131, birbirinden ay\u0131rt edilebilir bir renk al\u0131yor.","With many tracks visible, they all had the same color \u2014 each track now gets a distinct, easy-to-tell-apart color.","Bei vielen sichtbaren Tracks hatten alle dieselbe Farbe \u2014 jeder Track bekommt jetzt eine eigene, gut unterscheidbare Farbe.")
+B.a2M=new A.aA("1.0.86","\u0130z \xe7izimi \xe7ok kaba kal\u0131yordu: haritan\u0131n kendi katman\u0131, 30 iz a\xe7\u0131kken tavan\u0131 500 noktaya kadar d\xfc\u015f\xfcr\xfcyordu (eski kaba algoritmayla ayn\u0131 sonu\xe7). O ikinci s\u0131n\u0131rlama kald\u0131r\u0131ld\u0131 \u2014 RideAtlas gibi tek sadele\u015ftirme katman\u0131 kald\u0131.","Track lines were still very coarse: the map's own display layer was capping each track down to as low as 500 points when many tracks were visible at once (same result as the old crude algorithm). Removed that second cap \u2014 one simplification layer now, like RideAtlas.","Track-Linien blieben sehr grob: Die eigene Anzeigeebene der Karte begrenzte jeden Track bei vielen sichtbaren Tracks auf bis zu 500 Punkte (gleiches Ergebnis wie der alte grobe Algorithmus). Diese zweite Begrenzung entfernt \u2014 jetzt nur noch eine Vereinfachungsebene wie bei RideAtlas.")
+B.a2f=new A.aA("1.0.85",'iPhone\'da GPX/KML se\xe7iciyi a\xe7\u0131nca gereksiz "Foto\u011fraf Kitapl\u0131\u011f\u0131" / "Video \xc7ek" se\xe7enekleri \xe7\u0131k\u0131yordu \u2014 art\u0131k sadece dosya se\xe7ici geliyor.','Opening the GPX/KML picker on iPhone showed unnecessary "Photo Library" / "Take Photo or Video" options \u2014 now only the file browser opens.','Der GPX/KML-Dateiausw\xe4hler auf dem iPhone zeigte unn\xf6tige Optionen \u201eFotomediathek" / \u201eFoto oder Video aufnehmen" \u2014 jetzt \xf6ffnet sich nur die Dateiauswahl.')
+B.a3h=new A.aA("1.0.84","Haritay\u0131 \xe7ok k\xfc\xe7\xfclt\xfcnce d\xfcnya yan yana tekrar tekrar \xe7\u0131k\u0131yordu \u2014 art\u0131k tek d\xfcnyada kilitli.","Zooming the map way out repeated the world side by side \u2014 now locked to a single world view.","Beim starken Herauszoomen wiederholte sich die Welt nebeneinander \u2014 jetzt auf eine einzelne Weltansicht begrenzt.")
+B.a3_=new A.aA("1.0.83","\u0130z \xe7izimi RideAtlas gibi k\xf6\u015fe koruyarak inceltiliyor (sabit indeks-ad\u0131m\u0131 k\xf6\u015feleri siliyordu); pan/zoom s\u0131ras\u0131nda yeniden \xe7izilmiyor (iz listesi de\u011fi\u015fmedik\xe7e).","Track lines now thin RideAtlas-style, keeping corners (fixed-step decimation was erasing them); no longer rebuilt during pan/zoom (only when the track set itself changes).","Track-Linien d\xfcnnen jetzt wie RideAtlas aus, Ecken bleiben erhalten (festes Indexraster l\xf6schte sie); kein Neuzeichnen bei Pan/Zoom (nur wenn sich die Track-Liste \xe4ndert).")
+B.a26=new A.aA("1.0.82","1.0.67\u20131.0.81 aras\u0131 geri al\u0131nd\u0131 (3D d\xfcnya, pin stilleri, ekran ortas\u0131 \u015ferit vb.) \u2014 yava\u015fl\u0131k ve gerek duyulmamas\u0131 nedeniyle 1.0.66 taban\u0131na d\xf6n\xfcld\xfc.","Reverted 1.0.67\u20131.0.81 (3D globe, pin styles, media strip, etc.) \u2014 rolled back to the 1.0.66 baseline due to slowness and no longer being needed.","1.0.67\u20131.0.81 zur\xfcckgesetzt (3D-Globus, Pin-Stile, Medienleiste usw.) \u2014 wegen Verlangsamung und Nichtbedarf auf 1.0.66-Basis zur\xfcckgekehrt.")
+B.a24=new A.aA("1.0.66","Harita pan/zoom kilitlenmesi: \u0131s\u0131 pinleri hareket s\u0131ras\u0131nda gizlenir; izler sadele\u015ftirildi.","Map pan/zoom freeze: hide heat pins while moving; lighter track polylines.","Karten-Pan/Zoom-Freeze: Heat-Pins beim Bewegen aus; leichtere Track-Linien.")
+B.a2K=new A.aA("1.0.65","Telefon tarama \xf6zeti: Konumlular\u0131 / Konumsuzlar\u0131 G\xf6ster; rapor a\xe7\u0131k kal\u0131r.","Phone scan report: Show Located / Show Missing; report stays open.","Telefon-Scan-Bericht: Mit / Ohne Standort zeigen; Bericht bleibt offen.")
+B.a1Y=new A.aA("1.0.64","Telefonda GX012490 gibi GoPro b\xf6l\xfcm adlar\u0131 + .THM: GoPro ve derin GPMF GPS.","Phone GX012490-style GoPro chapter names: GoPro kind + deep GPMF GPS.","Telefon GX012490 GoPro-Kapitelnamen: GoPro-Art + tiefes GPMF-GPS.")
+B.a39=new A.aA("1.0.63","Web deploy d\xfczeltmesi; GPS arka planda harita a\xe7\u0131k; g\xfcncelleme metni sade; eski s\xfcr\xfcm kapan\u0131r.","Web deploy fix; map live during GPS retry; simpler update text; old app exits.","Web-Deploy-Fix; Karte bei GPS-Retry live; k\xfcrzerer Update-Text; alte App beendet.")
+B.a2b=new A.aA("1.0.62","\u0130z s\u0131ras\u0131 yaln\u0131zca GPX/KML rota zaman\u0131na g\xf6re; y\xfckleme tarihi kullan\u0131lmaz.","Track order uses GPX/KML route time only; import date ignored.","Track-Reihenfolge nur nach GPX/KML-Routenzeit; Importdatum ignoriert.")
+B.a2L=new A.aA("1.0.61","Eski yumu\u015fak \u0131s\u0131 haritas\u0131 geri; rota rozeti k\xfc\xe7\xfck ve lekelerin \xfcst\xfcnde.","Restored soft heat blobs; smaller route badge above heat markers.","Weiche Heat-Blobs zur\xfcck; kleineres Routen-Badge \xfcber Heat-Markern.")
+B.a2I=new A.aA("1.0.60","\u0130zler listesi: rota tarihine g\xf6re yeniden eskiye (GPX saati).","Tracks list: newest-to-oldest by route date (GPX time).","Track-Liste: nach Routendatum absteigend (GPX-Zeit).")
+B.a2e=new A.aA("1.0.59","Android DJI: galeri .SRT GPS + HEVC oynatma d\xfczeltmesi.","Android DJI: gallery .SRT GPS + HEVC playback fix.","Android DJI: Galerie-.SRT-GPS + HEVC-Wiedergabe.")
+B.a2C=new A.aA("1.0.58","Konumum d\xfczeltmesi; a\xe7\u0131l\u0131\u015fta hafif telefon taramas\u0131 + \xf6zet; \xabyeni medya bulundu\xbb.","My-location fix; startup light phone scan + summary; \xabnew media found\xbb copy.","Standort-Fix; leichter Start-Scan + Zusammenfassung; \xabneue Medien\xbb Text.")
+B.a25=new A.aA("1.0.57","\u0130zler listesi: en son kay\u0131t edilen \xfcstte.","Tracks list: newest registered first.","Track-Liste: neueste Registrierung oben.")
+B.a2E=new A.aA("1.0.56","G\xfcncelleme arka planda + uyar\u0131; harita k\xfcme \xf6nbelle\u011fi / iz sadele\u015ftirme (ANR).","Background update + banner; map cluster cache / track downsample (ANR).","Update im Hintergrund + Hinweis; Cluster-Cache / Track-Downsample (ANR).")
+B.a1X=new A.aA("1.0.55","GPS yeniden dene arka planda + rapor; GX telefon videosu (yanl\u0131\u015f GoPro d\xfczeltmesi); tarama h\u0131zland\u0131.","GPS retry in background + report; GX phone videos (not false GoPro); faster scan.","GPS-Retry im Hintergrund + Bericht; GX-Handyvideos (kein falsches GoPro); schneller Scan.")
+B.a1R=new A.aA("1.0.54","G\xfcncelleme diyalo\u011fu: Sizin / G\xfcncel s\xfcr\xfcm; uzun a\xe7\u0131klama kald\u0131r\u0131ld\u0131.","Update dialog: Yours / Latest versions; drop long copy.","Update-Dialog: Ihre / Aktuelle Version; langer Text weg.")
+B.a3l=new A.aA("1.0.53","Birle\u015fik: uygulama i\xe7i video; h\u0131zl\u0131 telefon tarama; Tamam \xf6zeti; konumum; k\xfcmede yana kayd\u0131rma.","Combined: in-app video; fast phone scan; OK summary; my location; cluster swipe.","Kombi: In-App-Video; schneller Telefonscan; OK-Zusammenfassung; Standort; Cluster-Wischen.")
+B.a2p=new A.aA("1.0.52","T\xfcm telefon: kay\u0131tl\u0131 atla + GPS; \xf6zet Tamam; izler d\u0131\u015far\u0131 t\u0131k; GPX\u2260galeri; konumum butonu.","Whole phone skip+GPS; OK dialog; tracks outside-tap; GPX\u2260gallery; my-location button.","Telefon skip+GPS; OK-Dialog; Spuren Au\xdfentipp; GPX\u2260Galerie; Mein-Standort-Button.")
+B.a3o=new A.aA("1.0.51","Android: telefon videolar\u0131 content URI ile uygulama i\xe7inde; codec olmazsa sistem oynat\u0131c\u0131.","Android: play phone videos in-app via content URI; system player if codec fails.","Android: Telefonvideos per content URI in-App; Systemplayer bei Codec-Fehler.")
+B.a2v=new A.aA("1.0.50","\xc7oklu GPX; se\xe7ici already_active d\xfczeltmesi; izler haritada ad\u0131m ad\u0131m; yinelenen rota uyar\u0131s\u0131 1 sn.","Multi GPX; fix picker already_active; progressive map add; 1s duplicate toast.","Mehrere GPX; already_active behoben; schrittweise Karte; 1s Duplikat-Hinweis.")
+B.a21=new A.aA("1.0.49","Drive \u2260 Google Foto netle\u015ftirildi; OAuth yoksa k\u0131sa yard\u0131m; Foto i\xe7in T\xfcm telefon.","Clarify Drive \u2260 Google Photos; short OAuth help; use Whole phone for Photos.","Drive \u2260 Google Fotos klar; kurze OAuth-Hilfe; Fotos = Ganzes Telefon.")
+B.a2X=new A.aA("1.0.48","\u0130z \xfcst\xfc medya: 2.5 km + segment; zaman (\xb12s) ile GPS\u2019siz GoPro yerle\u015ftirilir.","On-track media: 2.5 km + segments; time (\xb12h) places GPS-less GoPros.","Medien auf Spur: 2,5 km + Segmente; Zeit (\xb12h) platziert GoPros ohne GPS.")
+B.a29=new A.aA("1.0.47","\u0130z kutusu=harita; T\xfcm\xfc yeterli; k\xfc\xe7\xfck net pinler; iz \xfczerindeki / gizle medya.","Track checkbox=map; All only; smaller pins; media on-track / hide filters.","Spur-Checkbox=Karte; nur Alle; kleinere Pins; Medien auf Spur / ausblenden.")
+B.a28=new A.aA("1.0.46","Harita kayd\u0131r/zoom: izler pan s\u0131ras\u0131nda yeniden \xe7izilmez (RideAtlas gibi ANR yok).","Map pan/zoom: tracks not rebuilt during gestures (no ANR, like RideAtlas).","Karte schwenken/zoomen: Spuren nicht neu gebaut (kein ANR, wie RideAtlas).")
+B.a2W=new A.aA("1.0.45","GPS yeniden dene: arka planda (ANR yok); GoPro dosya sonu GPMF; t\xfcr chip\u2019leriyle ayr\u0131 tara.","GPS retry: background (no ANR); GoPro end-of-file GPMF; per-kind via chips.","GPS-Retry: Hintergrund (kein ANR); GoPro GPMF am Dateiende; je Typ per Chip.")
+B.a1Q=new A.aA("1.0.44","S\u0131\u011fd\u0131r: kuzey yukar\u0131 + tam ekran; izler k\xfc\xe7\xfck zoom\u2019da kal\u0131n \xe7izgi + rozet.","Fit-all: north-up + fill screen; tracks thick + badge at low zoom.","Einpassen: Norden oben; Spuren bei Zoom-out dick + Badge.")
+B.a2i=new A.aA("1.0.43","Yeniden tara \xe7ift ekleme yok: sabit telefon kayna\u011f\u0131 + asset id anahtar\u0131.","Rescan no longer doubles media: stable phone source + asset-id key.","Neu-Scan verdoppelt Medien nicht: stabile Telefon-Quelle + Asset-ID.")
+B.a2w=new A.aA("1.0.42","\u0130ptal tu\u015fu: dilimli okuma + s\u0131k kontrol \u2014 gecikme azal\u0131r; belirgin \u0130ptal butonu.","Cancel: chunked reads + frequent checks \u2014 less delay; clearer Cancel button.","Abbruch: st\xfcckweises Lesen + h\xe4ufige Checks \u2014 weniger Verz\xf6gerung.")
+B.a1T=new A.aA("1.0.41","GPS yeniden dene: denenmi\u015fleri atlar (ANR yok); yeniden tara yaln\u0131zca yenileri; iptal h\u0131zl\u0131; zorunlu g\xfcncelleme kapal\u0131.","GPS retry skips already-tried (no ANR); rescan only new; faster cancel; force-update off.","GPS-Retry \xfcberspringt Gepr\xfcfte (kein ANR); Neu-Scan nur neue; schneller Abbruch; Zwangsupdate aus.")
+B.a3j=new A.aA("1.0.40","Uzant\u0131s\u0131z Drive GPX\u2019leri tan\u0131r (iPhone+Android); i\xe7erikten parse.","Recognizes extensionless Drive GPX (iPhone+Android); parse by content.","Erkennt GPX ohne Endung (Drive) auf iPhone+Android; Inhalt-Parse.")
+B.a1U=new A.aA("1.0.39","GPX: Galeri de\u011fil Dosyalar; Android/iPhone medya butonlar\u0131 ayr\u0131ld\u0131; net hata metni.","GPX: Files not Gallery; Android/iPhone media buttons split; clearer errors.","GPX: Dateien statt Galerie; Android/iPhone-Medien getrennt; klare Fehler.")
+B.a2m=new A.aA("1.0.38","\u0130zler men\xfcs\xfc: \xe7oklu se\xe7im (biri/hepsi); b\xfcy\xfck GPX okuma + do\u011fru hata mesaj\u0131.","Tracks menu: multi-select (one/all); large GPX read + honest error messages.","Spur-Men\xfc: Mehrfachauswahl; gro\xdfe GPX-Dateien + klare Fehlermeldungen.")
+B.a3d=new A.aA("1.0.37","G\xfcncelleme ekran\u0131: tam ekran b\xfcy\xfck y\xfczde (RideAtlas/GPX tarz\u0131).","Update screen: full-screen large percent (RideAtlas/GPX style).","Update-Bildschirm: gro\xdfer Prozentwert im Vollbild (RideAtlas/GPX-Stil).")
+B.a3f=new A.aA("1.0.36","Tek tu\u015f g\xfcncelleme: ara s\xfcr\xfcm yok, do\u011frudan en son APK; indirmede y\xfczde g\xf6sterilir.","One-tap update: jump straight to latest APK (no intermediate versions); download shows %.","Ein-Tipp-Update: direkt neueste APK (keine Zwischenversionen); Download zeigt %.")
+B.a2B=new A.aA("1.0.35","Sabit indirme: android-latest/MedyaAtlas.apk; web ayn\u0131 adrese yaz\u0131l\u0131r (s\xfcr\xfcm klas\xf6r\xfc yok).","Stable download: android-latest/MedyaAtlas.apk; web overwrites same URL (no version folders).","Fester Download: android-latest/MedyaAtlas.apk; Web \xfcberschreibt dieselbe URL.")
+B.a2O=new A.aA("1.0.34","GPX se\xe7icide yaln\u0131zca Dosyalar (galeri/kamera yok); web videolar uygulama i\xe7inde oynar.","GPX picker shows Files only (no gallery/camera); web videos play in-app.","GPX-Auswahl nur Dateien (keine Galerie/Kamera); Web-Videos in der App.")
+B.a2D=new A.aA("1.0.33","GPX/KML se\xe7ici d\xfczeltmesi (\xf6zellikle iPhone Safari); dosya filtresi engeli kald\u0131r\u0131ld\u0131.","GPX/KML picker fix (esp. iPhone Safari); no longer blocked by file filters.","GPX/KML-Auswahl korrigiert (bes. iPhone Safari); Dateifilter blockiert nicht mehr.")
+B.a2c=new A.aA("1.0.32","GPX/KML/KMZ iz y\xfckleme; kaynaklar: Klas\xf6r, Galeri, T\xfcm telefon, Google Drive.","GPX/KML/KMZ track import; sources: Folder, Gallery, Whole phone, Google Drive.","GPX/KML/KMZ-Track-Import; Quellen: Ordner, Galerie, Ganzes Telefon, Google Drive.")
+B.a3i=new A.aA("1.0.31","Kaynaklar sade: Klas\xf6r/Galeri/Telefon; her kaynakta \xabyeniden tara\xbb.","Sources simplified: Folder/Gallery/Phone; sync on each source to rescan.","Quellen vereinfacht: Ordner/Galerie/Telefon; Sync pro Quelle zum erneuten Scannen.")
+B.a2a=new A.aA("1.0.30","G\xfcncelleme d\xf6ng\xfcs\xfc: uygulama art\u0131k cache d\u0131\u015f\u0131 /r/1.0.30/ yolundan a\xe7\u0131l\u0131r (28\u219429 tak\u0131lmas\u0131).","Update loop fix: app opens from cache-bust path /r/1.0.30/ (stops 28\u219429 bounce).","Update-Schleife: App startet \xfcber Cache-freien Pfad /r/1.0.30/.")
+B.a2R=new A.aA("1.0.29","iPhone g\xfcncelleme tak\u0131lmas\u0131: go.html temiz giri\u015f; Ana Ekran ikonunu silip Safari\u2019den go.html a\xe7\u0131n.","iPhone update stuck: clean go.html entry; delete Home Screen icon and open go.html in Safari.","iPhone-Update h\xe4ngt: sauberer go.html-Einstieg; Home-Screen-Icon l\xf6schen und go.html in Safari \xf6ffnen.")
+B.a3c=new A.aA("1.0.28","Zorunlu g\xfcncelleme iPhone\u2019da ger\xe7ekten yeniler: SW/cache temizlenir, eski main.dart.js tak\u0131lmaz.","Forced update really refreshes on iPhone: clears SW/cache so old main.dart.js cannot stick.","Zwangsupdate aktualisiert auf iPhone wirklich: SW/Cache wird geleert, altes main.dart.js bleibt nicht h\xe4ngen.")
+B.a2Y=new A.aA("1.0.27","Web g\xfcncelleme: canl\u0131 version.json da kontrol edilir (yaln\u0131zca Pages deploy yetmez diye uyar\u0131 ka\xe7mas\u0131n).","Web updates: also checks live version.json so a Pages-only deploy still prompts.","Web-Updates: pr\xfcft auch live version.json, damit Pages-Deploy allein warnt.")
+B.a3n=new A.aA("1.0.26","\xd6l\xfc blob URL yok: sekmeyi kapat\u0131nca k\u0131r\u0131k ikon yerine \xabyeniden se\xe7in\xbb; blob indeksine yaz\u0131lmaz.","No dead blob URLs: after closing the tab you get \u201creselect\u201d, not a broken icon; blobs stay out of the index.","Keine toten Blob-URLs: nach Tab-Schlie\xdfung \u201eerneut ausw\xe4hlen\u201c statt kaputtem Icon; Blobs nicht im Index.")
+B.a2s=new A.aA("1.0.25","B\xfcy\xfck k\xfct\xfcphanede Galeri'den ekleme art\u0131k yava\u015flam\u0131yor.","Adding from Gallery no longer slows down as your library grows.","Hinzuf\xfcgen aus der Galerie wird bei gro\xdfer Bibliothek nicht mehr langsam.")
+B.a2J=new A.aA("1.0.24","\xabYeniden dene\xbb art\u0131k web/iPhone\u2019da da \xe7al\u0131\u015f\u0131yor \u2014 dosya se\xe7im oturumundan GPS okur.","\u201cRetry\u201d now works on web/iPhone too \u2014 reads GPS from the in-session file.","\u201eErneut versuchen\u201c funktioniert jetzt auch im Web/iPhone \u2014 liest GPS aus der Sitzungsdatei.")
+B.a2P=new A.aA("1.0.23","Web video: yava\u015f uygulama i\xe7i player yok \u2014 do\u011frudan Safari\u2019de a\xe7\u0131l\u0131r.","Web video: skip slow in-app player \u2014 opens in Safari immediately.","Web-Video: kein langsamer In-App-Player \u2014 sofort in Safari.")
+B.a2g=new A.aA("1.0.22","Web video se\xe7imi: OK sonras\u0131 dosya okunmaz; blob/GPS/\xf6nizleme ertelenir.","Web video pick: no file reads after OK; blob/GPS/preview deferred.","Web-Video: nach OK keine Dateilesung; Blob/GPS/Vorschau sp\xe4ter.")
+B.a2V=new A.aA("1.0.21","Tek video OK sonras\u0131 bekleme yok; \xabkopyalanmad\u0131\xbb yaz\u0131s\u0131 kald\u0131r\u0131ld\u0131.","No wait after OK for a single video; removed \u201cnot copied\u201d status text.","Kein Warten nach OK bei einem Video; \u201enicht kopiert\u201c-Text entfernt.")
+B.a31=new A.aA("1.0.20","Web: OK sonras\u0131 an\u0131nda ekle; GPS arka planda (bekleme yok).","Web: add instantly after OK; GPS in background (no long wait).","Web: sofort nach OK hinzuf\xfcgen; GPS im Hintergrund.")
+B.a1O=new A.aA("1.0.19","Dosya kopyas\u0131 yok: yaln\u0131zca indeks; eski Hive medya kopyalar\u0131 silindi.","No file copies: index only; cleared old Hive media copies.","Keine Dateikopien: nur Index; alte Hive-Medienkopien gel\xf6scht.")
+B.a2d=new A.aA("1.0.18","Web: \xe7oklu se\xe7im donmas\u0131 azalt\u0131ld\u0131; HEIC \xf6nizleme; GoPro HEVC i\xe7in Safari\u2019de a\xe7.","Web: faster multi-select; HEIC thumbs; open GoPro HEVC in Safari.","Web: schnellere Mehrfachauswahl; HEIC-Vorschau; GoPro-HEVC in Safari.")
+B.a2Z=new A.aA("1.0.17","GPS\u2019siz medya listesi \xfcst \xe7ubu\u011fun arkas\u0131nda kalm\u0131yor; ba\u015fl\u0131k alt\u0131nda a\xe7\u0131k liste.","No-GPS media list no longer hides behind the top bar; clear list below header.","Medien ohne GPS nicht mehr hinter der Leiste; klare Liste unter dem Header.")
+B.a32=new A.aA("1.0.16","iPhone: Favori/galeri se\xe7imi Safari\u2019de i\xe7eri al\u0131n\u0131r; Se\xe7\u2192i\u015faretle\u2192Ekle (video oynatmadan).","iPhone: Favorites/gallery selection imports on Safari; Select\u2192tap\u2192Add (no video play).","iPhone: Favoriten/Galerie-Auswahl in Safari; Ausw\xe4hlen\u2192tippen\u2192Hinzuf\xfcgen.")
+B.a2A=new A.aA("1.0.15","iPhone web: \xf6nizleme, foto/video oynatma ve GPS okuma (blob + Hive bayt).","iPhone web: preview, photo/video playback and GPS (blob + Hive bytes).","iPhone-Web: Vorschau, Foto/Video-Wiedergabe und GPS (Blob + Hive).")
+B.a1L=new A.aA("1.0.14","Favoriler (t\xfcm\xfc) Android/iOS uygulamas\u0131nda; web\u2019de \xe7oklu se\xe7im rehberi.","Add all Favorites on Android/iOS app; guided multi-select on web.","Alle Favoriten in der Android/iOS-App; Mehrfachauswahl-Hilfe im Web.")
+B.a1P=new A.aA("1.0.13","Haritada \u0131s\u0131 lekesi; t\u0131klan\u0131nca dairesel foto pin + tarihe g\xf6re medya paneli.","Heat blobs on the map; tap shows circular photo pin + date-grouped media panel.","Heat-Blobs auf der Karte; Tippen zeigt Foto-Pin + nach Datum gruppierte Medien.")
+B.a1V=new A.aA("1.0.12","Ana Ekrana/Desktop\u2019a Ekle i\xe7in k\xf6k apple-touch-icon (eski Flutter ikonu kalkar).","Root apple-touch-icon for Add to Home/Desktop (removes old Flutter icon).","Root-apple-touch-icon f\xfcr \u201eZum Home/Desktop\u201c (altes Flutter-Icon weg).")
+B.a2F=new A.aA("1.0.11","MedyaAtlas marka ikonu (web/iPhone); web\u2019de g\xfcncelleme kontrol\xfc + sayfa yenileme.","MedyaAtlas brand icons for web/iPhone; web update check + page reload.","MedyaAtlas-Markensymbol f\xfcr Web/iPhone; Web-Updatepr\xfcfung + Seitenreload.")
+B.a2T=new A.aA("1.0.10","iPhone web \xf6nbelle\u011fi temizlendi; GitHub Pages\u2019te g\xfcncel Flutter s\xfcr\xfcm\xfc.","Cleared iPhone web cache; GitHub Pages serves the current Flutter build.","iPhone-Web-Cache geleert; GitHub Pages liefert den aktuellen Flutter-Build.")
+B.a36=new A.aA("1.0.9","\u0130ptal alt tarama \xe7ubu\u011funda; b\xfcy\xfck diskte DCIM/GoPro/DJI \xf6nce ve GPS okuma; iPhone i\xe7in web (dosya se\xe7ici).","Cancel on bottom scan bar; prioritize DCIM/GoPro/DJI + GPS on large disks; web for iPhone file pick.","Abbruch in der unteren Scan-Leiste; DCIM/GoPro/DJI zuerst + GPS; Web f\xfcr iPhone-Dateiauswahl.")
+B.a20=new A.aA("1.0.8","SD kart Android/data izin hatas\u0131 atlan\u0131r; tarama DCIM ve di\u011fer klas\xf6rlerde devam eder.","Skip SD Android/data permission errors; scan continues in DCIM and other folders.","SD Android/data-Berechtigungsfehler \xfcberspringen; Scan in DCIM u. a. weiter.")
+B.a22=new A.aA("1.0.7","SD / harici disk taramas\u0131 h\u0131zland\u0131; UI kilitlenmesi azalt\u0131ld\u0131. GPS derin tarama \u201cyeniden dene\u201d ile.","Faster SD/external disk scanning; less UI freeze. Deep GPS via retry missing.","Schnellerer SD-/Externspeicher-Scan; weniger UI-Einfrieren. Tiefes GPS \xfcber erneutes Pr\xfcfen.")
+B.a34=new A.aA("1.0.6","2 s\xfcr\xfcm geride kalan cihazlarda zorunlu g\xfcncelleme; aksi halde uygulama kullan\u0131lamaz.","Force update when two or more versions behind; otherwise the app cannot be used.","Zwangsupdate bei zwei oder mehr Versionen R\xfcckstand; sonst ist die App nicht nutzbar.")
+B.a2h=new A.aA("1.0.5","Release derlemesi d\xfczeltildi (video_thumbnail kald\u0131r\u0131ld\u0131); g\xfcncelleme 1.0.x\u2019e \xe7\u0131kar. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Fixed release build (removed video_thumbnail); updates reach 1.0.x. Minor bug fixes.","Release-Build behoben (video_thumbnail entfernt); Updates erreichen 1.0.x. Kleine Fehlerkorrekturen.")
+B.a38=new A.aA("1.0.4","Videolar telefonda d\xfc\u011fmesiz otomatik oynar; gerekirse telefon oynat\u0131c\u0131s\u0131 a\xe7\u0131l\u0131r. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Videos auto-play on phone without a play button; falls back to the phone player if needed. Minor bug fixes.","Videos starten auf dem Telefon automatisch ohne Play-Button; sonst Telefon-Player. Kleine Fehlerkorrekturen.")
+B.a3k=new A.aA("1.0.3","Telefonda GoPro/DJI i\xe7in \u201cTelefonda oynat\u201d; Windows ifadesi kald\u0131r\u0131ld\u0131. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Phone playback label for GoPro/DJI on Android; removed Windows wording. Minor bug fixes.","Wiedergabe auf dem Telefon f\xfcr GoPro/DJI unter Android; Windows-Text entfernt. Kleine Fehlerkorrekturen.")
+B.a2k=new A.aA("1.0.2","SD kart / harici disk tarama; disk \xe7\u0131k\u0131nca pinler gizlenir, tak\u0131l\u0131nca geri gelir. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Scan SD card / external disk; pins hide when removed and return on remount. Minor bug fixes.","SD-Karte / externe Festplatte scannen; Pins ausblenden beim Entfernen, zur\xfcck beim erneuten Anschlie\xdfen. Kleine Fehlerkorrekturen.")
+B.a2N=new A.aA("1.0.1","GoPro GPMF ve DJI SRT/konum okuma; Android\u2019de GoPro/DJI video oynatma. K\xfc\xe7\xfck hata d\xfczeltmeleri.","GoPro GPMF and DJI SRT/location reading; GoPro/DJI playback on Android. Minor bug fixes.","GoPro-GPMF- und DJI-SRT/Standortlesung; GoPro/DJI-Wiedergabe auf Android. Kleine Fehlerkorrekturen.")
+B.a2x=new A.aA("1.0.0","Video \u0131zgaras\u0131nda ilk kare \xf6nizleme; ayarlarda s\xfcr\xfcm ge\xe7mi\u015fi; geli\u015ftiren ad\u0131 sabit kredi. K\xfc\xe7\xfck hata d\xfczeltmeleri.","First-frame video thumbnails in the grid; version history in settings; fixed developer credit. Minor bug fixes.","Erste-Frame-Vorschaubilder f\xfcr Videos; Versionsverlauf in den Einstellungen; fester Entwicklername. Kleine Fehlerkorrekturen.")
+B.a3g=new A.aA("0.8.0","Marka odakl\u0131 aray\xfcz; T\xfcrk\xe7e / \u0130ngilizce / Almanca; yard\u0131m; harita t\xfcrleri; ayarlar.","Brand-focused UI; Turkish / English / German; help; map layers; settings.","Markenorientierte Oberfl\xe4che; T\xfcrkisch / Englisch / Deutsch; Hilfe; Kartenebenen; Einstellungen.")
+B.a2Q=new A.aA("0.7.9","Harita odakl\u0131 ana ekran; a\xe7\u0131l\u0131\u015fta otomatik g\xfcncelleme kontrol\xfc.","Map-first home screen; automatic update check on launch.","Kartenorientierter Startbildschirm; automatische Update-Pr\xfcfung beim Start.")
+B.a3b=new A.aA("0.7.8","Sabit APK imzas\u0131 \u2014 g\xfcncelleme i\xe7in uygulamay\u0131 silmeye gerek yok.","Stable APK signing \u2014 updates without uninstalling.","Stabile APK-Signatur \u2014 Updates ohne Neuinstallation.")
+B.a2n=new A.aA("0.7.6","T\xfcm telefon medya taramas\u0131; GPS konum okuma iyile\u015ftirmeleri.","Full-phone media scan; GPS location reading improvements.","Vollst\xe4ndiger Telefon-Medienscan; verbesserte GPS-Standortlesung.")
+B.a2z=new A.aA("0.7.3","Uygulama i\xe7i GitHub Releases g\xfcncellemesi (Android + Windows).","In-app updates from GitHub Releases (Android + Windows).","In-App-Updates \xfcber GitHub Releases (Android + Windows).")
+B.a2j=new A.aA("0.7.1","Windows zip s\xfcr\xfcm\xfc ve indirme ba\u011flant\u0131lar\u0131.","Windows zip release and download links.","Windows-Zip-Release und Download-Links.")
+B.LH=s([B.a27,B.a2G,B.a23,B.a2H,B.a2r,B.a2U,B.a1N,B.a3a,B.a2t,B.a2S,B.a1Z,B.a3m,B.a1M,B.a2y,B.a3e,B.a1S,B.a30,B.a2q,B.a2l,B.a2u,B.a35,B.a33,B.a2o,B.a1W,B.a37,B.a2_,B.a2M,B.a2f,B.a3h,B.a3_,B.a26,B.a24,B.a2K,B.a1Y,B.a39,B.a2b,B.a2L,B.a2I,B.a2e,B.a2C,B.a25,B.a2E,B.a1X,B.a1R,B.a3l,B.a2p,B.a3o,B.a2v,B.a21,B.a2X,B.a29,B.a28,B.a2W,B.a1Q,B.a2i,B.a2w,B.a1T,B.a3j,B.a1U,B.a2m,B.a3d,B.a3f,B.a2B,B.a2O,B.a2D,B.a2c,B.a3i,B.a2a,B.a2R,B.a3c,B.a2Y,B.a3n,B.a2s,B.a2J,B.a2P,B.a2g,B.a2V,B.a31,B.a1O,B.a2d,B.a2Z,B.a32,B.a2A,B.a1L,B.a1P,B.a1V,B.a2F,B.a2T,B.a36,B.a20,B.a22,B.a34,B.a2h,B.a38,B.a3k,B.a2k,B.a2N,B.a2x,B.a3g,B.a2Q,B.a3b,B.a2n,B.a2z,B.a2j],A.al("E<aA>"))
+B.a3Z=new A.ol(0,0)
+B.a43=new A.ol(1,0.05)
+B.a41=new A.ol(3,0.08)
+B.a42=new A.ol(6,0.11)
+B.a40=new A.ol(8,0.12)
+B.a4_=new A.ol(12,0.14)
+B.qE=s([B.a3Z,B.a43,B.a41,B.a42,B.a40,B.a4_],A.al("E<ol>"))
 B.qF=s([0,21,51,121,151,191,271,321,360],t.n)
 B.fr=s([0,79764919,159529838,222504665,319059676,398814059,445009330,507990021,638119352,583659535,797628118,726387553,890018660,835552979,1015980042,944750013,1276238704,1221641927,1167319070,1095957929,1595256236,1540665371,1452775106,1381403509,1780037320,1859660671,1671105958,1733955601,2031960084,2111593891,1889500026,1952343757,2552477408,2632100695,2443283854,2506133561,2334638140,2414271883,2191915858,2254759653,3190512472,3135915759,3081330742,3009969537,2905550212,2850959411,2762807018,2691435357,3560074640,3505614887,3719321342,3648080713,3342211916,3287746299,3467911202,3396681109,4063920168,4143685023,4223187782,4286162673,3779000052,3858754371,3904687514,3967668269,881225847,809987520,1023691545,969234094,662832811,591600412,771767749,717299826,311336399,374308984,453813921,533576470,25881363,88864420,134795389,214552010,2023205639,2086057648,1897238633,1976864222,1804852699,1867694188,1645340341,1724971778,1587496639,1516133128,1461550545,1406951526,1302016099,1230646740,1142491917,1087903418,2896545431,2825181984,2770861561,2716262478,3215044683,3143675388,3055782693,3001194130,2326604591,2389456536,2200899649,2280525302,2578013683,2640855108,2418763421,2498394922,3769900519,3832873040,3912640137,3992402750,4088425275,4151408268,4197601365,4277358050,3334271071,3263032808,3476998961,3422541446,3585640067,3514407732,3694837229,3640369242,1762451694,1842216281,1619975040,1682949687,2047383090,2127137669,1938468188,2001449195,1325665622,1271206113,1183200824,1111960463,1543535498,1489069629,1434599652,1363369299,622672798,568075817,748617968,677256519,907627842,853037301,1067152940,995781531,51762726,131386257,177728840,240578815,269590778,349224269,429104020,491947555,4046411278,4126034873,4172115296,4234965207,3794477266,3874110821,3953728444,4016571915,3609705398,3555108353,3735388376,3664026991,3290680682,3236090077,3449943556,3378572211,3174993278,3120533705,3032266256,2961025959,2923101090,2868635157,2813903052,2742672763,2604032198,2683796849,2461293480,2524268063,2284983834,2364738477,2175806836,2238787779,1569362073,1498123566,1409854455,1355396672,1317987909,1246755826,1192025387,1137557660,2072149281,2135122070,1912620623,1992383480,1753615357,1816598090,1627664531,1707420964,295390185,358241886,404320391,483945776,43990325,106832002,186451547,266083308,932423249,861060070,1041341759,986742920,613929101,542559546,756411363,701822548,3316196985,3244833742,3425377559,3370778784,3601682597,3530312978,3744426955,3689838204,3819031489,3881883254,3928223919,4007849240,4037393693,4100235434,4180117107,4259748804,2310601993,2373574846,2151335527,2231098320,2596047829,2659030626,2470359227,2550115596,2947551409,2876312838,2788305887,2733848168,3165939309,3094707162,3040238851,2985771188],t.t)
-B.LO=s([23,114,69,56,80,144],t.t)
-B.LP=s(["Q1","Q2","Q3","Q4"],t.s)
+B.LP=s([23,114,69,56,80,144],t.t)
+B.LQ=s(["Q1","Q2","Q3","Q4"],t.s)
 B.DB=new A.Pz(2,"outer")
 B.oM=new A.O(0.09803921568627451,0,0,0,B.i)
 B.h=new A.h(0,0)
 B.DX=new A.eD(0.2,B.DB,B.oM,B.h,11)
-B.LS=s([B.DX],t.sq)
+B.LT=s([B.DX],t.sq)
 B.Cb=new A.HR(0,"left")
 B.Cc=new A.HR(1,"right")
-B.LU=s([B.Cb,B.Cc],A.al("E<HR>"))
+B.LV=s([B.Cb,B.Cc],A.al("E<HR>"))
 B.a5=new A.I4(0,"upstream")
-B.LW=s([B.a5,B.m],A.al("E<I4>"))
+B.LX=s([B.a5,B.m],A.al("E<I4>"))
 B.ay=new A.I9(0,"rtl")
 B.a1=new A.I9(1,"ltr")
 B.lN=s([B.ay,B.a1],A.al("E<I9>"))
 B.L=s([99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,187,22],t.t)
-B.M0=s(["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],t.s)
+B.M1=s(["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],t.s)
 B.F8=new A.wC(0,"auto")
 B.F9=new A.wC(1,"full")
 B.Fa=new A.wC(2,"chromium")
-B.M1=s([B.F8,B.F9,B.Fa],A.al("E<wC>"))
+B.M2=s([B.F8,B.F9,B.Fa],A.al("E<wC>"))
 B.d0=new A.kZ(0,"leading")
 B.bR=new A.kZ(1,"title")
 B.d1=new A.kZ(2,"subtitle")
 B.eQ=new A.kZ(3,"trailing")
-B.M3=s([B.d0,B.bR,B.d1,B.eQ],A.al("E<kZ>"))
+B.M4=s([B.d0,B.bR,B.d1,B.eQ],A.al("E<kZ>"))
 B.aX=new A.hp(1,"fuchsia")
-B.M7=s([B.a9,B.aX,B.A,B.aQ,B.ax,B.aR],A.al("E<hp>"))
+B.M8=s([B.a9,B.aX,B.A,B.aQ,B.ax,B.aR],A.al("E<hp>"))
 B.fs=s([619,720,127,481,931,816,813,233,566,247,985,724,205,454,863,491,741,242,949,214,733,859,335,708,621,574,73,654,730,472,419,436,278,496,867,210,399,680,480,51,878,465,811,169,869,675,611,697,867,561,862,687,507,283,482,129,807,591,733,623,150,238,59,379,684,877,625,169,643,105,170,607,520,932,727,476,693,425,174,647,73,122,335,530,442,853,695,249,445,515,909,545,703,919,874,474,882,500,594,612,641,801,220,162,819,984,589,513,495,799,161,604,958,533,221,400,386,867,600,782,382,596,414,171,516,375,682,485,911,276,98,553,163,354,666,933,424,341,533,870,227,730,475,186,263,647,537,686,600,224,469,68,770,919,190,373,294,822,808,206,184,943,795,384,383,461,404,758,839,887,715,67,618,276,204,918,873,777,604,560,951,160,578,722,79,804,96,409,713,940,652,934,970,447,318,353,859,672,112,785,645,863,803,350,139,93,354,99,820,908,609,772,154,274,580,184,79,626,630,742,653,282,762,623,680,81,927,626,789,125,411,521,938,300,821,78,343,175,128,250,170,774,972,275,999,639,495,78,352,126,857,956,358,619,580,124,737,594,701,612,669,112,134,694,363,992,809,743,168,974,944,375,748,52,600,747,642,182,862,81,344,805,988,739,511,655,814,334,249,515,897,955,664,981,649,113,974,459,893,228,433,837,553,268,926,240,102,654,459,51,686,754,806,760,493,403,415,394,687,700,946,670,656,610,738,392,760,799,887,653,978,321,576,617,626,502,894,679,243,440,680,879,194,572,640,724,926,56,204,700,707,151,457,449,797,195,791,558,945,679,297,59,87,824,713,663,412,693,342,606,134,108,571,364,631,212,174,643,304,329,343,97,430,751,497,314,983,374,822,928,140,206,73,263,980,736,876,478,430,305,170,514,364,692,829,82,855,953,676,246,369,970,294,750,807,827,150,790,288,923,804,378,215,828,592,281,565,555,710,82,896,831,547,261,524,462,293,465,502,56,661,821,976,991,658,869,905,758,745,193,768,550,608,933,378,286,215,979,792,961,61,688,793,644,986,403,106,366,905,644,372,567,466,434,645,210,389,550,919,135,780,773,635,389,707,100,626,958,165,504,920,176,193,713,857,265,203,50,668,108,645,990,626,197,510,357,358,850,858,364,936,638],t.t)
 B.CS=new A.A3(0,"topLeft")
 B.CV=new A.A3(3,"bottomRight")
-B.a3T=new A.ok(B.CS,B.CV)
-B.a3W=new A.ok(B.CV,B.CS)
+B.a3U=new A.ok(B.CS,B.CV)
+B.a3X=new A.ok(B.CV,B.CS)
 B.CT=new A.A3(1,"topRight")
 B.CU=new A.A3(2,"bottomLeft")
-B.a3U=new A.ok(B.CT,B.CU)
-B.a3V=new A.ok(B.CU,B.CT)
-B.M8=s([B.a3T,B.a3W,B.a3U,B.a3V],A.al("E<ok>"))
+B.a3V=new A.ok(B.CT,B.CU)
+B.a3W=new A.ok(B.CU,B.CT)
+B.M9=s([B.a3U,B.a3X,B.a3V,B.a3W],A.al("E<ok>"))
 B.bL=s([1364240372,2119394625,449029143,982933031,1003187115,535905693,2896910586,1267925987,542505520,2918608246,2291234508,4112862210,1341970405,3319253802,645940277,3046089570,3729349297,627514298,1167593194,1575076094,3271718191,2165502028,2376308550,1808202195,65494927,362126482,3219880557,2514114898,3559752638,1490231668,1227450848,2386872521,1969916354,4101536142,2573942360,668823993,3199619041,4028083592,3378949152,2108963534,1662536415,3850514714,2539664209,1648721747,2984277860,3146034795,4263288961,4187237128,1884842056,2400845125,2491903198,1387788411,2871251827,1927414347,3814166303,1714072405,2986813675,788775605,2258271173,3550808119,821200680,598910399,45771267,3982262806,2318081231,2811409529,4092654087,1319232105,1707996378,114671109,3508494900,3297443494,882725678,2728416755,87220618,2759191542,188345475,1084944224,1577492337,3176206446,1056541217,2520581853,3719169342,1296481766,2444594516,1896177092,74437638,1627329872,421854104,3600279997,2311865152,1735892697,2965193448,126389129,3879230233,2044456648,2705787516,2095648578,4173930116,0,159614592,843640107,514617361,1817080410,4261150478,257308805,1025430958,908540205,174381327,1747035740,2614187099,607792694,212952842,2467293015,3033700078,463376795,2152711616,1638015196,1516850039,471210514,3792353939,3236244128,1011081250,303896347,235605257,4071475083,767142070,348694814,1468340721,2940995445,4005289369,2751291519,4154402305,1555887474,1153776486,1530167035,2339776835,3420243491,3060333805,3093557732,3620396081,1108378979,322970263,2216694214,2239571018,3539484091,2920362745,3345850665,491466654,3706925234,233591430,2010178497,728503987,2845423984,301615252,1193436393,2831453436,2686074864,1457007741,586125363,2277985865,3653357880,2365498058,2553678804,2798617077,2770919034,3659959991,1067761581,753179962,1343066744,1788595295,1415726718,4139914125,2431170776,777975609,2197139395,2680062045,1769771984,1873358293,3484619301,3359349164,279411992,3899548572,3682319163,3439949862,1861490777,3959535514,2208864847,3865407125,2860443391,554225596,4024887317,3134823399,1255028335,3939764639,701922480,833598116,707863359,3325072549,901801634,1949809742,4238789250,3769684112,857069735,4048197636,1106762476,2131644621,389019281,1989006925,1129165039,3428076970,3839820950,2665723345,1276872810,3250069292,1182749029,2634345054,22885772,4201870471,4214112523,3009027431,2454901467,3912455696,1829980118,2592891351,930745505,1502483704,3951639571,3471714217,3073755489,3790464284,2050797895,2623135698,1430221810,410635796,1941911495,1407897079,1599843069,3742658365,2022103876,3397514159,3107898472,942421028,3261022371,376619805,3154912738,680216892,4282488077,963707304,148812556,3634160820,1687208278,2069988555,3580933682,1215585388,3494008760],t.t)
-B.M9=s(["a","b","c"],t.s)
-B.Mb=s([35,30,20,25,30,35,30,25,25],t.n)
+B.Ma=s(["a","b","c"],t.s)
+B.Mc=s([35,30,20,25,30,35,30,25,25],t.n)
 B.Ie=new A.fd(1,1,"Byte",!0,!1)
 B.Il=new A.fd(2,1,"ASCII",!0,!1)
 B.Ic=new A.fd(3,2,"Short",!0,!1)
@@ -119040,48 +119145,48 @@ B.Io=new A.fd(10,8,"Signed Ratio",!0,!0)
 B.Ih=new A.fd(11,4,"Single-Precision Floating Point (32-bit)",!0,!1)
 B.Ik=new A.fd(12,8,"Double-Precision Floating Point (64-bit)",!0,!1)
 B.Ii=new A.fd(13,4,"IFD",!0,!1)
-B.Mc=s([B.id,B.Ie,B.Il,B.Ic,B.Ig,B.Ij,B.In,B.Id,B.Im,B.If,B.Io,B.Ih,B.Ik,B.Ii],A.al("E<fd>"))
+B.Md=s([B.id,B.Ie,B.Il,B.Ic,B.Ig,B.Ij,B.In,B.Id,B.Im,B.If,B.Io,B.Ih,B.Ik,B.Ii],A.al("E<fd>"))
 B.Dp=new A.lb(1,"en")
 B.Dq=new A.lb(2,"de")
 B.qH=s([B.kd,B.Dp,B.Dq],A.al("E<lb>"))
-B.Mf=s(["click","scroll"],t.s)
+B.Mg=s(["click","scroll"],t.s)
 B.E4=new A.wf()
 B.j4=new A.We(1,"page")
 B.j5=new A.fC(B.bi,B.j4)
-B.Mg=s([B.E4,B.j5],A.al("E<bt>"))
+B.Mh=s([B.E4,B.j5],A.al("E<bt>"))
 B.w=s([2774754246,2222750968,2574743534,2373680118,234025727,3177933782,2976870366,1422247313,1345335392,50397442,2842126286,2099981142,436141799,1658312629,3870010189,2591454956,1170918031,2642575903,1086966153,2273148410,368769775,3948501426,3376891790,200339707,3970805057,1742001331,4255294047,3937382213,3214711843,4154762323,2524082916,1539358875,3266819957,486407649,2928907069,1780885068,1513502316,1094664062,49805301,1338821763,1546925160,4104496465,887481809,150073849,2473685474,1943591083,1395732834,1058346282,201589768,1388824469,1696801606,1589887901,672667696,2711000631,251987210,3046808111,151455502,907153956,2608889883,1038279391,652995533,1764173646,3451040383,2675275242,453576978,2659418909,1949051992,773462580,756751158,2993581788,3998898868,4221608027,4132590244,1295727478,1641469623,3467883389,2066295122,1055122397,1898917726,2542044179,4115878822,1758581177,0,753790401,1612718144,536673507,3367088505,3982187446,3194645204,1187761037,3653156455,1262041458,3729410708,3561770136,3898103984,1255133061,1808847035,720367557,3853167183,385612781,3309519750,3612167578,1429418854,2491778321,3477423498,284817897,100794884,2172616702,4031795360,1144798328,3131023141,3819481163,4082192802,4272137053,3225436288,2324664069,2912064063,3164445985,1211644016,83228145,3753688163,3249976951,1977277103,1663115586,806359072,452984805,250868733,1842533055,1288555905,336333848,890442534,804056259,3781124030,2727843637,3427026056,957814574,1472513171,4071073621,2189328124,1195195770,2892260552,3881655738,723065138,2507371494,2690670784,2558624025,3511635870,2145180835,1713513028,2116692564,2878378043,2206763019,3393603212,703524551,3552098411,1007948840,2044649127,3797835452,487262998,1994120109,1004593371,1446130276,1312438900,503974420,3679013266,168166924,1814307912,3831258296,1573044895,1859376061,4021070915,2791465668,2828112185,2761266481,937747667,2339994098,854058965,1137232011,1496790894,3077402074,2358086913,1691735473,3528347292,3769215305,3027004632,4199962284,133494003,636152527,2942657994,2390391540,3920539207,403179536,3585784431,2289596656,1864705354,1915629148,605822008,4054230615,3350508659,1371981463,602466507,2094914977,2624877800,555687742,3712699286,3703422305,2257292045,2240449039,2423288032,1111375484,3300242801,2858837708,3628615824,84083462,32962295,302911004,2741068226,1597322602,4183250862,3501832553,2441512471,1489093017,656219450,3114180135,954327513,335083755,3013122091,856756514,3144247762,1893325225,2307821063,2811532339,3063651117,572399164,2458355477,552200649,1238290055,4283782570,2015897680,2061492133,2408352771,4171342169,2156497161,386731290,3669999461,837215959,3326231172,3093850320,3275833730,2962856233,1999449434,286199582,3417354363,4233385128,3602627437,974525996],t.t)
-B.Mp=s([],t.fh)
-B.Mw=s([],t.QP)
+B.Mq=s([],t.fh)
+B.Mx=s([],t.QP)
 B.qL=s([],A.al("E<bo0>"))
-B.MA=s([],t.E)
+B.MB=s([],t.E)
 B.qK=s([],t.SE)
-B.Mn=s([],A.al("E<t9>"))
-B.Ml=s([],t.fJ)
+B.Mo=s([],A.al("E<t9>"))
+B.Mm=s([],t.fJ)
 B.lO=s([],t.A1)
-B.MB=s([],t.ER)
+B.MC=s([],t.ER)
 B.qI=s([],t.Nx)
-B.Mu=s([],t.cz)
+B.Mv=s([],t.cz)
 B.ix=s([],t._I)
 B.qJ=s([],t.tc)
 B.iw=s([],t.jl)
-B.Mk=s([],t.wi)
-B.Ms=s([],A.al("E<lS<@>>"))
-B.Mo=s([],t.zl)
-B.Mr=s([],t.GW)
+B.Ml=s([],t.wi)
+B.Mt=s([],A.al("E<lS<@>>"))
+B.Mp=s([],t.zl)
+B.Ms=s([],t.GW)
 B.lP=s([],t.AO)
-B.Mv=s([],t.D1)
+B.Mw=s([],t.D1)
 B.fu=s([],t.QF)
-B.My=s([],t.Lx)
-B.Mq=s([],t.AS)
-B.Mm=s([],t.p)
-B.Mz=s([],t.n)
-B.Mj=s([],t.t)
+B.Mz=s([],t.Lx)
+B.Mr=s([],t.AS)
+B.Mn=s([],t.p)
+B.MA=s([],t.n)
+B.Mk=s([],t.t)
 B.ft=s([],t.ee)
-B.Mx=s([],t._m)
+B.My=s([],t._m)
 B.Fp=new A.O(0.4,0,0,0,B.i)
 B.xe=new A.h(0,2)
 B.DY=new A.eD(0,B.dP,B.Fp,B.xe,8)
-B.MC=s([B.DY],t.sq)
+B.MD=s([B.DY],t.sq)
 B.qM=s(["S","M","T","W","T","F","S"],t.s)
 B.qN=s(["J","F","M","A","M","J","J","A","S","O","N","D"],t.s)
 B.bM=s([3332727651,4169432188,4003034999,4136467323,4279104242,3602738027,3736170351,2438251973,1615867952,33751297,3467208551,1451043627,3877240574,3043153879,1306962859,3969545846,2403715786,530416258,2302724553,4203183485,4011195130,3001768281,2395555655,4211863792,1106029997,3009926356,1610457762,1173008303,599760028,1408738468,3835064946,2606481600,1975695287,3776773629,1034851219,1282024998,1817851446,2118205247,4110612471,2203045068,1750873140,1374987685,3509904869,4178113009,3801313649,2876496088,1649619249,708777237,135005188,2505230279,1181033251,2640233411,807933976,933336726,168756485,800430746,235472647,607523346,463175808,3745374946,3441880043,1315514151,2144187058,3936318837,303761673,496927619,1484008492,875436570,908925723,3702681198,3035519578,1543217312,2767606354,1984772923,3076642518,2110698419,1383803177,3711886307,1584475951,328696964,2801095507,3110654417,0,3240947181,1080041504,3810524412,2043195825,3069008731,3569248874,2370227147,1742323390,1917532473,2497595978,2564049996,2968016984,2236272591,3144405200,3307925487,1340451498,3977706491,2261074755,2597801293,1716859699,294946181,2328839493,3910203897,67502594,4269899647,2700103760,2017737788,632987551,1273211048,2733855057,1576969123,2160083008,92966799,1068339858,566009245,1883781176,4043634165,1675607228,2009183926,2943736538,1113792801,540020752,3843751935,4245615603,3211645650,2169294285,403966988,641012499,3274697964,3202441055,899848087,2295088196,775493399,2472002756,1441965991,4236410494,2051489085,3366741092,3135724893,841685273,3868554099,3231735904,429425025,2664517455,2743065820,1147544098,1417554474,1001099408,193169544,2362066502,3341414126,1809037496,675025940,2809781982,3168951902,371002123,2910247899,3678134496,1683370546,1951283770,337512970,2463844681,201983494,1215046692,3101973596,2673722050,3178157011,1139780780,3299238498,967348625,832869781,3543655652,4069226873,3576883175,2336475336,1851340599,3669454189,25988493,2976175573,2631028302,1239460265,3635702892,2902087254,4077384948,3475368682,3400492389,4102978170,1206496942,270010376,1876277946,4035475576,1248797989,1550986798,941890588,1475454630,1942467764,2538718918,3408128232,2709315037,3902567540,1042358047,2531085131,1641856445,226921355,260409994,3767562352,2084716094,1908716981,3433719398,2430093384,100991747,4144101110,470945294,3265487201,1784624437,2935576407,1775286713,395413126,2572730817,975641885,666476190,3644383713,3943954680,733190296,573772049,3535497577,2842745305,126455438,866620564,766942107,1008868894,361924487,3374377449,2269761230,2868860245,1350051880,2776293343,59739276,1509466529,159418761,437718285,1708834751,3610371814,2227585602,3501746280,2193834305,699439513,1517759789,504434447,2076946608,2835108948,1842789307,742004246],t.t)
@@ -119089,35 +119194,35 @@ B.Gk=new A.O(0.26666666666666666,0,0,0,B.i)
 B.em=new A.h(0,1)
 B.DV=new A.eD(0,B.dP,B.Gk,B.em,3)
 B.qO=s([B.DV],t.sq)
-B.MH=s(["calendar","camera","contacts","location","locationAlways","locationWhenInUse","mediaLibrary","microphone","phone","photos","photosAddOnly","reminders","sensors","sms","speech","storage","ignoreBatteryOptimizations","notification","access_media_location","activity_recognition","unknown","bluetooth","manageExternalStorage","systemAlertWindow","requestInstallPackages","appTrackingTransparency","criticalAlerts","accessNotificationPolicy","bluetoothScan","bluetoothAdvertise","bluetoothConnect","nearbyWifiDevices","videos","audio","scheduleExactAlarm","sensorsAlways","calendarWriteOnly","calendarFullAccess","assistant","backgroundRefresh","accessLocalNetwork"],t.s)
+B.MI=s(["calendar","camera","contacts","location","locationAlways","locationWhenInUse","mediaLibrary","microphone","phone","photos","photosAddOnly","reminders","sensors","sms","speech","storage","ignoreBatteryOptimizations","notification","access_media_location","activity_recognition","unknown","bluetooth","manageExternalStorage","systemAlertWindow","requestInstallPackages","appTrackingTransparency","criticalAlerts","accessNotificationPolicy","bluetoothScan","bluetoothAdvertise","bluetoothConnect","nearbyWifiDevices","videos","audio","scheduleExactAlarm","sensorsAlways","calendarWriteOnly","calendarFullAccess","assistant","backgroundRefresh","accessLocalNetwork"],t.s)
 B.bN=s([4098969767,1098797925,387629988,658151006,2872822635,2636116293,4205620056,3813380867,807425530,1991112301,3431502198,49620300,3847224535,717608907,891715652,1656065955,2984135002,3123013403,3930429454,4267565504,801309301,1283527408,1183687575,3547055865,2399397727,2450888092,1841294202,1385552473,3201576323,1951978273,3762891113,3381544136,3262474889,2398386297,1486449470,3106397553,3787372111,2297436077,550069932,3464344634,3747813450,451248689,1368875059,1398949247,1689378935,1807451310,2180914336,150574123,1215322216,1167006205,3734275948,2069018616,1940595667,1265820162,534992783,1432758955,3954313e3,3039757250,3313932923,936617224,674296455,3206787749,50510442,384654466,3481938716,2041025204,133427442,1766760930,3664104948,84334014,886120290,2797898494,775200083,4087521365,2315596513,4137973227,2198551020,1614850799,1901987487,1857900816,557775242,3717610758,1054715397,3863824061,1418835341,3295741277,100954068,1348534037,2551784699,3184957417,1082772547,3647436702,3903896898,2298972299,434583643,3363429358,2090944266,1115482383,2230896926,0,2148107142,724715757,287222896,1517047410,251526143,2232374840,2923241173,758523705,252339417,1550328230,1536938324,908343854,168604007,1469255655,4004827798,2602278545,3229634501,3697386016,2002413899,303830554,2481064634,2696996138,574374880,454171927,151915277,2347937223,3056449960,504678569,4049044761,1974422535,2582559709,2141453664,33005350,1918680309,1715782971,4217058430,1133213225,600562886,3988154620,3837289457,836225756,1665273989,2534621218,3330547729,1250262308,3151165501,4188934450,700935585,2652719919,3000824624,2249059410,3245854947,3005967382,1890163129,2484206152,3913753188,4238918796,4037024319,2102843436,857927568,1233635150,953795025,3398237858,3566745099,4121350017,2057644254,3084527246,2906629311,976020637,2018512274,1600822220,2119459398,2381758995,3633375416,959340279,3280139695,1570750080,3496574099,3580864813,634368786,2898803609,403744637,2632478307,1004239803,650971512,1500443672,2599158199,1334028442,2514904430,4289363686,3156281551,368043752,3887782299,1867173430,2682967049,2955531900,2754719666,1059729699,2781229204,2721431654,1316239292,2197595850,2430644432,2805143e3,82922136,3963746266,3447656016,2434215926,1299615190,4014165424,2865517645,2531581700,3516851125,1783372680,750893087,1699118929,1587348714,2348899637,2281337716,201010753,1739807261,3683799762,283718486,3597472583,3617229921,2704767500,4166618644,334203196,2848910887,1639396809,484568549,1199193265,3533461983,4065673075,337148366,3346251575,4149471949,4250885034,1038029935,1148749531,2949284339,1756970692,607661108,2747424576,488010435,3803974693,1009290057,234832277,2822336769,201907891,3034094820,1449431233,3413860740,852848822,1816687708,3100656215],t.t)
 B.DW=new A.eD(0.75,B.dP,B.oM,B.xe,1.5)
-B.MJ=s([B.DW],t.sq)
-B.MK=s(["json"],t.s)
-B.ML=s([0,1996959894,3993919788,2567524794,124634137,1886057615,3915621685,2657392035,249268274,2044508324,3772115230,2547177864,162941995,2125561021,3887607047,2428444049,498536548,1789927666,4089016648,2227061214,450548861,1843258603,4107580753,2211677639,325883990,1684777152,4251122042,2321926636,335633487,1661365465,4195302755,2366115317,997073096,1281953886,3579855332,2724688242,1006888145,1258607687,3524101629,2768942443,901097722,1119000684,3686517206,2898065728,853044451,1172266101,3705015759,2882616665,651767980,1373503546,3369554304,3218104598,565507253,1454621731,3485111705,3099436303,671266974,1594198024,3322730930,2970347812,795835527,1483230225,3244367275,3060149565,1994146192,31158534,2563907772,4023717930,1907459465,112637215,2680153253,3904427059,2013776290,251722036,2517215374,3775830040,2137656763,141376813,2439277719,3865271297,1802195444,476864866,2238001368,4066508878,1812370925,453092731,2181625025,4111451223,1706088902,314042704,2344532202,4240017532,1658658271,366619977,2362670323,4224994405,1303535960,984961486,2747007092,3569037538,1256170817,1037604311,2765210733,3554079995,1131014506,879679996,2909243462,3663771856,1141124467,855842277,2852801631,3708648649,1342533948,654459306,3188396048,3373015174,1466479909,544179635,3110523913,3462522015,1591671054,702138776,2966460450,3352799412,1504918807,783551873,3082640443,3233442989,3988292384,2596254646,62317068,1957810842,3939845945,2647816111,81470997,1943803523,3814918930,2489596804,225274430,2053790376,3826175755,2466906013,167816743,2097651377,4027552580,2265490386,503444072,1762050814,4150417245,2154129355,426522225,1852507879,4275313526,2312317920,282753626,1742555852,4189708143,2394877945,397917763,1622183637,3604390888,2714866558,953729732,1340076626,3518719985,2797360999,1068828381,1219638859,3624741850,2936675148,906185462,1090812512,3747672003,2825379669,829329135,1181335161,3412177804,3160834842,628085408,1382605366,3423369109,3138078467,570562233,1426400815,3317316542,2998733608,733239954,1555261956,3268935591,3050360625,752459403,1541320221,2607071920,3965973030,1969922972,40735498,2617837225,3943577151,1913087877,83908371,2512341634,3803740692,2075208622,213261112,2463272603,3855990285,2094854071,198958881,2262029012,4057260610,1759359992,534414190,2176718541,4139329115,1873836001,414664567,2282248934,4279200368,1711684554,285281116,2405801727,4167216745,1634467795,376229701,2685067896,3608007406,1308918612,956543938,2808555105,3495958263,1231636301,1047427035,2932959818,3654703836,1088359270,936918e3,2847714899,3736837829,1202900863,817233897,3183342108,3401237130,1404277552,615818150,3134207493,3453421203,1423857449,601450431,3009837614,3294710456,1567103746,711928724,3020668471,3272380065,1510334235,755167117],t.t)
+B.MK=s([B.DW],t.sq)
+B.ML=s(["json"],t.s)
+B.MM=s([0,1996959894,3993919788,2567524794,124634137,1886057615,3915621685,2657392035,249268274,2044508324,3772115230,2547177864,162941995,2125561021,3887607047,2428444049,498536548,1789927666,4089016648,2227061214,450548861,1843258603,4107580753,2211677639,325883990,1684777152,4251122042,2321926636,335633487,1661365465,4195302755,2366115317,997073096,1281953886,3579855332,2724688242,1006888145,1258607687,3524101629,2768942443,901097722,1119000684,3686517206,2898065728,853044451,1172266101,3705015759,2882616665,651767980,1373503546,3369554304,3218104598,565507253,1454621731,3485111705,3099436303,671266974,1594198024,3322730930,2970347812,795835527,1483230225,3244367275,3060149565,1994146192,31158534,2563907772,4023717930,1907459465,112637215,2680153253,3904427059,2013776290,251722036,2517215374,3775830040,2137656763,141376813,2439277719,3865271297,1802195444,476864866,2238001368,4066508878,1812370925,453092731,2181625025,4111451223,1706088902,314042704,2344532202,4240017532,1658658271,366619977,2362670323,4224994405,1303535960,984961486,2747007092,3569037538,1256170817,1037604311,2765210733,3554079995,1131014506,879679996,2909243462,3663771856,1141124467,855842277,2852801631,3708648649,1342533948,654459306,3188396048,3373015174,1466479909,544179635,3110523913,3462522015,1591671054,702138776,2966460450,3352799412,1504918807,783551873,3082640443,3233442989,3988292384,2596254646,62317068,1957810842,3939845945,2647816111,81470997,1943803523,3814918930,2489596804,225274430,2053790376,3826175755,2466906013,167816743,2097651377,4027552580,2265490386,503444072,1762050814,4150417245,2154129355,426522225,1852507879,4275313526,2312317920,282753626,1742555852,4189708143,2394877945,397917763,1622183637,3604390888,2714866558,953729732,1340076626,3518719985,2797360999,1068828381,1219638859,3624741850,2936675148,906185462,1090812512,3747672003,2825379669,829329135,1181335161,3412177804,3160834842,628085408,1382605366,3423369109,3138078467,570562233,1426400815,3317316542,2998733608,733239954,1555261956,3268935591,3050360625,752459403,1541320221,2607071920,3965973030,1969922972,40735498,2617837225,3943577151,1913087877,83908371,2512341634,3803740692,2075208622,213261112,2463272603,3855990285,2094854071,198958881,2262029012,4057260610,1759359992,534414190,2176718541,4139329115,1873836001,414664567,2282248934,4279200368,1711684554,285281116,2405801727,4167216745,1634467795,376229701,2685067896,3608007406,1308918612,956543938,2808555105,3495958263,1231636301,1047427035,2932959818,3654703836,1088359270,936918e3,2847714899,3736837829,1202900863,817233897,3183342108,3401237130,1404277552,615818150,3134207493,3453421203,1423857449,601450431,3009837614,3294710456,1567103746,711928724,3020668471,3272380065,1510334235,755167117],t.t)
 B.qP=s([0,1,3,7,15,31,63,127,255],t.t)
-B.MQ=s([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],t.t)
-B.MR=s(["media"],t.s)
+B.MR=s([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],t.t)
+B.MS=s(["media"],t.s)
 B.fv=s([B.d4,B.bT,B.hn,B.ho,B.hp],t.QP)
 B.bc=new A.hk(0,"photo")
 B.aO=new A.hk(1,"video")
 B.b3=new A.hk(2,"gopro")
 B.bd=new A.hk(3,"drone")
 B.cv=s([B.bc,B.aO,B.b3,B.bd],A.al("E<hk>"))
-B.MT=s([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],t.t)
-B.MU=s([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],t.t)
-B.MW=s([0,0.28,0.62,1],t.n)
+B.MU=s([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],t.t)
+B.MV=s([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],t.t)
+B.MX=s([0,0.28,0.62,1],t.n)
 B.Ld=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
-B.Mh=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
+B.Mi=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
 B.Lt=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
-B.MZ=s([B.Ld,B.Mh,B.Lt],t.zg)
-B.N_=s([45,95,45,20,45,90,45,45,45],t.n)
-B.N0=s([120,120,20,45,20,15,20,120,120],t.n)
+B.N_=s([B.Ld,B.Mi,B.Lt],t.zg)
+B.N0=s([45,95,45,20,45,90,45,45,45],t.n)
+B.N1=s([120,120,20,45,20,15,20,120,120],t.n)
 B.AW=new A.ak(0,0)
 B.Sz=new A.ak(0,1)
 B.SC=new A.ak(1,0)
 B.SD=new A.ak(1,1)
-B.N2=s([B.AW,B.Sz,B.SC,B.SD],A.al("E<+(k,k)>"))
+B.N3=s([B.AW,B.Sz,B.SC,B.SD],A.al("E<+(k,k)>"))
 B.eh=new A.iW(0,"controlModifier")
 B.ei=new A.iW(1,"shiftModifier")
 B.ej=new A.iW(2,"altModifier")
@@ -119128,12 +119233,12 @@ B.mi=new A.iW(6,"scrollLockModifier")
 B.mj=new A.iW(7,"functionModifier")
 B.x6=new A.iW(8,"symbolModifier")
 B.qQ=s([B.eh,B.ei,B.ej,B.ek,B.mg,B.mh,B.mi,B.mj,B.x6],A.al("E<iW>"))
-B.N3=s(["1st quarter","2nd quarter","3rd quarter","4th quarter"],t.s)
+B.N4=s(["1st quarter","2nd quarter","3rd quarter","4th quarter"],t.s)
 B.lQ=s([!0,!1],t.HZ)
-B.N6=s([8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8],t.t)
-B.N7=s(["pointerdown","pointermove","pointerleave","pointerup","pointercancel","touchstart","touchend","touchmove","touchcancel","mousedown","mousemove","mouseleave","mouseup","wheel"],t.s)
-B.N9=s(["Before Christ","Anno Domini"],t.s)
-B.Na=s([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0],t.t)
+B.N7=s([8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8],t.t)
+B.N8=s(["pointerdown","pointermove","pointerleave","pointerup","pointercancel","touchstart","touchend","touchmove","touchcancel","mousedown","mousemove","mouseleave","mouseup","wheel"],t.s)
+B.Na=s(["Before Christ","Anno Domini"],t.s)
+B.Nb=s([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0],t.t)
 B.lC=new A.ie(100)
 B.Iu=new A.ie(200)
 B.Iv=new A.ie(300)
@@ -119141,113 +119246,9 @@ B.r=new A.ie(400)
 B.af=new A.ie(500)
 B.Iw=new A.ie(800)
 B.pZ=new A.ie(900)
-B.Nb=s([B.lC,B.Iu,B.Iv,B.r,B.af,B.ca,B.bD,B.Iw,B.pZ],A.al("E<ie>"))
-B.Nc=s([49,65,89,38,83,89],t.t)
-B.Nd=s([0.015176349177441876,0.045529047532325624,0.07588174588720938,0.10623444424209313,0.13658714259697685,0.16693984095186062,0.19729253930674434,0.2276452376616281,0.2579979360165119,0.28835063437139563,0.3188300904430532,0.350925934958123,0.3848314933096426,0.42057480301049466,0.458183274052838,0.4976837250274023,0.5391024159806381,0.5824650784040898,0.6277969426914107,0.6751227633498623,0.7244668422128921,0.775853049866786,0.829304845476233,0.8848452951698498,0.942497089126609,1.0022825574869039,1.0642236851973577,1.1283421258858297,1.1946592148522128,1.2631959812511864,1.3339731595349034,1.407011200216447,1.4823302800086415,1.5599503113873272,1.6398909516233677,1.7221716113234105,1.8068114625156377,1.8938294463134073,1.9832442801866852,2.075074464868551,2.1693382909216234,2.2660538449872063,2.36523901573795,2.4669114995532007,2.5710888059345764,2.6777882626779785,2.7870270208169257,2.898822059350997,3.0131901897720907,3.1301480604002863,3.2497121605402226,3.3718988244681087,3.4967242352587946,3.624204428461639,3.754355295633311,3.887192587735158,4.022731918402185,4.160988767090289,4.301978482107941,4.445716283538092,4.592217266055746,4.741496401646282,4.893568542229298,5.048448422192488,5.20615066083972,5.3666897647573375,5.5300801301023865,5.696336044816294,5.865471690767354,6.037501145825082,6.212438385869475,6.390297286737924,6.571091626112461,6.7548350853498045,6.941541251256611,7.131223617812143,7.323895587840543,7.5195704746346665,7.7182615035334345,7.919981813454504,8.124744458384042,8.332562408825165,8.543448553206703,8.757415699253682,8.974476575321063,9.194643831691977,9.417930041841839,9.644347703669503,9.873909240696694,10.106627003236781,10.342513269534024,10.58158024687427,10.8238400726681,11.069304815507364,11.317986476196008,11.569896988756009,11.825048221409341,12.083451977536606,12.345119996613247,12.610063955123938,12.878295467455942,13.149826086772048,13.42466730586372,13.702830557985108,13.984327217668513,14.269168601521828,14.55736596900856,14.848930523210871,15.143873411576273,15.44220572664832,15.743938506781891,16.04908273684337,16.35764934889634,16.66964922287304,16.985093187232053,17.30399201960269,17.62635644741625,17.95219714852476,18.281524751807332,18.614349837764564,18.95068293910138,19.290534541298456,19.633915083172692,19.98083495742689,20.331304511189067,20.685334046541502,21.042933821039977,21.404114048223256,21.76888489811322,22.137256497705877,22.50923893145328,22.884842241736916,23.264076429332462,23.6469514538663,24.033477234264016,24.42366364919083,24.817520537484558,25.21505769858089,25.61628489293138,26.021211842414342,26.429848230738664,26.842203703840827,27.258287870275353,27.678110301598522,28.10168053274597,28.529008062403893,28.96010235337422,29.39497283293396,29.83362889318845,30.276079891419332,30.722335150426627,31.172403958865512,31.62629557157785,32.08401920991837,32.54558406207592,33.010999283389665,33.4802739966603,33.953417292456834,34.430438229418264,34.911345834551085,35.39614910352207,35.88485700094671,36.37747846067349,36.87402238606382,37.37449765026789,37.87891309649659,38.38727753828926,38.89959975977785,39.41588851594697,39.93615253289054,40.460400508064545,40.98864111053629,41.520882981230194,42.05713473317016,42.597404951718396,43.141702194811224,43.6900349931913,44.24241185063697,44.798841244188324,45.35933162437017,45.92389141541209,46.49252901546552,47.065252796817916,47.64207110610409,48.22299226451468,48.808024568002054,49.3971762874833,49.9904556690408,50.587870934119984,51.189430279724725,51.79514187861014,52.40501387947288,53.0190544071392,53.637271562750364,54.259673423945976,54.88626804504493,55.517063457223934,56.15206766869424,56.79128866487574,57.43473440856916,58.08241284012621,58.734331877617365,59.39049941699807,60.05092333227251,60.715611475655585,61.38457167773311,62.057811747619894,62.7353394731159,63.417162620860914,64.10328893648692,64.79372614476921,65.48848194977529,66.18756403501224,66.89098006357258,67.59873767827808,68.31084450182222,69.02730813691093,69.74813616640164,70.47333615344107,71.20291564160104,71.93688215501312,72.67524319850172,73.41800625771542,74.16517879925733,74.9167682708136,75.67278210128072,76.43322770089146,77.1981124613393,77.96744375590167,78.74122893956174,79.51947534912904,80.30219030335869,81.08938110306934,81.88105503125999,82.67721935322541,83.4778813166706,84.28304815182372,85.09272707154808,85.90692527145302,86.72564993000343,87.54890820862819,88.3767072518277,89.2090541872801,90.04595612594655,90.88742016217518,91.73345337380438,92.58406282226491,93.43925555268066,94.29903859396902,95.16341895893969,96.03240364439274,96.9059996312159,97.78421388448044,98.6670533535366,99.55452497210776],t.n)
-B.a2F=new A.aA("1.0.111","Web/iPhone klas\xf6r ekleme art\u0131k h\u0131zl\u0131: dosya i\xe7eri\u011fi ve GPS okunmaz, yaln\u0131zca blob \xf6nizleme + indeks; GPS sonra \xabYeniden dene\xbb. \xd6nceki yol her dosyada head okudu\u011fu i\xe7in b\xfcy\xfck disklerde \xe7ok yava\u015ft\u0131.","Web/iPhone folder add is now fast: no per-file content/GPS reads \u2014 blob preview + index only; GPS later via Retry. The old path read file heads for every item and crawled on large disks.","Web/iPhone-Ordner-Import jetzt schnell: kein Inhalt/GPS pro Datei \u2014 nur Blob-Vorschau + Index; GPS sp\xe4ter \xfcber Erneut versuchen. Der alte Pfad las bei gro\xdfen Disks jeden Dateikopf.")
-B.a23=new A.aA("1.0.110","iPhone klas\xf6r tarama: ad\u0131m durumu (iOS listeliyor \u2192 ayr\u0131\u015ft\u0131rma \u2192 ekleme), \u0130ptal art\u0131k hemen i\u015fler; t\xfcm disk k\xf6k\xfc yerine DCIM/GoPro uyar\u0131s\u0131. 750GB k\xf6k se\xe7ince Safari native listeleme uzun s\xfcrer \u2014 alt klas\xf6r se\xe7in.","iPhone folder scan: step status (iOS listing \u2192 parse \u2192 add), Cancel responds immediately; warn to pick DCIM/GoPro not the whole disk root. A 750GB root makes Safari\u2019s native listing very slow \u2014 pick a subfolder.","iPhone-Ordnerscan: Schrittstatus (iOS listet \u2192 parsen \u2192 hinzuf\xfcgen), Abbrechen reagiert sofort; Warnung DCIM/GoPro statt ganzer Disk-Wurzel. 750GB-Wurzel macht natives Safari-Listing sehr langsam \u2014 Unterordner w\xe4hlen.")
-B.a2G=new A.aA("1.0.109","Android derleme: AGP 9.1.1 + Gradle 9.5 (Flutter 3.50 minimum). Web 1.0.108\u2019deki iPhone klas\xf6r/disk taramas\u0131 ayn\u0131.","Android build: AGP 9.1.1 + Gradle 9.5 (Flutter 3.50 minimum). Same iPhone folder/disk scan as web 1.0.108.","Android-Build: AGP 9.1.1 + Gradle 9.5 (Flutter-3.50-Minimum). Gleicher iPhone Ordner/Disk-Scan wie Web 1.0.108.")
-B.a2q=new A.aA("1.0.108","1.0.107 derleme d\xfczeltmesi: web\u2019de eksik import; Android Gradle 9.3.1 (Flutter minimum). iPhone klas\xf6r/disk taramas\u0131 bu s\xfcr\xfcmle yay\u0131nda.","1.0.107 build fix: missing web import; Android Gradle 9.3.1 (Flutter minimum). iPhone folder/disk scan ships in this release.","1.0.107 Build-Fix: fehlender Web-Import; Android Gradle 9.3.1 (Flutter-Minimum). iPhone Ordner/Disk-Scan in dieser Version live.")
-B.a2T=new A.aA("1.0.107","iPhone (Safari / Ana Ekran): Kaynaklar\u2019a \xabKlas\xf6r / disk (Dosyalar)\xbb eklendi \u2014 iOS 18.4+ Dosyalar se\xe7icisiyle harici HDD/USB klas\xf6r\xfc ve alt klas\xf6rleri tarayabilirsiniz; klas\xf6rdeki GPX/KML de otomatik iz olarak al\u0131n\u0131r. (Tak\u0131l\u0131nca otomatik de\u011fil; her seferinde klas\xf6r se\xe7ilir.)","iPhone (Safari / Home Screen): Sources now has \u201cFolder / disk (Files)\u201d \u2014 on iOS 18.4+ the Files picker can scan an external HDD/USB folder and subfolders; GPX/KML inside are imported as tracks automatically. (Not auto-on-plug; you pick the folder each time.)","iPhone (Safari / Home-Bildschirm): Quellen haben \u201eOrdner / Disk (Dateien)\u201c \u2014 unter iOS 18.4+ kann der Dateien-Dialog externe HDD/USB-Ordner inkl. Unterordner scannen; GPX/KML darin werden automatisch als Tracks \xfcbernommen. (Nicht automatisch beim Anstecken; Ordner jeweils w\xe4hlen.)")
-B.a1N=new A.aA("1.0.106","Performans: k\xfc\xe7\xfck pin/grid \xf6nizlemeleri art\u0131k tam \xe7\xf6z\xfcn\xfcrl\xfck yerine k\xfc\xe7\xfclt\xfclm\xfc\u015f decode ediliyor \u2014 binlerce medyal\u0131 k\xfct\xfcphanede bellek ve tak\u0131lma riskini d\xfc\u015f\xfcr\xfcr. Haritada gezinirken (pan) \u0131s\u0131 pinleri art\u0131k t\xfcm ekran\u0131 de\u011fil, yaln\u0131zca kendi dar katman\u0131n\u0131 yeniden \xe7iziyor.","Performance: small pin/grid thumbnails now decode at a reduced size instead of full resolution - cuts memory and jank risk in large libraries. Panning the map now only redraws the heat-pin layer itself, not the whole screen.","Performance: Kleine Pin-/Grid-Vorschauen werden jetzt verkleinert statt in voller Aufl\xf6sung dekodiert - reduziert Speicher- und Ruckelrisiko bei gro\xdfen Bibliotheken. Beim Verschieben der Karte wird nur noch die W\xe4rme-Pin-Ebene neu gezeichnet, nicht der ganze Bildschirm.")
-B.a39=new A.aA("1.0.105",'A\xe7\u0131l\u0131\u015ftaki otomatik g\xfcncelleme kontrol\xfc art\u0131k tamamen sessiz: yeni bir s\xfcr\xfcm bulunca "G\xfcncelleme var, ister misin?" diye sormadan direkt indirip uyguluyor (Android\'de kurulum an\u0131nda Android\'in kendi kurulum onay ekran\u0131 yine de \xe7\u0131kar - bunu hi\xe7bir uygulama atlayamaz). Ayarlar\'daki elle "G\xfcncellemeleri kontrol et" h\xe2l\xe2 soruyor.','The automatic launch-time update check is now fully silent: when it finds a newer version, it downloads and applies it right away instead of asking "Update available, install it?" (on Android, the system\'s own install-confirmation screen still appears - no app can skip that). The manual "Check for updates" in Settings still asks first.','Die automatische Update-Pr\xfcfung beim Start ist jetzt v\xf6llig lautlos: Wird eine neuere Version gefunden, wird sie sofort heruntergeladen und angewendet, statt zu fragen "Update verf\xfcgbar, installieren?" (unter Android erscheint weiterhin der systemeigene Installationsbest\xe4tigungsbildschirm - das kann keine App umgehen). Die manuelle "Nach Updates suchen" in den Einstellungen fragt weiterhin zuerst.')
-B.a2s=new A.aA("1.0.104","Web 404 d\xfczeltmesi: GitHub Pages site kapal\u0131yken resmi Actions da\u011f\u0131t\u0131m\u0131 d\xfc\u015f\xfcyordu. Art\u0131k gh-pages dal\u0131na yay\u0131nlan\u0131yor ve workflow siteyi yeniden a\xe7may\u0131 deniyor.","Web 404 fix: official Actions deploy failed while GitHub Pages was disabled. Now publishes to the gh-pages branch and the workflow tries to re-enable the site.","Web-404-Fix: Offizielles Actions-Deploy scheiterte, solange GitHub Pages deaktiviert war. Jetzt Ver\xf6ffentlichung auf gh-pages; der Workflow versucht, die Site wieder zu aktivieren.")
-B.a2R=new A.aA("1.0.103","Web (GitHub Pages) yeniden yay\u0131nland\u0131: site kapal\u0131 kald\u0131\u011f\u0131 i\xe7in 404 veriyordu \u2014 resmi Pages da\u011f\u0131t\u0131m\u0131yla a\xe7\u0131l\u0131yor.","Web (GitHub Pages) republished: the site was disabled and returned 404 \u2014 now deployed with the official Pages action.","Web (GitHub Pages) neu ver\xf6ffentlicht: Die Site war deaktiviert und lieferte 404 \u2014 jetzt mit der offiziellen Pages-Aktion.")
-B.a1Z=new A.aA("1.0.102",'GPX/KML i\xe7e aktarma bazen sessizce hi\xe7bir \u015fey yapm\u0131yordu: taray\u0131c\u0131n\u0131n dosya se\xe7me penceresinde "cancel" olay\u0131, ger\xe7ekten bir dosya se\xe7ilmi\u015f olsa bile "change" olay\u0131ndan \xf6nce tetiklenebiliyordu; bu da se\xe7imi sessizce "hi\xe7bir \u015fey se\xe7ilmedi" say\u0131p yutuyordu. Art\u0131k sabit bir gecikme yerine, ger\xe7ek se\xe7im gelene kadar (en fazla ~2sn) kontrol tekrarlan\u0131yor.','GPX/KML import sometimes silently did nothing: the browser\'s file picker could fire its "cancel" event before the real "change" event even when a file was actually picked, silently swallowing the selection as "nothing chosen". Now it keeps re-checking (up to ~2s) until the real selection arrives instead of guessing a fixed delay.','Der GPX/KML-Import tat manchmal stillschweigend nichts: Der "cancel"-Event des Datei-Dialogs im Browser konnte vor dem echten "change"-Event ausgel\xf6st werden, selbst wenn tats\xe4chlich eine Datei ausgew\xe4hlt wurde, wodurch die Auswahl stillschweigend als "nichts gew\xe4hlt" verworfen wurde. Jetzt wird so lange erneut gepr\xfcft (bis zu ~2s), bis die echte Auswahl eintrifft, statt eine feste Verz\xf6gerung zu raten.')
-B.a3l=new A.aA("1.0.101",'Zorunlu g\xfcncelleme kilit ekran\u0131 kald\u0131r\u0131ld\u0131 \u2014 art\u0131k her g\xfcncelleme RideAtlas tarz\u0131: tek seferlik "G\xfcncelleme var" sorusu, ard\u0131ndan indirme arka planda s\xfcrerken haritay\u0131 hi\xe7 kilitlemiyor. \u0130ndirme y\xfczdesi art\u0131k alttaki durum \xe7ubu\u011funda g\xf6r\xfcn\xfcyor.','Removed the mandatory-update lock screen \u2014 every update is now RideAtlas-style: a one-time "Update available" prompt, then the download runs in the background without ever locking the map. Download percentage now shows in the bottom status chip.','Der Sperrbildschirm f\xfcr Pflicht-Updates wurde entfernt \u2014 jedes Update l\xe4uft jetzt im RideAtlas-Stil: eine einmalige Abfrage "Update verf\xfcgbar", danach l\xe4uft der Download im Hintergrund, ohne die Karte zu sperren. Der Download-Prozentsatz erscheint jetzt im unteren Statuschip.')
-B.a1M=new A.aA("1.0.100","En uzak zoom art\u0131k ekran geni\u015fli\u011fine tam d\xfcnyay\u0131 (360\xb0) s\u0131\u011fd\u0131r\u0131yor \u2014 gerekirse kutuplar \xfcstten/alttan kesilir. Bu zoom\u2019da sa\u011fa-sola kayd\u0131rma yine a\xe7\u0131k (\xf6nce yak\u0131nla\u015ft\u0131rma \u015fart de\u011fil).","Max zoom-out now fits the full world width (360\xb0) to the screen \u2014 poles may be cropped top/bottom if needed. Panning left/right stays enabled at that zoom (no need to zoom in first).","Maximaler Zoom-out passt jetzt die volle Weltbreite (360\xb0) auf den Bildschirm \u2014 Pole k\xf6nnen oben/unten beschnitten werden. Schwenken links/rechts bleibt auf diesem Zoom m\xf6glich (kein vorheriges Reinzoomen n\xf6tig).")
-B.a2x=new A.aA("1.0.99","Pine t\u0131klay\u0131nca \xf6nizleme art\u0131k yaln\u0131zca o k\xfcmenin birka\xe7 medyas\u0131n\u0131 de\u011fil, o an haritada g\xf6r\xfcnen T\xdcM medyay\u0131 listeliyor (harita g\xf6r\xfcn\xfcm\xfc bozulmadan).","Tapping a pin now previews ALL media currently visible on the map, not just the few items in that cluster \u2014 without zooming the map away.","Tippen auf einen Pin zeigt jetzt ALLE aktuell auf der Karte sichtbaren Medien in der Vorschau, nicht nur die wenigen des Clusters \u2014 ohne die Karte wegzuzoomen.")
-B.a3d=new A.aA("1.0.98","G\xfcncelleme: kurulum ekran\u0131 a\xe7\u0131l\u0131nca eski s\xfcre\xe7 art\u0131k tamamen kapan\u0131yor (g\xf6rev listesinden de silinir). Harita en uzak zoom\u2019da s\xfcr\xfcklenince u\xe7larda tak\u0131l\u0131p z\u0131plama hissi giderildi \u2014 tek d\xfcnya ortalan\u0131r, pan kilitlenir; yak\u0131nla\u015f\u0131nca yine kayd\u0131r\u0131labilir.","Update: when the installer opens, the old process now fully exits (also removed from recents). At max zoom-out, edge pan jitter is gone \u2014 the single world stays centered and panning locks until you zoom back in.","Update: Beim \xd6ffnen des Installers beendet sich der alte Prozess jetzt vollst\xe4ndig (auch aus den Letzten Apps). Beim maximalen Herauszoomen kein Kanten-Ruckeln mehr \u2014 die eine Welt bleibt zentriert, Schwenken ist gesperrt bis zum Reinzoomen.")
-B.a1S=new A.aA("1.0.97","\u0130z ismi etiketi ekran kenar\u0131nda kesiliyordu \u2014 art\u0131k ekran i\xe7inde kalacak \u015fekilde kayd\u0131r\u0131l\u0131yor.","Track name labels were clipped at the screen edge \u2014 they now stay fully inside the viewport.","Track-Namensschilder wurden am Bildschirmrand abgeschnitten \u2014 sie bleiben jetzt vollst\xe4ndig im sichtbaren Bereich.")
-B.a3_=new A.aA("1.0.96",'Haritay\u0131 k\xfc\xe7\xfclt\xfcnce yan yana birden fazla d\xfcnya a\xe7\u0131lmas\u0131 engellendi \u2014 en uzak zoom art\u0131k ekran\u0131n s\u0131\u011fd\u0131rabildi\u011fi tek d\xfcnyan\u0131n tamam\u0131. "S\u0131\u011fd\u0131r" da ayn\u0131 tek-d\xfcnya taban\u0131na sayg\u0131 duyuyor.','Pinching out no longer tiles multiple worlds side by side \u2014 the farthest zoom is now exactly one full world that fits the screen. "Fit all" respects that same single-world floor.',"Herauszoomen zeigt keine mehreren Welten nebeneinander mehr \u2014 der weiteste Zoom ist genau eine volle Welt, die auf den Bildschirm passt. \u201eAlles einpassen\u201c respektiert dieselbe Ein-Welt-Untergrenze.")
-B.a2p=new A.aA("1.0.95",'"S\u0131\u011fd\u0131r" tu\u015fu d\xfcnya kenar-k\u0131s\u0131t\u0131 y\xfcz\xfcnden geni\u015f yay\u0131lan iz/medyay\u0131 (\xf6r. Amerika + Tayland) dikey telefonda hi\xe7 s\u0131\u011fd\u0131ram\u0131yordu \u2014 kamera art\u0131k yaln\u0131zca merkezi d\xfcnyada tutuyor; t\xfcm g\xf6r\xfcn\xfcr iz ve medya tek bak\u0131\u015fta s\u0131\u011fd\u0131r\u0131l\u0131yor.','"Fit all" could not fit widely spread tracks/media (e.g. America + Thailand) on a tall phone because the world edge constraint blocked the required zoom-out \u2014 the camera now only keeps its center in the world, so every visible track and media item fits in one view.','"Alles einpassen" konnte weit verstreute Tracks/Medien (z. B. Amerika + Thailand) auf einem hohen Telefon nicht einpassen, weil die Welt-Randbegrenzung den n\xf6tigen Zoom-out blockierte \u2014 die Kamera h\xe4lt jetzt nur noch ihren Mittelpunkt in der Welt, sodass alle sichtbaren Tracks und Medien in eine Ansicht passen.')
-B.a2k=new A.aA("1.0.94",'Android g\xfcncellemesi: kurulum ekran\u0131 a\xe7\u0131ld\u0131ktan sonra eski s\xfcre\xe7 art\u0131k kendini kapat\u0131yor \u2014 eskisine geri d\xf6n\xfclm\xfcyor. "S\u0131\u011fd\u0131r" tu\u015fu, harita zaten hedefteyken de reddedilmi\u015f say\u0131p anlams\u0131zca t\xfcm d\xfcnyaya zumluyordu \u2014 d\xfczeltildi. \u0130z art\u0131k sadece rozetinden de\u011fil, \xe7izginin herhangi bir noktas\u0131ndan da isim etiketini a\xe7\u0131p kapat\u0131yor. Bir pine t\u0131klay\u0131nca \xf6nizleme, t\u0131klanan tek medya yerine o an haritada g\xf6z\xfcken T\xdcM medyayla a\xe7\u0131l\u0131yor; \xf6nizleme kapan\u0131nca harita, k\xfcme i\xe7in zumlamadan \xf6nceki h\xe2line d\xf6n\xfcyor.','Android update: after the installer opens, the old process now closes itself instead of leaving you back in the stale version. "Fit all" was treating an already-on-target map as a rejection and zooming out to the whole world for no reason \u2014 fixed. Tracks now toggle their name label from any point along the line, not just the small badge. Tapping a pin now opens the preview with ALL media currently visible on the map, not just the one tapped; closing the preview returns the map to its view from before it zoomed into that cluster.','Android-Update: Nach dem \xd6ffnen des Installers beendet sich der alte Prozess jetzt selbst, statt in der alten Version zu bleiben. "Alles einpassen" behandelte eine bereits am Ziel befindliche Karte f\xe4lschlich als abgelehnt und zoomte grundlos auf die ganze Welt \u2014 behoben. Tracks zeigen ihr Namensschild jetzt bei Tipp auf einen beliebigen Punkt der Linie, nicht nur auf das kleine Abzeichen. Tippen auf einen Pin \xf6ffnet die Vorschau jetzt mit ALLEN aktuell auf der Karte sichtbaren Medien statt nur dem angetippten; beim Schlie\xdfen kehrt die Karte zur Ansicht vor dem Einzoomen in den Cluster zur\xfcck.')
-B.a2t=new A.aA("1.0.93",'"S\u0131\u011fd\u0131r" geni\u015f enlem/boylam yay\u0131l\u0131m\u0131nda (\xf6r. Amerika + Tayland + Avrupa) dar telefon ekran\u0131nda ortal\u0131yor ama kenarlardaki izleri d\u0131\u015far\u0131da b\u0131rak\u0131yordu \u2014 enlemi d\xfcnya s\u0131n\u0131r\u0131nda tutan zoom, boylam\u0131 s\u0131\u011fd\u0131rmak i\xe7in gerekenden daha yak\u0131n kal\u0131yordu. \u0130deal s\u0131\u011fd\u0131rma reddedilirse art\u0131k her noktay\u0131 kapsayan t\xfcm-d\xfcnya g\xf6r\xfcn\xfcm\xfcne d\xfc\u015f\xfcyor.','"Fit all" on a very wide spread (e.g. America + Thailand + Europe) centered on a narrow phone screen but left the edge tracks out of view \u2014 the zoom that kept latitude within world bounds stayed too close-in to also fit the longitude spread. When the ideal fit is rejected it now falls back to a whole-world view that always covers every point.','"Alles einpassen" bei sehr weiter Streuung (z. B. Amerika + Thailand + Europa) zentrierte auf einem schmalen Telefonbildschirm, lie\xdf aber die Tracks am Rand au\xdfen vor \u2014 der Zoom, der die Breite innerhalb der Weltgrenzen hielt, blieb zu nah, um auch die L\xe4ngengrad-Streuung einzupassen. Wird die ideale Einpassung abgelehnt, f\xe4llt es jetzt auf eine Weltansicht zur\xfcck, die immer jeden Punkt abdeckt.')
-B.a34=new A.aA("1.0.92","G\xfcncelleme: kurulumdan d\xf6n\xfcnce ayn\u0131 s\xfcr\xfcm\xfc tekrar tekrar \xf6nermiyordu; her zaman do\u011frudan en son APK (ara s\xfcr\xfcm yok).","Updates: no more re-prompting the same version after install; always jumps straight to the latest APK (skips intermediates).","Updates: dieselbe Version nach der Installation nicht erneut anbieten; immer direkt die neueste APK (Zwischenversionen \xfcberspringen).")
-B.a32=new A.aA("1.0.91","Zum / s\u0131\u011fd\u0131r ikonu: d\xfcnya-k\u0131s\u0131t\u0131 ideal zoom\u2019u reddedince harita hi\xe7 k\u0131p\u0131rdam\u0131yordu \u2014 art\u0131k en uygun zoom\u2019a d\xfc\u015f\xfcp yine s\u0131\u011fd\u0131r\u0131yor.","Fit/zoom icon: when the world-repeat guard rejected the ideal zoom the map did nothing \u2014 now climbs to the nearest allowed zoom and still fits.","Einpassen/Zoom: Wenn die Welt-Wiederholungsbegrenzung den Idealzoom ablehnte, bewegte sich die Karte nicht \u2014 jetzt zum n\xe4chsten erlaubten Zoom und trotzdem einpassen.")
-B.a2n=new A.aA("1.0.90","Uygulama ad\u0131 yeniden MediaAtlas oldu. \u0130z \xe7izgisindeki a\u015f\u0131r\u0131 ekran-\xfcst\xfc sadele\u015ftirme (2.5\u21920.4) da\u011f ge\xe7idi gibi virajl\u0131 yollarda k\xf6\u015feleri kesip yolu takip etmeyen kaba bir \xe7izgi b\u0131rak\u0131yordu \u2014 d\xfczeltildi. G\xf6r\xfcnt\xfcleyicide foto\u011fraf/video silme tu\u015fu eklendi. \u0130z rozetine t\u0131klay\u0131nca ismi bir etiket kutusunda g\xf6sterir, tekrar t\u0131klay\u0131nca gizler. Medya/iz/konum/t\xfcr a\xe7\u0131l\u0131r kutular\u0131 art\u0131k d\u0131\u015far\u0131ya t\u0131klay\u0131nca kapan\u0131yor.","App name is MediaAtlas again. Track lines had overly aggressive on-screen simplification (2.5\u21920.4) that cut corners on winding roads like mountain passes into a blocky line not following the road \u2014 fixed. Added a delete button in the media viewer. Tapping a track badge now shows its name in a label; tapping again hides it. The media/track/location/kind dropdown panels now close on an outside tap.","Der App-Name ist wieder MediaAtlas. Die Bildschirm-Vereinfachung der Track-Linien war zu aggressiv (2.5\u21920.4) und schnitt bei kurvenreichen Stra\xdfen wie Bergp\xe4ssen Ecken ab, sodass die Linie der Stra\xdfe nicht folgte \u2014 behoben. L\xf6sch-Button im Medienbetrachter hinzugef\xfcgt. Tippen auf ein Track-Abzeichen zeigt jetzt den Namen in einem Label; erneutes Tippen blendet ihn aus. Die Dropdown-Felder f\xfcr Medien/Tracks/Standort/Art schlie\xdfen sich jetzt bei einem Tipp au\xdferhalb.")
-B.a1W=new A.aA("1.0.89",'"S\u0131\u011fd\u0131r" h\xe2l\xe2 d\xfcnya \xe7ap\u0131nda yay\u0131lan veriyi tam g\xf6steremiyordu: b\xfcy\xfck dolgu (\xf6zellikle \xfcst bo\u015fluk), d\xfcnya-tekrar\u0131n\u0131 \xf6nleyen k\u0131s\u0131tla \xe7ak\u0131\u015f\u0131p gereken uzakla\u015fmay\u0131 engelliyordu. S\u0131n\u0131rlar zaten d\xfcnya \xf6l\xe7e\u011fine yak\u0131nsa dolgu otomatik azal\u0131yor.','"Fit all" still couldn\'t fully show world-spanning data: the large padding (especially the top gap) conflicted with the world-repeat guard, blocking the zoom-out it needed. Padding now shrinks automatically when the bounds are already near world scale.','"Alles einpassen" zeigte weltweit verteilte Daten immer noch nicht vollst\xe4ndig: der gro\xdfe Abstand (besonders oben) kollidierte mit dem Schutz gegen Weltwiederholung und blockierte das n\xf6tige Herauszoomen. Abstand schrumpft jetzt automatisch, wenn die Grenzen schon Weltma\xdfstab haben.')
-B.a36=new A.aA("1.0.88","\"S\u0131\u011fd\u0131r\", d\xfcnya \xe7ap\u0131nda yay\u0131lan izleri (\xf6r. Amerika + Tayland + Avrupa) tam g\xf6steremiyordu \u2014 1.0.84'te d\xfcnya tekrar\u0131n\u0131 \xf6nlemek i\xe7in eklenen sabit minZoom, gereken d\xfc\u015f\xfck zoom'u engelliyordu. Kald\u0131r\u0131ld\u0131.",'"Fit all" couldn\'t show tracks spread across the whole world (e.g. America + Thailand + Europe) - the fixed minZoom added in 1.0.84 to stop the world repeating was blocking the lower zoom that fit needed. Removed.','"Alles einpassen" konnte weltweit verteilte Tracks (z. B. Amerika + Thailand + Europa) nicht vollst\xe4ndig zeigen \u2014 der in 1.0.84 gegen die Weltwiederholung hinzugef\xfcgte feste minZoom blockierte den daf\xfcr n\xf6tigen niedrigeren Zoom. Entfernt.')
-B.a2_=new A.aA("1.0.87","\xc7ok say\u0131da iz a\xe7\u0131kken hepsi ayn\u0131 renkti \u2014 art\u0131k her iz farkl\u0131, birbirinden ay\u0131rt edilebilir bir renk al\u0131yor.","With many tracks visible, they all had the same color \u2014 each track now gets a distinct, easy-to-tell-apart color.","Bei vielen sichtbaren Tracks hatten alle dieselbe Farbe \u2014 jeder Track bekommt jetzt eine eigene, gut unterscheidbare Farbe.")
-B.a2L=new A.aA("1.0.86","\u0130z \xe7izimi \xe7ok kaba kal\u0131yordu: haritan\u0131n kendi katman\u0131, 30 iz a\xe7\u0131kken tavan\u0131 500 noktaya kadar d\xfc\u015f\xfcr\xfcyordu (eski kaba algoritmayla ayn\u0131 sonu\xe7). O ikinci s\u0131n\u0131rlama kald\u0131r\u0131ld\u0131 \u2014 RideAtlas gibi tek sadele\u015ftirme katman\u0131 kald\u0131.","Track lines were still very coarse: the map's own display layer was capping each track down to as low as 500 points when many tracks were visible at once (same result as the old crude algorithm). Removed that second cap \u2014 one simplification layer now, like RideAtlas.","Track-Linien blieben sehr grob: Die eigene Anzeigeebene der Karte begrenzte jeden Track bei vielen sichtbaren Tracks auf bis zu 500 Punkte (gleiches Ergebnis wie der alte grobe Algorithmus). Diese zweite Begrenzung entfernt \u2014 jetzt nur noch eine Vereinfachungsebene wie bei RideAtlas.")
-B.a2e=new A.aA("1.0.85",'iPhone\'da GPX/KML se\xe7iciyi a\xe7\u0131nca gereksiz "Foto\u011fraf Kitapl\u0131\u011f\u0131" / "Video \xc7ek" se\xe7enekleri \xe7\u0131k\u0131yordu \u2014 art\u0131k sadece dosya se\xe7ici geliyor.','Opening the GPX/KML picker on iPhone showed unnecessary "Photo Library" / "Take Photo or Video" options \u2014 now only the file browser opens.','Der GPX/KML-Dateiausw\xe4hler auf dem iPhone zeigte unn\xf6tige Optionen \u201eFotomediathek" / \u201eFoto oder Video aufnehmen" \u2014 jetzt \xf6ffnet sich nur die Dateiauswahl.')
-B.a3g=new A.aA("1.0.84","Haritay\u0131 \xe7ok k\xfc\xe7\xfclt\xfcnce d\xfcnya yan yana tekrar tekrar \xe7\u0131k\u0131yordu \u2014 art\u0131k tek d\xfcnyada kilitli.","Zooming the map way out repeated the world side by side \u2014 now locked to a single world view.","Beim starken Herauszoomen wiederholte sich die Welt nebeneinander \u2014 jetzt auf eine einzelne Weltansicht begrenzt.")
-B.a2Z=new A.aA("1.0.83","\u0130z \xe7izimi RideAtlas gibi k\xf6\u015fe koruyarak inceltiliyor (sabit indeks-ad\u0131m\u0131 k\xf6\u015feleri siliyordu); pan/zoom s\u0131ras\u0131nda yeniden \xe7izilmiyor (iz listesi de\u011fi\u015fmedik\xe7e).","Track lines now thin RideAtlas-style, keeping corners (fixed-step decimation was erasing them); no longer rebuilt during pan/zoom (only when the track set itself changes).","Track-Linien d\xfcnnen jetzt wie RideAtlas aus, Ecken bleiben erhalten (festes Indexraster l\xf6schte sie); kein Neuzeichnen bei Pan/Zoom (nur wenn sich die Track-Liste \xe4ndert).")
-B.a26=new A.aA("1.0.82","1.0.67\u20131.0.81 aras\u0131 geri al\u0131nd\u0131 (3D d\xfcnya, pin stilleri, ekran ortas\u0131 \u015ferit vb.) \u2014 yava\u015fl\u0131k ve gerek duyulmamas\u0131 nedeniyle 1.0.66 taban\u0131na d\xf6n\xfcld\xfc.","Reverted 1.0.67\u20131.0.81 (3D globe, pin styles, media strip, etc.) \u2014 rolled back to the 1.0.66 baseline due to slowness and no longer being needed.","1.0.67\u20131.0.81 zur\xfcckgesetzt (3D-Globus, Pin-Stile, Medienleiste usw.) \u2014 wegen Verlangsamung und Nichtbedarf auf 1.0.66-Basis zur\xfcckgekehrt.")
-B.a24=new A.aA("1.0.66","Harita pan/zoom kilitlenmesi: \u0131s\u0131 pinleri hareket s\u0131ras\u0131nda gizlenir; izler sadele\u015ftirildi.","Map pan/zoom freeze: hide heat pins while moving; lighter track polylines.","Karten-Pan/Zoom-Freeze: Heat-Pins beim Bewegen aus; leichtere Track-Linien.")
-B.a2J=new A.aA("1.0.65","Telefon tarama \xf6zeti: Konumlular\u0131 / Konumsuzlar\u0131 G\xf6ster; rapor a\xe7\u0131k kal\u0131r.","Phone scan report: Show Located / Show Missing; report stays open.","Telefon-Scan-Bericht: Mit / Ohne Standort zeigen; Bericht bleibt offen.")
-B.a1Y=new A.aA("1.0.64","Telefonda GX012490 gibi GoPro b\xf6l\xfcm adlar\u0131 + .THM: GoPro ve derin GPMF GPS.","Phone GX012490-style GoPro chapter names: GoPro kind + deep GPMF GPS.","Telefon GX012490 GoPro-Kapitelnamen: GoPro-Art + tiefes GPMF-GPS.")
-B.a38=new A.aA("1.0.63","Web deploy d\xfczeltmesi; GPS arka planda harita a\xe7\u0131k; g\xfcncelleme metni sade; eski s\xfcr\xfcm kapan\u0131r.","Web deploy fix; map live during GPS retry; simpler update text; old app exits.","Web-Deploy-Fix; Karte bei GPS-Retry live; k\xfcrzerer Update-Text; alte App beendet.")
-B.a2a=new A.aA("1.0.62","\u0130z s\u0131ras\u0131 yaln\u0131zca GPX/KML rota zaman\u0131na g\xf6re; y\xfckleme tarihi kullan\u0131lmaz.","Track order uses GPX/KML route time only; import date ignored.","Track-Reihenfolge nur nach GPX/KML-Routenzeit; Importdatum ignoriert.")
-B.a2K=new A.aA("1.0.61","Eski yumu\u015fak \u0131s\u0131 haritas\u0131 geri; rota rozeti k\xfc\xe7\xfck ve lekelerin \xfcst\xfcnde.","Restored soft heat blobs; smaller route badge above heat markers.","Weiche Heat-Blobs zur\xfcck; kleineres Routen-Badge \xfcber Heat-Markern.")
-B.a2H=new A.aA("1.0.60","\u0130zler listesi: rota tarihine g\xf6re yeniden eskiye (GPX saati).","Tracks list: newest-to-oldest by route date (GPX time).","Track-Liste: nach Routendatum absteigend (GPX-Zeit).")
-B.a2d=new A.aA("1.0.59","Android DJI: galeri .SRT GPS + HEVC oynatma d\xfczeltmesi.","Android DJI: gallery .SRT GPS + HEVC playback fix.","Android DJI: Galerie-.SRT-GPS + HEVC-Wiedergabe.")
-B.a2B=new A.aA("1.0.58","Konumum d\xfczeltmesi; a\xe7\u0131l\u0131\u015fta hafif telefon taramas\u0131 + \xf6zet; \xabyeni medya bulundu\xbb.","My-location fix; startup light phone scan + summary; \xabnew media found\xbb copy.","Standort-Fix; leichter Start-Scan + Zusammenfassung; \xabneue Medien\xbb Text.")
-B.a25=new A.aA("1.0.57","\u0130zler listesi: en son kay\u0131t edilen \xfcstte.","Tracks list: newest registered first.","Track-Liste: neueste Registrierung oben.")
-B.a2D=new A.aA("1.0.56","G\xfcncelleme arka planda + uyar\u0131; harita k\xfcme \xf6nbelle\u011fi / iz sadele\u015ftirme (ANR).","Background update + banner; map cluster cache / track downsample (ANR).","Update im Hintergrund + Hinweis; Cluster-Cache / Track-Downsample (ANR).")
-B.a1X=new A.aA("1.0.55","GPS yeniden dene arka planda + rapor; GX telefon videosu (yanl\u0131\u015f GoPro d\xfczeltmesi); tarama h\u0131zland\u0131.","GPS retry in background + report; GX phone videos (not false GoPro); faster scan.","GPS-Retry im Hintergrund + Bericht; GX-Handyvideos (kein falsches GoPro); schneller Scan.")
-B.a1R=new A.aA("1.0.54","G\xfcncelleme diyalo\u011fu: Sizin / G\xfcncel s\xfcr\xfcm; uzun a\xe7\u0131klama kald\u0131r\u0131ld\u0131.","Update dialog: Yours / Latest versions; drop long copy.","Update-Dialog: Ihre / Aktuelle Version; langer Text weg.")
-B.a3k=new A.aA("1.0.53","Birle\u015fik: uygulama i\xe7i video; h\u0131zl\u0131 telefon tarama; Tamam \xf6zeti; konumum; k\xfcmede yana kayd\u0131rma.","Combined: in-app video; fast phone scan; OK summary; my location; cluster swipe.","Kombi: In-App-Video; schneller Telefonscan; OK-Zusammenfassung; Standort; Cluster-Wischen.")
-B.a2o=new A.aA("1.0.52","T\xfcm telefon: kay\u0131tl\u0131 atla + GPS; \xf6zet Tamam; izler d\u0131\u015far\u0131 t\u0131k; GPX\u2260galeri; konumum butonu.","Whole phone skip+GPS; OK dialog; tracks outside-tap; GPX\u2260gallery; my-location button.","Telefon skip+GPS; OK-Dialog; Spuren Au\xdfentipp; GPX\u2260Galerie; Mein-Standort-Button.")
-B.a3n=new A.aA("1.0.51","Android: telefon videolar\u0131 content URI ile uygulama i\xe7inde; codec olmazsa sistem oynat\u0131c\u0131.","Android: play phone videos in-app via content URI; system player if codec fails.","Android: Telefonvideos per content URI in-App; Systemplayer bei Codec-Fehler.")
-B.a2u=new A.aA("1.0.50","\xc7oklu GPX; se\xe7ici already_active d\xfczeltmesi; izler haritada ad\u0131m ad\u0131m; yinelenen rota uyar\u0131s\u0131 1 sn.","Multi GPX; fix picker already_active; progressive map add; 1s duplicate toast.","Mehrere GPX; already_active behoben; schrittweise Karte; 1s Duplikat-Hinweis.")
-B.a21=new A.aA("1.0.49","Drive \u2260 Google Foto netle\u015ftirildi; OAuth yoksa k\u0131sa yard\u0131m; Foto i\xe7in T\xfcm telefon.","Clarify Drive \u2260 Google Photos; short OAuth help; use Whole phone for Photos.","Drive \u2260 Google Fotos klar; kurze OAuth-Hilfe; Fotos = Ganzes Telefon.")
-B.a2W=new A.aA("1.0.48","\u0130z \xfcst\xfc medya: 2.5 km + segment; zaman (\xb12s) ile GPS\u2019siz GoPro yerle\u015ftirilir.","On-track media: 2.5 km + segments; time (\xb12h) places GPS-less GoPros.","Medien auf Spur: 2,5 km + Segmente; Zeit (\xb12h) platziert GoPros ohne GPS.")
-B.a28=new A.aA("1.0.47","\u0130z kutusu=harita; T\xfcm\xfc yeterli; k\xfc\xe7\xfck net pinler; iz \xfczerindeki / gizle medya.","Track checkbox=map; All only; smaller pins; media on-track / hide filters.","Spur-Checkbox=Karte; nur Alle; kleinere Pins; Medien auf Spur / ausblenden.")
-B.a27=new A.aA("1.0.46","Harita kayd\u0131r/zoom: izler pan s\u0131ras\u0131nda yeniden \xe7izilmez (RideAtlas gibi ANR yok).","Map pan/zoom: tracks not rebuilt during gestures (no ANR, like RideAtlas).","Karte schwenken/zoomen: Spuren nicht neu gebaut (kein ANR, wie RideAtlas).")
-B.a2V=new A.aA("1.0.45","GPS yeniden dene: arka planda (ANR yok); GoPro dosya sonu GPMF; t\xfcr chip\u2019leriyle ayr\u0131 tara.","GPS retry: background (no ANR); GoPro end-of-file GPMF; per-kind via chips.","GPS-Retry: Hintergrund (kein ANR); GoPro GPMF am Dateiende; je Typ per Chip.")
-B.a1Q=new A.aA("1.0.44","S\u0131\u011fd\u0131r: kuzey yukar\u0131 + tam ekran; izler k\xfc\xe7\xfck zoom\u2019da kal\u0131n \xe7izgi + rozet.","Fit-all: north-up + fill screen; tracks thick + badge at low zoom.","Einpassen: Norden oben; Spuren bei Zoom-out dick + Badge.")
-B.a2h=new A.aA("1.0.43","Yeniden tara \xe7ift ekleme yok: sabit telefon kayna\u011f\u0131 + asset id anahtar\u0131.","Rescan no longer doubles media: stable phone source + asset-id key.","Neu-Scan verdoppelt Medien nicht: stabile Telefon-Quelle + Asset-ID.")
-B.a2v=new A.aA("1.0.42","\u0130ptal tu\u015fu: dilimli okuma + s\u0131k kontrol \u2014 gecikme azal\u0131r; belirgin \u0130ptal butonu.","Cancel: chunked reads + frequent checks \u2014 less delay; clearer Cancel button.","Abbruch: st\xfcckweises Lesen + h\xe4ufige Checks \u2014 weniger Verz\xf6gerung.")
-B.a1T=new A.aA("1.0.41","GPS yeniden dene: denenmi\u015fleri atlar (ANR yok); yeniden tara yaln\u0131zca yenileri; iptal h\u0131zl\u0131; zorunlu g\xfcncelleme kapal\u0131.","GPS retry skips already-tried (no ANR); rescan only new; faster cancel; force-update off.","GPS-Retry \xfcberspringt Gepr\xfcfte (kein ANR); Neu-Scan nur neue; schneller Abbruch; Zwangsupdate aus.")
-B.a3i=new A.aA("1.0.40","Uzant\u0131s\u0131z Drive GPX\u2019leri tan\u0131r (iPhone+Android); i\xe7erikten parse.","Recognizes extensionless Drive GPX (iPhone+Android); parse by content.","Erkennt GPX ohne Endung (Drive) auf iPhone+Android; Inhalt-Parse.")
-B.a1U=new A.aA("1.0.39","GPX: Galeri de\u011fil Dosyalar; Android/iPhone medya butonlar\u0131 ayr\u0131ld\u0131; net hata metni.","GPX: Files not Gallery; Android/iPhone media buttons split; clearer errors.","GPX: Dateien statt Galerie; Android/iPhone-Medien getrennt; klare Fehler.")
-B.a2l=new A.aA("1.0.38","\u0130zler men\xfcs\xfc: \xe7oklu se\xe7im (biri/hepsi); b\xfcy\xfck GPX okuma + do\u011fru hata mesaj\u0131.","Tracks menu: multi-select (one/all); large GPX read + honest error messages.","Spur-Men\xfc: Mehrfachauswahl; gro\xdfe GPX-Dateien + klare Fehlermeldungen.")
-B.a3c=new A.aA("1.0.37","G\xfcncelleme ekran\u0131: tam ekran b\xfcy\xfck y\xfczde (RideAtlas/GPX tarz\u0131).","Update screen: full-screen large percent (RideAtlas/GPX style).","Update-Bildschirm: gro\xdfer Prozentwert im Vollbild (RideAtlas/GPX-Stil).")
-B.a3e=new A.aA("1.0.36","Tek tu\u015f g\xfcncelleme: ara s\xfcr\xfcm yok, do\u011frudan en son APK; indirmede y\xfczde g\xf6sterilir.","One-tap update: jump straight to latest APK (no intermediate versions); download shows %.","Ein-Tipp-Update: direkt neueste APK (keine Zwischenversionen); Download zeigt %.")
-B.a2A=new A.aA("1.0.35","Sabit indirme: android-latest/MedyaAtlas.apk; web ayn\u0131 adrese yaz\u0131l\u0131r (s\xfcr\xfcm klas\xf6r\xfc yok).","Stable download: android-latest/MedyaAtlas.apk; web overwrites same URL (no version folders).","Fester Download: android-latest/MedyaAtlas.apk; Web \xfcberschreibt dieselbe URL.")
-B.a2N=new A.aA("1.0.34","GPX se\xe7icide yaln\u0131zca Dosyalar (galeri/kamera yok); web videolar uygulama i\xe7inde oynar.","GPX picker shows Files only (no gallery/camera); web videos play in-app.","GPX-Auswahl nur Dateien (keine Galerie/Kamera); Web-Videos in der App.")
-B.a2C=new A.aA("1.0.33","GPX/KML se\xe7ici d\xfczeltmesi (\xf6zellikle iPhone Safari); dosya filtresi engeli kald\u0131r\u0131ld\u0131.","GPX/KML picker fix (esp. iPhone Safari); no longer blocked by file filters.","GPX/KML-Auswahl korrigiert (bes. iPhone Safari); Dateifilter blockiert nicht mehr.")
-B.a2b=new A.aA("1.0.32","GPX/KML/KMZ iz y\xfckleme; kaynaklar: Klas\xf6r, Galeri, T\xfcm telefon, Google Drive.","GPX/KML/KMZ track import; sources: Folder, Gallery, Whole phone, Google Drive.","GPX/KML/KMZ-Track-Import; Quellen: Ordner, Galerie, Ganzes Telefon, Google Drive.")
-B.a3h=new A.aA("1.0.31","Kaynaklar sade: Klas\xf6r/Galeri/Telefon; her kaynakta \xabyeniden tara\xbb.","Sources simplified: Folder/Gallery/Phone; sync on each source to rescan.","Quellen vereinfacht: Ordner/Galerie/Telefon; Sync pro Quelle zum erneuten Scannen.")
-B.a29=new A.aA("1.0.30","G\xfcncelleme d\xf6ng\xfcs\xfc: uygulama art\u0131k cache d\u0131\u015f\u0131 /r/1.0.30/ yolundan a\xe7\u0131l\u0131r (28\u219429 tak\u0131lmas\u0131).","Update loop fix: app opens from cache-bust path /r/1.0.30/ (stops 28\u219429 bounce).","Update-Schleife: App startet \xfcber Cache-freien Pfad /r/1.0.30/.")
-B.a2Q=new A.aA("1.0.29","iPhone g\xfcncelleme tak\u0131lmas\u0131: go.html temiz giri\u015f; Ana Ekran ikonunu silip Safari\u2019den go.html a\xe7\u0131n.","iPhone update stuck: clean go.html entry; delete Home Screen icon and open go.html in Safari.","iPhone-Update h\xe4ngt: sauberer go.html-Einstieg; Home-Screen-Icon l\xf6schen und go.html in Safari \xf6ffnen.")
-B.a3b=new A.aA("1.0.28","Zorunlu g\xfcncelleme iPhone\u2019da ger\xe7ekten yeniler: SW/cache temizlenir, eski main.dart.js tak\u0131lmaz.","Forced update really refreshes on iPhone: clears SW/cache so old main.dart.js cannot stick.","Zwangsupdate aktualisiert auf iPhone wirklich: SW/Cache wird geleert, altes main.dart.js bleibt nicht h\xe4ngen.")
-B.a2X=new A.aA("1.0.27","Web g\xfcncelleme: canl\u0131 version.json da kontrol edilir (yaln\u0131zca Pages deploy yetmez diye uyar\u0131 ka\xe7mas\u0131n).","Web updates: also checks live version.json so a Pages-only deploy still prompts.","Web-Updates: pr\xfcft auch live version.json, damit Pages-Deploy allein warnt.")
-B.a3m=new A.aA("1.0.26","\xd6l\xfc blob URL yok: sekmeyi kapat\u0131nca k\u0131r\u0131k ikon yerine \xabyeniden se\xe7in\xbb; blob indeksine yaz\u0131lmaz.","No dead blob URLs: after closing the tab you get \u201creselect\u201d, not a broken icon; blobs stay out of the index.","Keine toten Blob-URLs: nach Tab-Schlie\xdfung \u201eerneut ausw\xe4hlen\u201c statt kaputtem Icon; Blobs nicht im Index.")
-B.a2r=new A.aA("1.0.25","B\xfcy\xfck k\xfct\xfcphanede Galeri'den ekleme art\u0131k yava\u015flam\u0131yor.","Adding from Gallery no longer slows down as your library grows.","Hinzuf\xfcgen aus der Galerie wird bei gro\xdfer Bibliothek nicht mehr langsam.")
-B.a2I=new A.aA("1.0.24","\xabYeniden dene\xbb art\u0131k web/iPhone\u2019da da \xe7al\u0131\u015f\u0131yor \u2014 dosya se\xe7im oturumundan GPS okur.","\u201cRetry\u201d now works on web/iPhone too \u2014 reads GPS from the in-session file.","\u201eErneut versuchen\u201c funktioniert jetzt auch im Web/iPhone \u2014 liest GPS aus der Sitzungsdatei.")
-B.a2O=new A.aA("1.0.23","Web video: yava\u015f uygulama i\xe7i player yok \u2014 do\u011frudan Safari\u2019de a\xe7\u0131l\u0131r.","Web video: skip slow in-app player \u2014 opens in Safari immediately.","Web-Video: kein langsamer In-App-Player \u2014 sofort in Safari.")
-B.a2f=new A.aA("1.0.22","Web video se\xe7imi: OK sonras\u0131 dosya okunmaz; blob/GPS/\xf6nizleme ertelenir.","Web video pick: no file reads after OK; blob/GPS/preview deferred.","Web-Video: nach OK keine Dateilesung; Blob/GPS/Vorschau sp\xe4ter.")
-B.a2U=new A.aA("1.0.21","Tek video OK sonras\u0131 bekleme yok; \xabkopyalanmad\u0131\xbb yaz\u0131s\u0131 kald\u0131r\u0131ld\u0131.","No wait after OK for a single video; removed \u201cnot copied\u201d status text.","Kein Warten nach OK bei einem Video; \u201enicht kopiert\u201c-Text entfernt.")
-B.a30=new A.aA("1.0.20","Web: OK sonras\u0131 an\u0131nda ekle; GPS arka planda (bekleme yok).","Web: add instantly after OK; GPS in background (no long wait).","Web: sofort nach OK hinzuf\xfcgen; GPS im Hintergrund.")
-B.a1O=new A.aA("1.0.19","Dosya kopyas\u0131 yok: yaln\u0131zca indeks; eski Hive medya kopyalar\u0131 silindi.","No file copies: index only; cleared old Hive media copies.","Keine Dateikopien: nur Index; alte Hive-Medienkopien gel\xf6scht.")
-B.a2c=new A.aA("1.0.18","Web: \xe7oklu se\xe7im donmas\u0131 azalt\u0131ld\u0131; HEIC \xf6nizleme; GoPro HEVC i\xe7in Safari\u2019de a\xe7.","Web: faster multi-select; HEIC thumbs; open GoPro HEVC in Safari.","Web: schnellere Mehrfachauswahl; HEIC-Vorschau; GoPro-HEVC in Safari.")
-B.a2Y=new A.aA("1.0.17","GPS\u2019siz medya listesi \xfcst \xe7ubu\u011fun arkas\u0131nda kalm\u0131yor; ba\u015fl\u0131k alt\u0131nda a\xe7\u0131k liste.","No-GPS media list no longer hides behind the top bar; clear list below header.","Medien ohne GPS nicht mehr hinter der Leiste; klare Liste unter dem Header.")
-B.a31=new A.aA("1.0.16","iPhone: Favori/galeri se\xe7imi Safari\u2019de i\xe7eri al\u0131n\u0131r; Se\xe7\u2192i\u015faretle\u2192Ekle (video oynatmadan).","iPhone: Favorites/gallery selection imports on Safari; Select\u2192tap\u2192Add (no video play).","iPhone: Favoriten/Galerie-Auswahl in Safari; Ausw\xe4hlen\u2192tippen\u2192Hinzuf\xfcgen.")
-B.a2z=new A.aA("1.0.15","iPhone web: \xf6nizleme, foto/video oynatma ve GPS okuma (blob + Hive bayt).","iPhone web: preview, photo/video playback and GPS (blob + Hive bytes).","iPhone-Web: Vorschau, Foto/Video-Wiedergabe und GPS (Blob + Hive).")
-B.a1L=new A.aA("1.0.14","Favoriler (t\xfcm\xfc) Android/iOS uygulamas\u0131nda; web\u2019de \xe7oklu se\xe7im rehberi.","Add all Favorites on Android/iOS app; guided multi-select on web.","Alle Favoriten in der Android/iOS-App; Mehrfachauswahl-Hilfe im Web.")
-B.a1P=new A.aA("1.0.13","Haritada \u0131s\u0131 lekesi; t\u0131klan\u0131nca dairesel foto pin + tarihe g\xf6re medya paneli.","Heat blobs on the map; tap shows circular photo pin + date-grouped media panel.","Heat-Blobs auf der Karte; Tippen zeigt Foto-Pin + nach Datum gruppierte Medien.")
-B.a1V=new A.aA("1.0.12","Ana Ekrana/Desktop\u2019a Ekle i\xe7in k\xf6k apple-touch-icon (eski Flutter ikonu kalkar).","Root apple-touch-icon for Add to Home/Desktop (removes old Flutter icon).","Root-apple-touch-icon f\xfcr \u201eZum Home/Desktop\u201c (altes Flutter-Icon weg).")
-B.a2E=new A.aA("1.0.11","MedyaAtlas marka ikonu (web/iPhone); web\u2019de g\xfcncelleme kontrol\xfc + sayfa yenileme.","MedyaAtlas brand icons for web/iPhone; web update check + page reload.","MedyaAtlas-Markensymbol f\xfcr Web/iPhone; Web-Updatepr\xfcfung + Seitenreload.")
-B.a2S=new A.aA("1.0.10","iPhone web \xf6nbelle\u011fi temizlendi; GitHub Pages\u2019te g\xfcncel Flutter s\xfcr\xfcm\xfc.","Cleared iPhone web cache; GitHub Pages serves the current Flutter build.","iPhone-Web-Cache geleert; GitHub Pages liefert den aktuellen Flutter-Build.")
-B.a35=new A.aA("1.0.9","\u0130ptal alt tarama \xe7ubu\u011funda; b\xfcy\xfck diskte DCIM/GoPro/DJI \xf6nce ve GPS okuma; iPhone i\xe7in web (dosya se\xe7ici).","Cancel on bottom scan bar; prioritize DCIM/GoPro/DJI + GPS on large disks; web for iPhone file pick.","Abbruch in der unteren Scan-Leiste; DCIM/GoPro/DJI zuerst + GPS; Web f\xfcr iPhone-Dateiauswahl.")
-B.a20=new A.aA("1.0.8","SD kart Android/data izin hatas\u0131 atlan\u0131r; tarama DCIM ve di\u011fer klas\xf6rlerde devam eder.","Skip SD Android/data permission errors; scan continues in DCIM and other folders.","SD Android/data-Berechtigungsfehler \xfcberspringen; Scan in DCIM u. a. weiter.")
-B.a22=new A.aA("1.0.7","SD / harici disk taramas\u0131 h\u0131zland\u0131; UI kilitlenmesi azalt\u0131ld\u0131. GPS derin tarama \u201cyeniden dene\u201d ile.","Faster SD/external disk scanning; less UI freeze. Deep GPS via retry missing.","Schnellerer SD-/Externspeicher-Scan; weniger UI-Einfrieren. Tiefes GPS \xfcber erneutes Pr\xfcfen.")
-B.a33=new A.aA("1.0.6","2 s\xfcr\xfcm geride kalan cihazlarda zorunlu g\xfcncelleme; aksi halde uygulama kullan\u0131lamaz.","Force update when two or more versions behind; otherwise the app cannot be used.","Zwangsupdate bei zwei oder mehr Versionen R\xfcckstand; sonst ist die App nicht nutzbar.")
-B.a2g=new A.aA("1.0.5","Release derlemesi d\xfczeltildi (video_thumbnail kald\u0131r\u0131ld\u0131); g\xfcncelleme 1.0.x\u2019e \xe7\u0131kar. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Fixed release build (removed video_thumbnail); updates reach 1.0.x. Minor bug fixes.","Release-Build behoben (video_thumbnail entfernt); Updates erreichen 1.0.x. Kleine Fehlerkorrekturen.")
-B.a37=new A.aA("1.0.4","Videolar telefonda d\xfc\u011fmesiz otomatik oynar; gerekirse telefon oynat\u0131c\u0131s\u0131 a\xe7\u0131l\u0131r. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Videos auto-play on phone without a play button; falls back to the phone player if needed. Minor bug fixes.","Videos starten auf dem Telefon automatisch ohne Play-Button; sonst Telefon-Player. Kleine Fehlerkorrekturen.")
-B.a3j=new A.aA("1.0.3","Telefonda GoPro/DJI i\xe7in \u201cTelefonda oynat\u201d; Windows ifadesi kald\u0131r\u0131ld\u0131. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Phone playback label for GoPro/DJI on Android; removed Windows wording. Minor bug fixes.","Wiedergabe auf dem Telefon f\xfcr GoPro/DJI unter Android; Windows-Text entfernt. Kleine Fehlerkorrekturen.")
-B.a2j=new A.aA("1.0.2","SD kart / harici disk tarama; disk \xe7\u0131k\u0131nca pinler gizlenir, tak\u0131l\u0131nca geri gelir. K\xfc\xe7\xfck hata d\xfczeltmeleri.","Scan SD card / external disk; pins hide when removed and return on remount. Minor bug fixes.","SD-Karte / externe Festplatte scannen; Pins ausblenden beim Entfernen, zur\xfcck beim erneuten Anschlie\xdfen. Kleine Fehlerkorrekturen.")
-B.a2M=new A.aA("1.0.1","GoPro GPMF ve DJI SRT/konum okuma; Android\u2019de GoPro/DJI video oynatma. K\xfc\xe7\xfck hata d\xfczeltmeleri.","GoPro GPMF and DJI SRT/location reading; GoPro/DJI playback on Android. Minor bug fixes.","GoPro-GPMF- und DJI-SRT/Standortlesung; GoPro/DJI-Wiedergabe auf Android. Kleine Fehlerkorrekturen.")
-B.a2w=new A.aA("1.0.0","Video \u0131zgaras\u0131nda ilk kare \xf6nizleme; ayarlarda s\xfcr\xfcm ge\xe7mi\u015fi; geli\u015ftiren ad\u0131 sabit kredi. K\xfc\xe7\xfck hata d\xfczeltmeleri.","First-frame video thumbnails in the grid; version history in settings; fixed developer credit. Minor bug fixes.","Erste-Frame-Vorschaubilder f\xfcr Videos; Versionsverlauf in den Einstellungen; fester Entwicklername. Kleine Fehlerkorrekturen.")
-B.a3f=new A.aA("0.8.0","Marka odakl\u0131 aray\xfcz; T\xfcrk\xe7e / \u0130ngilizce / Almanca; yard\u0131m; harita t\xfcrleri; ayarlar.","Brand-focused UI; Turkish / English / German; help; map layers; settings.","Markenorientierte Oberfl\xe4che; T\xfcrkisch / Englisch / Deutsch; Hilfe; Kartenebenen; Einstellungen.")
-B.a2P=new A.aA("0.7.9","Harita odakl\u0131 ana ekran; a\xe7\u0131l\u0131\u015fta otomatik g\xfcncelleme kontrol\xfc.","Map-first home screen; automatic update check on launch.","Kartenorientierter Startbildschirm; automatische Update-Pr\xfcfung beim Start.")
-B.a3a=new A.aA("0.7.8","Sabit APK imzas\u0131 \u2014 g\xfcncelleme i\xe7in uygulamay\u0131 silmeye gerek yok.","Stable APK signing \u2014 updates without uninstalling.","Stabile APK-Signatur \u2014 Updates ohne Neuinstallation.")
-B.a2m=new A.aA("0.7.6","T\xfcm telefon medya taramas\u0131; GPS konum okuma iyile\u015ftirmeleri.","Full-phone media scan; GPS location reading improvements.","Vollst\xe4ndiger Telefon-Medienscan; verbesserte GPS-Standortlesung.")
-B.a2y=new A.aA("0.7.3","Uygulama i\xe7i GitHub Releases g\xfcncellemesi (Android + Windows).","In-app updates from GitHub Releases (Android + Windows).","In-App-Updates \xfcber GitHub Releases (Android + Windows).")
-B.a2i=new A.aA("0.7.1","Windows zip s\xfcr\xfcm\xfc ve indirme ba\u011flant\u0131lar\u0131.","Windows zip release and download links.","Windows-Zip-Release und Download-Links.")
-B.Ne=s([B.a2F,B.a23,B.a2G,B.a2q,B.a2T,B.a1N,B.a39,B.a2s,B.a2R,B.a1Z,B.a3l,B.a1M,B.a2x,B.a3d,B.a1S,B.a3_,B.a2p,B.a2k,B.a2t,B.a34,B.a32,B.a2n,B.a1W,B.a36,B.a2_,B.a2L,B.a2e,B.a3g,B.a2Z,B.a26,B.a24,B.a2J,B.a1Y,B.a38,B.a2a,B.a2K,B.a2H,B.a2d,B.a2B,B.a25,B.a2D,B.a1X,B.a1R,B.a3k,B.a2o,B.a3n,B.a2u,B.a21,B.a2W,B.a28,B.a27,B.a2V,B.a1Q,B.a2h,B.a2v,B.a1T,B.a3i,B.a1U,B.a2l,B.a3c,B.a3e,B.a2A,B.a2N,B.a2C,B.a2b,B.a3h,B.a29,B.a2Q,B.a3b,B.a2X,B.a3m,B.a2r,B.a2I,B.a2O,B.a2f,B.a2U,B.a30,B.a1O,B.a2c,B.a2Y,B.a31,B.a2z,B.a1L,B.a1P,B.a1V,B.a2E,B.a2S,B.a35,B.a20,B.a22,B.a33,B.a2g,B.a37,B.a3j,B.a2j,B.a2M,B.a2w,B.a3f,B.a2P,B.a3a,B.a2m,B.a2y,B.a2i],A.al("E<aA>"))
+B.Nc=s([B.lC,B.Iu,B.Iv,B.r,B.af,B.ca,B.bD,B.Iw,B.pZ],A.al("E<ie>"))
+B.Nd=s([49,65,89,38,83,89],t.t)
+B.Ne=s([0.015176349177441876,0.045529047532325624,0.07588174588720938,0.10623444424209313,0.13658714259697685,0.16693984095186062,0.19729253930674434,0.2276452376616281,0.2579979360165119,0.28835063437139563,0.3188300904430532,0.350925934958123,0.3848314933096426,0.42057480301049466,0.458183274052838,0.4976837250274023,0.5391024159806381,0.5824650784040898,0.6277969426914107,0.6751227633498623,0.7244668422128921,0.775853049866786,0.829304845476233,0.8848452951698498,0.942497089126609,1.0022825574869039,1.0642236851973577,1.1283421258858297,1.1946592148522128,1.2631959812511864,1.3339731595349034,1.407011200216447,1.4823302800086415,1.5599503113873272,1.6398909516233677,1.7221716113234105,1.8068114625156377,1.8938294463134073,1.9832442801866852,2.075074464868551,2.1693382909216234,2.2660538449872063,2.36523901573795,2.4669114995532007,2.5710888059345764,2.6777882626779785,2.7870270208169257,2.898822059350997,3.0131901897720907,3.1301480604002863,3.2497121605402226,3.3718988244681087,3.4967242352587946,3.624204428461639,3.754355295633311,3.887192587735158,4.022731918402185,4.160988767090289,4.301978482107941,4.445716283538092,4.592217266055746,4.741496401646282,4.893568542229298,5.048448422192488,5.20615066083972,5.3666897647573375,5.5300801301023865,5.696336044816294,5.865471690767354,6.037501145825082,6.212438385869475,6.390297286737924,6.571091626112461,6.7548350853498045,6.941541251256611,7.131223617812143,7.323895587840543,7.5195704746346665,7.7182615035334345,7.919981813454504,8.124744458384042,8.332562408825165,8.543448553206703,8.757415699253682,8.974476575321063,9.194643831691977,9.417930041841839,9.644347703669503,9.873909240696694,10.106627003236781,10.342513269534024,10.58158024687427,10.8238400726681,11.069304815507364,11.317986476196008,11.569896988756009,11.825048221409341,12.083451977536606,12.345119996613247,12.610063955123938,12.878295467455942,13.149826086772048,13.42466730586372,13.702830557985108,13.984327217668513,14.269168601521828,14.55736596900856,14.848930523210871,15.143873411576273,15.44220572664832,15.743938506781891,16.04908273684337,16.35764934889634,16.66964922287304,16.985093187232053,17.30399201960269,17.62635644741625,17.95219714852476,18.281524751807332,18.614349837764564,18.95068293910138,19.290534541298456,19.633915083172692,19.98083495742689,20.331304511189067,20.685334046541502,21.042933821039977,21.404114048223256,21.76888489811322,22.137256497705877,22.50923893145328,22.884842241736916,23.264076429332462,23.6469514538663,24.033477234264016,24.42366364919083,24.817520537484558,25.21505769858089,25.61628489293138,26.021211842414342,26.429848230738664,26.842203703840827,27.258287870275353,27.678110301598522,28.10168053274597,28.529008062403893,28.96010235337422,29.39497283293396,29.83362889318845,30.276079891419332,30.722335150426627,31.172403958865512,31.62629557157785,32.08401920991837,32.54558406207592,33.010999283389665,33.4802739966603,33.953417292456834,34.430438229418264,34.911345834551085,35.39614910352207,35.88485700094671,36.37747846067349,36.87402238606382,37.37449765026789,37.87891309649659,38.38727753828926,38.89959975977785,39.41588851594697,39.93615253289054,40.460400508064545,40.98864111053629,41.520882981230194,42.05713473317016,42.597404951718396,43.141702194811224,43.6900349931913,44.24241185063697,44.798841244188324,45.35933162437017,45.92389141541209,46.49252901546552,47.065252796817916,47.64207110610409,48.22299226451468,48.808024568002054,49.3971762874833,49.9904556690408,50.587870934119984,51.189430279724725,51.79514187861014,52.40501387947288,53.0190544071392,53.637271562750364,54.259673423945976,54.88626804504493,55.517063457223934,56.15206766869424,56.79128866487574,57.43473440856916,58.08241284012621,58.734331877617365,59.39049941699807,60.05092333227251,60.715611475655585,61.38457167773311,62.057811747619894,62.7353394731159,63.417162620860914,64.10328893648692,64.79372614476921,65.48848194977529,66.18756403501224,66.89098006357258,67.59873767827808,68.31084450182222,69.02730813691093,69.74813616640164,70.47333615344107,71.20291564160104,71.93688215501312,72.67524319850172,73.41800625771542,74.16517879925733,74.9167682708136,75.67278210128072,76.43322770089146,77.1981124613393,77.96744375590167,78.74122893956174,79.51947534912904,80.30219030335869,81.08938110306934,81.88105503125999,82.67721935322541,83.4778813166706,84.28304815182372,85.09272707154808,85.90692527145302,86.72564993000343,87.54890820862819,88.3767072518277,89.2090541872801,90.04595612594655,90.88742016217518,91.73345337380438,92.58406282226491,93.43925555268066,94.29903859396902,95.16341895893969,96.03240364439274,96.9059996312159,97.78421388448044,98.6670533535366,99.55452497210776],t.n)
 B.SQ=new A.ak(0.7078,8.3194)
 B.SJ=new A.ak(0.7895,2.4523)
 B.T1=new A.ak(0.8379,1.8528)
@@ -119288,7 +119289,7 @@ B.lX=new A.j(8589935092)
 B.lY=new A.j(8589935094)
 B.OJ=new A.ajo("longPress")
 B.eB=new A.dn(B.a7,B.u)
-B.a5m=new A.y1(1,null,B.eB)
+B.a5n=new A.y1(1,null,B.eB)
 B.P=new A.D(0,0,0,0)
 B.OK=new A.lL(B.h,B.P,B.P,B.P)
 B.ac=new A.pB(0,"start")
@@ -119876,7 +119877,7 @@ B.mc=new A.c6(B.aW,[],A.al("c6<n,@>"))
 B.wZ=new A.c6(B.aW,[],A.al("c6<HT,@>"))
 B.Pn=new A.c6(B.aW,[],A.al("c6<hr,dk>"))
 B.wW=new A.c6(B.aW,[],A.al("c6<hr,to<dk>>"))
-B.a5n=new A.c6(B.aW,[],A.al("c6<k,im>"))
+B.a5o=new A.c6(B.aW,[],A.al("c6<k,im>"))
 B.KL=s([42,null,null,8589935146],t.Z)
 B.KM=s([43,null,null,8589935147],t.Z)
 B.KN=s([45,null,null,8589935149],t.Z)
@@ -119892,57 +119893,57 @@ B.KZ=s([54,null,null,8589935158],t.Z)
 B.L_=s([55,null,null,8589935159],t.Z)
 B.L0=s([56,null,null,8589935160],t.Z)
 B.L2=s([57,null,null,8589935161],t.Z)
-B.LX=s([8589934852,8589934852,8589934853,null],t.Z)
+B.LY=s([8589934852,8589934852,8589934853,null],t.Z)
 B.KA=s([4294967555,null,4294967555,null],t.Z)
 B.KB=s([4294968065,null,null,8589935154],t.Z)
 B.KC=s([4294968066,null,null,8589935156],t.Z)
 B.KD=s([4294968067,null,null,8589935158],t.Z)
 B.KE=s([4294968068,null,null,8589935160],t.Z)
 B.KJ=s([4294968321,null,null,8589935157],t.Z)
-B.LY=s([8589934848,8589934848,8589934849,null],t.Z)
+B.LZ=s([8589934848,8589934848,8589934849,null],t.Z)
 B.Kz=s([4294967423,null,null,8589935150],t.Z)
 B.KF=s([4294968069,null,null,8589935153],t.Z)
 B.Ky=s([4294967309,null,null,8589935117],t.Z)
 B.KG=s([4294968070,null,null,8589935159],t.Z)
 B.KK=s([4294968327,null,null,8589935152],t.Z)
-B.LZ=s([8589934854,8589934854,8589934855,null],t.Z)
+B.M_=s([8589934854,8589934854,8589934855,null],t.Z)
 B.KH=s([4294968071,null,null,8589935155],t.Z)
 B.KI=s([4294968072,null,null,8589935161],t.Z)
-B.M_=s([8589934850,8589934850,8589934851,null],t.Z)
-B.x0=new A.bI(["*",B.KL,"+",B.KM,"-",B.KN,".",B.KO,"/",B.KP,"0",B.KQ,"1",B.KR,"2",B.KU,"3",B.KW,"4",B.KX,"5",B.KY,"6",B.KZ,"7",B.L_,"8",B.L0,"9",B.L2,"Alt",B.LX,"AltGraph",B.KA,"ArrowDown",B.KB,"ArrowLeft",B.KC,"ArrowRight",B.KD,"ArrowUp",B.KE,"Clear",B.KJ,"Control",B.LY,"Delete",B.Kz,"End",B.KF,"Enter",B.Ky,"Home",B.KG,"Insert",B.KK,"Meta",B.LZ,"PageDown",B.KH,"PageUp",B.KI,"Shift",B.M_],A.al("bI<n,K<k?>>"))
+B.M0=s([8589934850,8589934850,8589934851,null],t.Z)
+B.x0=new A.bI(["*",B.KL,"+",B.KM,"-",B.KN,".",B.KO,"/",B.KP,"0",B.KQ,"1",B.KR,"2",B.KU,"3",B.KW,"4",B.KX,"5",B.KY,"6",B.KZ,"7",B.L_,"8",B.L0,"9",B.L2,"Alt",B.LY,"AltGraph",B.KA,"ArrowDown",B.KB,"ArrowLeft",B.KC,"ArrowRight",B.KD,"ArrowUp",B.KE,"Clear",B.KJ,"Control",B.LZ,"Delete",B.Kz,"End",B.KF,"Enter",B.Ky,"Home",B.KG,"Insert",B.KK,"Meta",B.M_,"PageDown",B.KH,"PageUp",B.KI,"Shift",B.M0],A.al("bI<n,K<k?>>"))
 B.L1=s([B.qZ,null,null,B.wF],t.L)
-B.MD=s([B.wr,null,null,B.wG],t.L)
+B.ME=s([B.wr,null,null,B.wG],t.L)
 B.LC=s([B.ws,null,null,B.wH],t.L)
-B.M2=s([B.wt,null,null,B.dt],t.L)
+B.M3=s([B.wt,null,null,B.dt],t.L)
 B.Ko=s([B.wu,null,null,B.wI],t.L)
-B.MX=s([B.wv,null,null,B.m_],t.L)
-B.MP=s([B.ww,null,null,B.fF],t.L)
+B.MY=s([B.wv,null,null,B.m_],t.L)
+B.MQ=s([B.ww,null,null,B.fF],t.L)
 B.Lb=s([B.wx,null,null,B.du],t.L)
-B.N4=s([B.wy,null,null,B.fG],t.L)
-B.MO=s([B.wz,null,null,B.dv],t.L)
+B.N5=s([B.wy,null,null,B.fG],t.L)
+B.MP=s([B.wz,null,null,B.dv],t.L)
 B.L7=s([B.wA,null,null,B.m0],t.L)
 B.Kv=s([B.wB,null,null,B.dw],t.L)
 B.Ln=s([B.wC,null,null,B.fH],t.L)
-B.ME=s([B.wD,null,null,B.dx],t.L)
-B.MG=s([B.wE,null,null,B.fI],t.L)
+B.MF=s([B.wD,null,null,B.dx],t.L)
+B.MH=s([B.wE,null,null,B.fI],t.L)
 B.Le=s([B.fD,B.fD,B.iE,null],t.L)
-B.MY=s([B.iB,null,B.iB,null],t.L)
-B.LI=s([B.cc,null,null,B.du],t.L)
-B.LJ=s([B.c1,null,null,B.dv],t.L)
-B.LK=s([B.c2,null,null,B.dw],t.L)
-B.N1=s([B.cd,null,null,B.dx],t.L)
-B.MM=s([B.lV,null,null,B.m0],t.L)
+B.MZ=s([B.iB,null,B.iB,null],t.L)
+B.LJ=s([B.cc,null,null,B.du],t.L)
+B.LK=s([B.c1,null,null,B.dv],t.L)
+B.LL=s([B.c2,null,null,B.dw],t.L)
+B.N2=s([B.cd,null,null,B.dx],t.L)
+B.MN=s([B.lV,null,null,B.m0],t.L)
 B.Lf=s([B.ee,B.ee,B.fC,null],t.L)
-B.Md=s([B.b2,null,null,B.dt],t.L)
-B.LL=s([B.dq,null,null,B.fF],t.L)
+B.Me=s([B.b2,null,null,B.dt],t.L)
+B.LM=s([B.dq,null,null,B.fF],t.L)
 B.L6=s([B.iA,null,null,B.lZ],t.L)
-B.LM=s([B.dr,null,null,B.fH],t.L)
-B.MN=s([B.fB,null,null,B.m_],t.L)
+B.LN=s([B.dr,null,null,B.fH],t.L)
+B.MO=s([B.fB,null,null,B.m_],t.L)
 B.Lg=s([B.fE,B.fE,B.iF,null],t.L)
-B.LN=s([B.fz,null,null,B.fG],t.L)
-B.Mi=s([B.fA,null,null,B.fI],t.L)
+B.LO=s([B.fz,null,null,B.fG],t.L)
+B.Mj=s([B.fA,null,null,B.fI],t.L)
 B.Lh=s([B.cR,B.cR,B.ds,null],t.L)
-B.Pp=new A.bI(["*",B.L1,"+",B.MD,"-",B.LC,".",B.M2,"/",B.Ko,"0",B.MX,"1",B.MP,"2",B.Lb,"3",B.N4,"4",B.MO,"5",B.L7,"6",B.Kv,"7",B.Ln,"8",B.ME,"9",B.MG,"Alt",B.Le,"AltGraph",B.MY,"ArrowDown",B.LI,"ArrowLeft",B.LJ,"ArrowRight",B.LK,"ArrowUp",B.N1,"Clear",B.MM,"Control",B.Lf,"Delete",B.Md,"End",B.LL,"Enter",B.L6,"Home",B.LM,"Insert",B.MN,"Meta",B.Lg,"PageDown",B.LN,"PageUp",B.Mi,"Shift",B.Lh],A.al("bI<n,K<j?>>"))
+B.Pp=new A.bI(["*",B.L1,"+",B.ME,"-",B.LC,".",B.M3,"/",B.Ko,"0",B.MY,"1",B.MQ,"2",B.Lb,"3",B.N5,"4",B.MP,"5",B.L7,"6",B.Kv,"7",B.Ln,"8",B.MF,"9",B.MH,"Alt",B.Le,"AltGraph",B.MZ,"ArrowDown",B.LJ,"ArrowLeft",B.LK,"ArrowRight",B.LL,"ArrowUp",B.N2,"Clear",B.MN,"Control",B.Lf,"Delete",B.Me,"End",B.LM,"Enter",B.L6,"Home",B.LN,"Insert",B.MO,"Meta",B.Lg,"PageDown",B.LO,"PageUp",B.Mj,"Shift",B.Lh],A.al("bI<n,K<j?>>"))
 B.Pq=new A.bI([1,"sRGB",2,"Adobe RGB",65535,"Uncalibrated"],t.g)
 B.Pr=new A.bI([1,"Film Scanner",2,"Reflection Print Scanner",3,"Digital Camera"],t.g)
 B.Ps=new A.bI([1,"Not Absolute",2,"Pixels/Inch",3,"Pixels/Centimeter"],t.g)
@@ -119953,12 +119954,12 @@ B.Pu=new A.bI([1,"Horizontal (normal)",2,"Mirrored horizontal",3,"Rotated 180",4
 B.Pv=new A.bI([0,"Standard",1,"Landscape",2,"Portrait",3,"Night]"],t.g)
 B.Q3={"zh-Hant":0,"zh-TW":1,"zh-MO":2,"zh-HK":3,ja:4,ko:5,zh:6,"zh-Hans":7,"zh-CN":8}
 B.lM=s(["Noto Sans TC"],t.s)
-B.M5=s(["Noto Sans HK","Noto Sans TC"],t.s)
+B.M6=s(["Noto Sans HK","Noto Sans TC"],t.s)
 B.L4=s(["Noto Sans JP"],t.s)
 B.Kw=s(["Noto Sans KR"],t.s)
 B.qG=s(["Noto Sans SC"],t.s)
-B.N8=s(["Noto Sans SC","Noto Sans TC"],t.s)
-B.iO=new A.c6(B.Q3,[B.lM,B.lM,B.lM,B.M5,B.L4,B.Kw,B.qG,B.qG,B.N8],t.VJ)
+B.N9=s(["Noto Sans SC","Noto Sans TC"],t.s)
+B.iO=new A.c6(B.Q3,[B.lM,B.lM,B.lM,B.M6,B.L4,B.Kw,B.qG,B.qG,B.N9],t.VJ)
 B.PY={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}
 B.A0=new A.C(458907)
 B.zH=new A.C(458873)
@@ -120361,7 +120362,7 @@ B.QW=new A.ub(1,null)
 B.QX=new A.Ug(0,"portrait")
 B.QY=new A.Ug(1,"landscape")
 B.QZ=new A.FD(null)
-B.a5o=new A.Uk(0,"start")
+B.a5p=new A.Uk(0,"start")
 B.R_=new A.Uk(1,"end")
 B.xn=new A.aol(0,"max")
 B.R0=new A.Um(0,"nearestOverlay")
@@ -120369,7 +120370,7 @@ B.R1=new A.Um(1,"rootOverlay")
 B.R4=new A.FI(null)
 B.cS=new A.Ut(0,"fill")
 B.aG=new A.Ut(1,"stroke")
-B.a5p=new A.aoD(3,"free")
+B.a5q=new A.aoD(3,"free")
 B.R5=new A.pK(1/0)
 B.F=new A.Ux(0,"nonZero")
 B.R6=new A.Ux(1,"evenOdd")
@@ -120474,7 +120475,7 @@ B.B1=new A.ask(0,"englishLike")
 B.eE=new A.H3(0,"idle")
 B.mL=new A.H3(1,"forward")
 B.mM=new A.H3(2,"reverse")
-B.a5s=new A.uC(0,"explicit")
+B.a5t=new A.uC(0,"explicit")
 B.cy=new A.uC(1,"keepVisibleAtEnd")
 B.cz=new A.uC(2,"keepVisibleAtStart")
 B.B5=new A.yY(0,"left")
@@ -120575,9 +120576,9 @@ B.Uq=new A.dF(B.PX,105,t.fF)
 B.G4=new A.O(0.23529411764705882,0,0,0,B.i)
 B.Qg=new A.h(0,4)
 B.DZ=new A.eD(0.5,B.dP,B.G4,B.Qg,10)
-B.Me=s([B.DZ],t.sq)
+B.Mf=s([B.DZ],t.sq)
 B.Tc=new A.m6(B.kg,B.u)
-B.Ur=new A.iu(null,null,null,B.Me,B.Tc)
+B.Ur=new A.iu(null,null,null,B.Mf,B.Tc)
 B.Us=new A.ay(B.fB,!1,!0,!1,!1,B.o)
 B.BA=new A.ay(B.lT,!1,!1,!1,!0,B.o)
 B.Ut=new A.ay(B.qT,!0,!1,!1,!1,B.o)
@@ -120741,7 +120742,7 @@ B.Cf=new A.mc(B.n,null,B.aj,null,null,B.aj,B.ai,null)
 B.Cg=new A.mc(B.n,null,B.aj,null,null,B.ai,B.aj,null)
 B.W9=new A.HW(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.nh=new A.avN("tap")
-B.a5t=new A.avP(0,"dontCare")
+B.a5u=new A.avP(0,"dontCare")
 B.t=new A.qh(0,"alphabetic")
 B.a0=new A.qh(1,"ideographic")
 B.Wa=new A.I6(null)
@@ -121090,7 +121091,7 @@ B.Cu=new A.dL("Galeri (foto/video)",null,null,null,null,null,null)
 B.a0g=new A.dL("Sonra",null,null,null,null,null,null)
 B.a0h=new A.dL("T\xfcm medya",null,null,null,null,null,null)
 B.a0i=new A.dL("GPS yok",null,null,null,null,null,null)
-B.a5u=new A.awz(0,"system")
+B.a5v=new A.awz(0,"system")
 B.Qw=new A.h(0.056,0.024)
 B.QN=new A.h(0.108,0.3085)
 B.Qt=new A.h(0.198,0.541)
@@ -121237,28 +121238,28 @@ B.CK=new A.qt(B.h,0,B.q,B.h)
 B.ny=new A.qt(B.h,1,B.q,B.h)
 B.bp=new A.hX(B.h)
 B.cX=new A.axK(1,"down")
-B.a3o=new A.Y9(null)
-B.a3p=new A.qv(0,"initialized")
-B.a3q=new A.qv(1,"completed")
-B.a3r=new A.qv(2,"bufferingUpdate")
-B.a3s=new A.qv(3,"bufferingStart")
-B.a3t=new A.qv(4,"bufferingEnd")
+B.a3p=new A.Y9(null)
+B.a3q=new A.qv(0,"initialized")
+B.a3r=new A.qv(1,"completed")
+B.a3s=new A.qv(2,"bufferingUpdate")
+B.a3t=new A.qv(3,"bufferingStart")
+B.a3u=new A.qv(4,"bufferingEnd")
 B.CL=new A.qv(5,"isPlayingStateUpdate")
-B.a3u=new A.v8(B.q,B.q,B.kl,B.q,B.qK,!1,!1,!1,1,1,null,!1,B.R,0,!1)
-B.a5v=new A.ay1(0,"textureView")
+B.a3v=new A.v8(B.q,B.q,B.kl,B.q,B.qK,!1,!1,!1,1,1,null,!1,B.R,0,!1)
+B.a5w=new A.ay1(0,"textureView")
 B.CM=new A.IR(0,"undefined")
 B.CN=new A.IR(1,"forward")
-B.a3v=new A.IR(2,"backward")
-B.a3w=new A.Ye(0,"unfocused")
+B.a3w=new A.IR(2,"backward")
+B.a3x=new A.Ye(0,"unfocused")
 B.nz=new A.Ye(1,"focused")
 B.eK=new A.oc(0,0)
-B.a3z=new A.oc(-2,-2)
-B.a3A=new A.aym(0,"never")
+B.a3A=new A.oc(-2,-2)
+B.a3B=new A.aym(0,"never")
 B.ha=new A.bX(0,t.Lk)
 B.nA=new A.bX(18,t.Lk)
 B.jA=new A.bX(24,t.Lk)
 B.by=new A.bX(B.x,t.De)
-B.a3B=new A.bX(B.x,t.rc)
+B.a3C=new A.bX(B.x,t.rc)
 B.Vv=new A.I(1/0,1/0)
 B.dJ=new A.bX(B.Vv,t.W7)
 B.jB=new A.bX(B.i1,t.mD)
@@ -121275,34 +121276,34 @@ B.jF=new A.va(0,"hit")
 B.jG=new A.va(1,"visible")
 B.jH=new A.va(2,"invisible")
 B.cj=new A.qA(0,"start")
-B.a3D=new A.qA(1,"end")
-B.a3E=new A.qA(2,"center")
-B.a3F=new A.qA(3,"spaceBetween")
-B.a3G=new A.qA(4,"spaceAround")
-B.a3H=new A.qA(5,"spaceEvenly")
+B.a3E=new A.qA(1,"end")
+B.a3F=new A.qA(2,"center")
+B.a3G=new A.qA(3,"spaceBetween")
+B.a3H=new A.qA(4,"spaceAround")
+B.a3I=new A.qA(5,"spaceEvenly")
 B.hb=new A.IX(0,"start")
-B.a3I=new A.IX(1,"end")
+B.a3J=new A.IX(1,"end")
 B.CP=new A.IX(2,"center")
 B.eL=new A.IY(0,"none")
 B.CQ=new A.IY(1,"zipCrypto")
 B.CR=new A.IY(2,"aes")
 B.aS=new A.zV(0,"forward")
 B.jI=new A.zV(1,"reverse")
-B.a3J=new A.Jk(0,"checkbox")
-B.a3K=new A.Jk(1,"radio")
-B.a3L=new A.Jk(2,"toggle")
-B.a3M=new A.aAG(0,"material")
-B.a5x=new A.aAH(0,"material")
+B.a3K=new A.Jk(0,"checkbox")
+B.a3L=new A.Jk(1,"radio")
+B.a3M=new A.Jk(2,"toggle")
+B.a3N=new A.aAG(0,"material")
+B.a5y=new A.aAH(0,"material")
 B.cZ=new A.aAK(0,"flat")
 B.cY=new A.aAL(0,"flat")
-B.a3N=new A.Jl(B.f0)
-B.a3O=new A.Jl(B.oq)
-B.a3P=new A.Jl(B.os)
-B.a5y=new A.aBh(0,"plain")
+B.a3O=new A.Jl(B.f0)
+B.a3P=new A.Jl(B.oq)
+B.a3Q=new A.Jl(B.os)
+B.a5z=new A.aBh(0,"plain")
 B.Gi=new A.O(0.01568627450980392,0,0,0,B.i)
 B.Kq=s([B.Gi,B.x],t.t_)
-B.a3Q=new A.kX(B.Kq)
-B.a3R=new A.kX(null)
+B.a3R=new A.kX(B.Kq)
+B.a3S=new A.kX(null)
 B.nD=new A.vj(0,"backButton")
 B.nE=new A.vj(1,"nextButton")
 B.eM=new A.a_I(0,"horizontal")
@@ -121316,28 +121317,28 @@ B.eO=new A.JJ(2,"accepted")
 B.a6=new A.vo(0,"initial")
 B.he=new A.vo(1,"active")
 B.CX=new A.vo(2,"inactive")
-B.a3X=new A.vo(3,"failed")
+B.a3Y=new A.vo(3,"failed")
 B.CY=new A.vo(4,"defunct")
-B.a43=new A.a0b(0,"filled")
-B.a44=new A.a0b(1,"tonal")
+B.a44=new A.a0b(0,"filled")
+B.a45=new A.a0b(1,"tonal")
 B.d_=new A.vp(0,"camera")
-B.a45=new A.vp(1,"controller")
+B.a46=new A.vp(1,"controller")
 B.nH=new A.vq(0,"ready")
 B.jJ=new A.vq(1,"possible")
 B.CZ=new A.vq(2,"accepted")
 B.jK=new A.vq(3,"started")
-B.a46=new A.vq(4,"peaked")
+B.a47=new A.vq(4,"peaked")
 B.hf=new A.K7(0,"pan")
 B.jL=new A.K7(1,"scale")
-B.a47=new A.K7(2,"rotate")
+B.a48=new A.K7(2,"rotate")
 B.jM=new A.Ai(0,"idle")
-B.a48=new A.Ai(1,"absorb")
+B.a49=new A.Ai(1,"absorb")
 B.jN=new A.Ai(2,"pull")
 B.D_=new A.Ai(3,"recede")
 B.dL=new A.qK(0,"pressed")
 B.eP=new A.qK(1,"hover")
 B.D0=new A.qK(2,"focus")
-B.a49=new A.aGs(0,"standard")
+B.a4a=new A.aGs(0,"standard")
 B.ah=new A.vx(0,"minWidth")
 B.Z=new A.vx(1,"maxWidth")
 B.aA=new A.vx(2,"minHeight")
@@ -121345,11 +121346,11 @@ B.ar=new A.vx(3,"maxHeight")
 B.aK=new A.jh(1)
 B.d2=new A.dN(0,"size")
 B.D1=new A.dN(1,"width")
-B.a4l=new A.dN(11,"viewPadding")
+B.a4m=new A.dN(11,"viewPadding")
 B.D2=new A.dN(13,"accessibleNavigation")
-B.a4m=new A.dN(14,"invertColors")
+B.a4n=new A.dN(14,"invertColors")
 B.D3=new A.dN(15,"highContrast")
-B.a4n=new A.dN(17,"disableAnimations")
+B.a4o=new A.dN(17,"disableAnimations")
 B.nI=new A.dN(19,"boldText")
 B.D4=new A.dN(2,"height")
 B.jO=new A.dN(21,"navigationMode")
@@ -121357,63 +121358,63 @@ B.jP=new A.dN(22,"gestureSettings")
 B.jQ=new A.dN(25,"lineHeightScaleFactorOverride")
 B.jR=new A.dN(26,"letterSpacingOverride")
 B.jS=new A.dN(27,"wordSpacingOverride")
-B.a4o=new A.dN(29,"displayCornerRadii")
-B.a4p=new A.dN(3,"orientation")
+B.a4p=new A.dN(29,"displayCornerRadii")
+B.a4q=new A.dN(3,"orientation")
 B.cl=new A.dN(4,"devicePixelRatio")
 B.bz=new A.dN(6,"textScaler")
 B.jT=new A.dN(7,"platformBrightness")
 B.bS=new A.dN(8,"padding")
 B.hg=new A.dN(9,"viewInsets")
 B.D5=new A.qP(1/0,1/0,1/0,1/0,1/0,1/0)
-B.a4q=new A.qQ(0,"isCurrent")
-B.a4r=new A.qQ(5,"opaque")
-B.a4s=new A.dO(B.eh,B.ec)
+B.a4r=new A.qQ(0,"isCurrent")
+B.a4s=new A.qQ(5,"opaque")
+B.a4t=new A.dO(B.eh,B.ec)
 B.is=new A.tE(1,"left")
-B.a4t=new A.dO(B.eh,B.is)
+B.a4u=new A.dO(B.eh,B.is)
 B.it=new A.tE(2,"right")
-B.a4u=new A.dO(B.eh,B.it)
-B.a4v=new A.dO(B.eh,B.cu)
-B.a4w=new A.dO(B.ei,B.ec)
-B.a4x=new A.dO(B.ei,B.is)
-B.a4y=new A.dO(B.ei,B.it)
-B.a4z=new A.dO(B.ei,B.cu)
-B.a4A=new A.dO(B.ej,B.ec)
-B.a4B=new A.dO(B.ej,B.is)
-B.a4C=new A.dO(B.ej,B.it)
-B.a4D=new A.dO(B.ej,B.cu)
-B.a4E=new A.dO(B.ek,B.ec)
-B.a4F=new A.dO(B.ek,B.is)
-B.a4G=new A.dO(B.ek,B.it)
-B.a4H=new A.dO(B.ek,B.cu)
-B.a4I=new A.dO(B.mg,B.cu)
-B.a4J=new A.dO(B.mh,B.cu)
-B.a4K=new A.dO(B.mi,B.cu)
-B.a4L=new A.dO(B.mj,B.cu)
-B.a4M=new A.a1U(null)
-B.a4N=new A.a1Y(null)
-B.a4O=new A.a2_(null)
-B.a4R=new A.AK(250)
+B.a4v=new A.dO(B.eh,B.it)
+B.a4w=new A.dO(B.eh,B.cu)
+B.a4x=new A.dO(B.ei,B.ec)
+B.a4y=new A.dO(B.ei,B.is)
+B.a4z=new A.dO(B.ei,B.it)
+B.a4A=new A.dO(B.ei,B.cu)
+B.a4B=new A.dO(B.ej,B.ec)
+B.a4C=new A.dO(B.ej,B.is)
+B.a4D=new A.dO(B.ej,B.it)
+B.a4E=new A.dO(B.ej,B.cu)
+B.a4F=new A.dO(B.ek,B.ec)
+B.a4G=new A.dO(B.ek,B.is)
+B.a4H=new A.dO(B.ek,B.it)
+B.a4I=new A.dO(B.ek,B.cu)
+B.a4J=new A.dO(B.mg,B.cu)
+B.a4K=new A.dO(B.mh,B.cu)
+B.a4L=new A.dO(B.mi,B.cu)
+B.a4M=new A.dO(B.mj,B.cu)
+B.a4N=new A.a1U(null)
+B.a4O=new A.a1Y(null)
+B.a4P=new A.a2_(null)
+B.a4S=new A.AK(250)
 B.D6=new A.oq(0,"idle")
-B.a4S=new A.oq(1,"start")
-B.a4T=new A.oq(2,"update")
+B.a4T=new A.oq(1,"start")
+B.a4U=new A.oq(2,"update")
 B.D7=new A.oq(3,"commit")
-B.a4U=new A.oq(4,"cancel")
+B.a4V=new A.oq(4,"cancel")
 B.D8=new A.fK(0,"staging")
 B.jU=new A.fK(1,"add")
-B.a4V=new A.fK(10,"remove")
-B.a4W=new A.fK(11,"popping")
-B.a4X=new A.fK(12,"removing")
+B.a4W=new A.fK(10,"remove")
+B.a4X=new A.fK(11,"popping")
+B.a4Y=new A.fK(12,"removing")
 B.jV=new A.fK(13,"dispose")
-B.a4Y=new A.fK(14,"disposing")
+B.a4Z=new A.fK(14,"disposing")
 B.jW=new A.fK(15,"disposed")
-B.a4Z=new A.fK(2,"adding")
+B.a5_=new A.fK(2,"adding")
 B.nJ=new A.fK(3,"push")
 B.D9=new A.fK(4,"pushReplace")
 B.Da=new A.fK(5,"pushing")
-B.a5_=new A.fK(6,"replace")
+B.a50=new A.fK(6,"replace")
 B.hh=new A.fK(7,"idle")
 B.nK=new A.fK(8,"pop")
-B.a50=new A.fK(9,"complete")
+B.a51=new A.fK(9,"complete")
 B.jX=new A.iC(0,"body")
 B.jY=new A.iC(1,"appBar")
 B.nM=new A.iC(10,"endDrawer")
@@ -121431,21 +121432,21 @@ B.hj=new A.AU(1,"possible")
 B.Dc=new A.AU(2,"accepted")
 B.k3=new A.AU(3,"started")
 B.Vl=new A.I(100,0)
-B.a51=new A.os(B.Vl,B.aD,B.ew,null,null)
-B.a52=new A.os(B.R,B.aD,B.ew,null,null)
+B.a52=new A.os(B.Vl,B.aD,B.ew,null,null)
+B.a53=new A.os(B.R,B.aD,B.ew,null,null)
 B.Dd=new A.B2(0,"first")
-B.a53=new A.B2(1,"middle")
+B.a54=new A.B2(1,"middle")
 B.De=new A.B2(2,"last")
 B.nQ=new A.B2(3,"only")
-B.a54=new A.My(B.pf,B.hZ)
+B.a55=new A.My(B.pf,B.hZ)
 B.k4=new A.MG(0,"leading")
 B.k5=new A.MG(1,"middle")
 B.k6=new A.MG(2,"trailing")
 B.nR=new A.MJ(0,"all")
 B.k7=new A.MJ(1,"onTracks")
 B.nS=new A.MJ(2,"hidden")
-B.a55=new A.a5W(0,"minimize")
-B.a56=new A.a5W(1,"maximize")
+B.a56=new A.a5W(0,"minimize")
+B.a57=new A.a5W(1,"maximize")
 B.d3=new A.a6H(A.bno(),"WidgetStateMouseCursor(adaptiveClickable)")})();(function staticFields(){$.aUd=null
 $.aNw=null
 $.bn=A.k6("canvasKit")
@@ -121761,7 +121762,7 @@ s($,"bsv","aRd",()=>new A.apn())
 s($,"bnC","b45",()=>A.u2(0))
 s($,"bnH","b47",()=>A.u2(0))
 s($,"bnG","b46",()=>A.aSO(0))
-s($,"boQ","b4z",()=>A.So(B.N6))
+s($,"boQ","b4z",()=>A.So(B.N7))
 s($,"boP","b4y",()=>A.So(B.Ll))
 s($,"boZ","b4H",()=>{var q=t.S
 return A.P([10,A.ap("HDRImageType",A.P([3,"HDR Image",4,"Original Image"],q,t.N))],q,t.c)})
@@ -121802,7 +121803,7 @@ s($,"bu0","b7J",()=>new A.a_1())
 s($,"btb","b7i",()=>A.fp(B.fN,B.h,t.o))
 s($,"bt4","aRh",()=>A.fp(B.h,B.Qv,t.o))
 s($,"bsQ","b73",()=>A.fp(B.em,B.h,t.o))
-r($,"brH","b6i",()=>new A.QG(B.a3R,B.a3Q))
+r($,"brH","b6i",()=>new A.QG(B.a3S,B.a3R))
 s($,"bu1","b7K",()=>new A.Qu())
 r($,"bu8","b7O",()=>$.b7L().n(0,"windowing"))
 s($,"bu3","b7L",()=>A.du(A.b("".split(","),t.s),t.N))
@@ -121873,7 +121874,7 @@ s($,"boT","b4C",()=>B.I.gjf().qU(B.b_.gjf(),t.X))
 s($,"bup","b7T",()=>new A.app())
 s($,"bqm","aVZ",()=>new A.aq5(A.b([],A.al("E<~(nL)>")),A.w(t.v3,t.W)))
 s($,"bql","b5u",()=>{var q=t.v3
-return A.P([B.a4B,A.cG([B.et],q),B.a4C,A.cG([B.ev],q),B.a4D,A.cG([B.et,B.ev],q),B.a4A,A.cG([B.et],q),B.a4x,A.cG([B.es],q),B.a4y,A.cG([B.fR],q),B.a4z,A.cG([B.es,B.fR],q),B.a4w,A.cG([B.es],q),B.a4t,A.cG([B.er],q),B.a4u,A.cG([B.fQ],q),B.a4v,A.cG([B.er,B.fQ],q),B.a4s,A.cG([B.er],q),B.a4F,A.cG([B.eu],q),B.a4G,A.cG([B.fS],q),B.a4H,A.cG([B.eu,B.fS],q),B.a4E,A.cG([B.eu],q),B.a4I,A.cG([B.dy],q),B.a4J,A.cG([B.iU],q),B.a4K,A.cG([B.iT],q),B.a4L,A.cG([B.fP],q)],A.al("dO"),A.al("bC<C>"))})
+return A.P([B.a4C,A.cG([B.et],q),B.a4D,A.cG([B.ev],q),B.a4E,A.cG([B.et,B.ev],q),B.a4B,A.cG([B.et],q),B.a4y,A.cG([B.es],q),B.a4z,A.cG([B.fR],q),B.a4A,A.cG([B.es,B.fR],q),B.a4x,A.cG([B.es],q),B.a4u,A.cG([B.er],q),B.a4v,A.cG([B.fQ],q),B.a4w,A.cG([B.er,B.fQ],q),B.a4t,A.cG([B.er],q),B.a4G,A.cG([B.eu],q),B.a4H,A.cG([B.fS],q),B.a4I,A.cG([B.eu,B.fS],q),B.a4F,A.cG([B.eu],q),B.a4J,A.cG([B.dy],q),B.a4K,A.cG([B.iU],q),B.a4L,A.cG([B.iT],q),B.a4M,A.cG([B.fP],q)],A.al("dO"),A.al("bC<C>"))})
 s($,"bqk","aVY",()=>A.P([B.et,B.fD,B.ev,B.iE,B.es,B.cR,B.fR,B.ds,B.er,B.ee,B.fQ,B.fC,B.eu,B.fE,B.fS,B.iF,B.dy,B.fy,B.iU,B.iC,B.iT,B.iD],t.v3,t.W))
 s($,"bqj","b5t",()=>{var q=A.w(t.v3,t.W)
 q.l(0,B.fP,B.lU)
@@ -122047,7 +122048,7 @@ q.l(0,B.jg,B.p)
 q.l(0,B.jf,B.p)
 return q})
 r($,"brQ","aWa",()=>{A.aUR()
-return new A.a1X(B.a4O,B.a6)})
+return new A.a1X(B.a4P,B.a6)})
 s($,"bq1","l8",()=>A.Ru(t.uK))
 s($,"brN","b6n",()=>A.e0(16667,0,0))
 s($,"brZ","aWb",()=>A.X7(1,0.98,389.09929536000004))
@@ -122100,7 +122101,7 @@ s($,"boO","aVQ",()=>new A.N())
 r($,"bbP","bnt",()=>{var q=new A.amS()
 q.w6($.aVQ())
 return q})
-s($,"bu6","b7N",()=>new A.Qz("en_US",B.Lr,B.N9,B.qN,B.qN,B.qw,B.qw,B.lJ,B.lJ,B.qz,B.qz,B.qB,B.qB,B.qM,B.qM,B.LP,B.N3,B.Lm))
+s($,"bu6","b7N",()=>new A.Qz("en_US",B.Lr,B.Na,B.qN,B.qN,B.qw,B.qw,B.lJ,B.lJ,B.qz,B.qz,B.qB,B.qB,B.qM,B.qM,B.LQ,B.N4,B.Lm))
 r($,"bun","aWE",()=>{var q=",",p="\xa0",o="%",n="0",m="+",l="-",k="E",j="\u2030",i="\u221e",h="NaN",g="#,##0.###",f="#E0",e="#,##0%",d="\xa4#,##0.00",c=".",b="\u200e+",a="\u200e-",a0="\u0644\u064a\u0633\xa0\u0631\u0642\u0645\u064b\u0627",a1="\u200f#,##0.00\xa0\xa4;\u200f-#,##0.00\xa0\xa4",a2="#,##,##0.###",a3="#,##,##0%",a4="\xa4\xa0#,##,##0.00",a5="INR",a6="#,##0.00\xa0\xa4",a7="#,##0\xa0%",a8="EUR",a9="USD",b0="\xa4\xa0#,##0.00",b1="\xa4\xa0#,##0.00;\xa4-#,##0.00",b2="CHF",b3="\xa4#,##,##0.00",b4="\u2212",b5="\xd710^",b6="[#E0]",b7="\u200f#,##0.00\xa0\u200f\xa4;\u200f-#,##0.00\xa0\u200f\xa4",b8="#,##0.00\xa0\xa4;-#,##0.00\xa0\xa4"
 return A.P(["af",A.as(d,g,q,"ZAR",k,p,i,l,"af",h,o,e,j,m,f,n),"am",A.as(d,g,c,"ETB",k,q,i,l,"am","\u1260\u1241\u1325\u122d\xa0\u120a\u1308\u1208\u133d\xa0\u12e8\u121b\u12ed\u127d\u120d",o,e,j,m,f,n),"ar",A.as(a1,g,c,"EGP",k,q,i,a,"ar",a0,"\u200e%\u200e",e,j,b,f,n),"ar_DZ",A.as(a1,g,q,"DZD",k,c,i,a,"ar_DZ",a0,"\u200e%\u200e",e,j,b,f,n),"ar_EG",A.as("\u200f#,##0.00\xa0\xa4",g,"\u066b","EGP","\u0623\u0633","\u066c",i,"\u061c-","ar_EG",a0,"\u066a\u061c",e,"\u0609","\u061c+",f,"\u0660"),"as",A.as(a4,a2,c,a5,k,q,i,l,"as",h,o,a3,j,m,f,"\u09e6"),"az",A.as(a6,g,q,"AZN",k,c,i,l,"az",h,o,e,j,m,f,n),"be",A.as(a6,g,q,"BYN",k,p,i,l,"be",h,o,a7,j,m,f,n),"bg",A.as(a6,g,q,a8,k,p,i,l,"bg",h,o,e,j,m,f,n),"bm",A.as(d,g,c,"XOF",k,q,i,l,"bm",h,o,e,j,m,f,n),"bn",A.as("#,##,##0.00\xa4",a2,c,"BDT",k,q,i,l,"bn",h,o,e,j,m,f,"\u09e6"),"br",A.as(a6,g,q,a8,k,p,i,l,"br",h,o,a7,j,m,f,n),"bs",A.as(a6,g,q,"BAM",k,c,i,l,"bs",h,o,e,j,m,f,n),"ca",A.as(a6,g,q,a8,k,c,i,l,"ca",h,o,a7,j,m,f,n),"chr",A.as(d,g,c,a9,k,q,i,l,"chr",h,o,e,j,m,f,n),"cs",A.as(a6,g,q,"CZK",k,p,i,l,"cs",h,o,a7,j,m,f,n),"cy",A.as(d,g,c,"GBP",k,q,i,l,"cy",h,o,e,j,m,f,n),"da",A.as(a6,g,q,"DKK",k,c,i,l,"da",h,o,a7,j,m,f,n),"de",A.as(a6,g,q,a8,k,c,i,l,"de",h,o,a7,j,m,f,n),"de_AT",A.as(b0,g,q,a8,k,p,i,l,"de_AT",h,o,a7,j,m,f,n),"de_CH",A.as(b1,g,c,b2,k,"'",i,l,"de_CH",h,o,e,j,m,f,n),"el",A.as(a6,g,q,a8,"e",c,i,l,"el",h,o,e,j,m,f,n),"en",A.as(d,g,c,a9,k,q,i,l,"en",h,o,e,j,m,f,n),"en_AU",A.as(d,g,c,"AUD","e",q,i,l,"en_AU",h,o,e,j,m,f,n),"en_CA",A.as(d,g,c,"CAD",k,q,i,l,"en_CA",h,o,e,j,m,f,n),"en_GB",A.as(d,g,c,"GBP",k,q,i,l,"en_GB",h,o,e,j,m,f,n),"en_IE",A.as(d,g,c,a8,k,q,i,l,"en_IE",h,o,e,j,m,f,n),"en_IN",A.as(b3,a2,c,a5,k,q,i,l,"en_IN",h,o,a3,j,m,f,n),"en_MY",A.as(d,g,c,"MYR",k,q,i,l,"en_MY",h,o,e,j,m,f,n),"en_NZ",A.as(d,g,c,"NZD",k,q,i,l,"en_NZ",h,o,e,j,m,f,n),"en_SG",A.as(d,g,c,"SGD",k,q,i,l,"en_SG",h,o,e,j,m,f,n),"en_US",A.as(d,g,c,a9,k,q,i,l,"en_US",h,o,e,j,m,f,n),"en_ZA",A.as(d,g,q,"ZAR",k,p,i,l,"en_ZA",h,o,e,j,m,f,n),"es",A.as(a6,g,q,a8,k,c,i,l,"es",h,o,a7,j,m,f,n),"es_419",A.as(d,g,c,"MXN",k,q,i,l,"es_419",h,o,e,j,m,f,n),"es_ES",A.as(a6,g,q,a8,k,c,i,l,"es_ES",h,o,a7,j,m,f,n),"es_MX",A.as(d,g,c,"MXN",k,q,i,l,"es_MX",h,o,e,j,m,f,n),"es_US",A.as(d,g,c,a9,k,q,i,l,"es_US",h,o,e,j,m,f,n),"et",A.as(a6,g,q,a8,b5,p,i,b4,"et",h,o,e,j,m,f,n),"eu",A.as(a6,g,q,a8,k,c,i,b4,"eu",h,o,"%\xa0#,##0",j,m,f,n),"fa",A.as("\u200e\xa4#,##0.00",g,"\u066b","IRR","\xd7\u06f1\u06f0^","\u066c",i,"\u200e\u2212","fa","\u0646\u0627\u0639\u062f\u062f","\u066a",e,"\u0609",b,f,"\u06f0"),"fi",A.as(a6,g,q,a8,k,p,i,b4,"fi","ep\xe4luku",o,a7,j,m,f,n),"fil",A.as(d,g,c,"PHP",k,q,i,l,"fil",h,o,e,j,m,f,n),"fr",A.as(a6,g,q,a8,k,"\u202f",i,l,"fr",h,o,a7,j,m,f,n),"fr_CA",A.as(a6,g,q,"CAD",k,p,i,l,"fr_CA",h,o,a7,j,m,f,n),"fr_CH",A.as(a6,g,q,b2,k,"\u202f",i,l,"fr_CH",h,o,e,j,m,f,n),"fur",A.as(b0,g,q,a8,k,c,i,l,"fur",h,o,e,j,m,f,n),"ga",A.as(d,g,c,a8,k,q,i,l,"ga","Nuimh",o,e,j,m,f,n),"gl",A.as(a6,g,q,a8,k,c,i,l,"gl",h,o,a7,j,m,f,n),"gsw",A.as(a6,g,c,b2,k,"'",i,b4,"gsw",h,o,a7,j,m,f,n),"gu",A.as(b3,a2,c,a5,k,q,i,l,"gu",h,o,a3,j,m,b6,n),"haw",A.as(d,g,c,a9,k,q,i,l,"haw",h,o,e,j,m,f,n),"he",A.as(b7,g,c,"ILS",k,q,i,a,"he",h,o,e,j,b,f,n),"hi",A.as(b3,a2,c,a5,k,q,i,l,"hi",h,o,a3,j,m,b6,n),"hr",A.as(a6,g,q,a8,k,c,i,b4,"hr",h,o,a7,j,m,f,n),"hu",A.as(a6,g,q,"HUF",k,p,i,l,"hu",h,o,e,j,m,f,n),"hy",A.as(a6,g,q,"AMD",k,p,i,l,"hy","\u0548\u0579\u0539",o,e,j,m,f,n),"id",A.as(d,g,q,"IDR",k,c,i,l,"id",h,o,e,j,m,f,n),"in",A.as(d,g,q,"IDR",k,c,i,l,"in",h,o,e,j,m,f,n),"is",A.as(a6,g,q,"ISK",k,c,i,l,"is",h,o,e,j,m,f,n),"it",A.as(a6,g,q,a8,k,c,i,l,"it",h,o,e,j,m,f,n),"it_CH",A.as(b1,g,c,b2,k,"'",i,l,"it_CH",h,o,e,j,m,f,n),"iw",A.as(b7,g,c,"ILS",k,q,i,a,"iw",h,o,e,j,b,f,n),"ja",A.as(d,g,c,"JPY",k,q,i,l,"ja",h,o,e,j,m,f,n),"ka",A.as(a6,g,q,"GEL",k,p,i,l,"ka","\u10d0\u10e0\xa0\u10d0\u10e0\u10d8\u10e1\xa0\u10e0\u10d8\u10ea\u10ee\u10d5\u10d8",o,e,j,m,f,n),"kk",A.as(a6,g,q,"KZT",k,p,i,l,"kk","\u0441\u0430\u043d\xa0\u0435\u043c\u0435\u0441",o,e,j,m,f,n),"km",A.as("#,##0.00\xa4",g,c,"KHR",k,q,i,l,"km",h,o,e,j,m,f,n),"kn",A.as(d,g,c,a5,k,q,i,l,"kn",h,o,e,j,m,f,n),"ko",A.as(d,g,c,"KRW",k,q,i,l,"ko",h,o,e,j,m,f,n),"ky",A.as(a6,g,q,"KGS",k,p,i,l,"ky","\u0441\u0430\u043d\xa0\u044d\u043c\u0435\u0441",o,e,j,m,f,n),"ln",A.as(a6,g,q,"CDF",k,c,i,l,"ln",h,o,e,j,m,f,n),"lo",A.as("\xa4#,##0.00;\xa4-#,##0.00",g,q,"LAK",k,c,i,l,"lo","\u0e9a\u0ecd\u0ec8\u200b\u0ec1\u0ea1\u0ec8\u0e99\u200b\u0ec2\u0e95\u200b\u0ec0\u0ea5\u0e81",o,e,j,m,"#",n),"lt",A.as(a6,g,q,a8,b5,p,i,b4,"lt",h,o,a7,j,m,f,n),"lv",A.as(a6,g,q,a8,k,p,i,l,"lv","NS",o,e,j,m,f,n),"mg",A.as(d,g,c,"MGA",k,q,i,l,"mg",h,o,e,j,m,f,n),"mk",A.as(a6,g,q,"MKD",k,c,i,l,"mk",h,o,a7,j,m,f,n),"ml",A.as(d,a2,c,a5,k,q,i,l,"ml",h,o,e,j,m,f,n),"mn",A.as(b0,g,c,"MNT",k,q,i,l,"mn",h,o,e,j,m,f,n),"mr",A.as(d,a2,c,a5,k,q,i,l,"mr",h,o,e,j,m,b6,"\u0966"),"ms",A.as(d,g,c,"MYR",k,q,i,l,"ms",h,o,e,j,m,f,n),"mt",A.as(d,g,c,a8,k,q,i,l,"mt",h,o,e,j,m,f,n),"my",A.as(a6,g,c,"MMK",k,q,i,l,"my","\u1002\u100f\u1014\u103a\u1038\u1019\u101f\u102f\u1010\u103a\u101e\u1031\u102c",o,e,j,m,f,"\u1040"),"nb",A.as(b8,g,q,"NOK",k,p,i,b4,"nb",h,o,a7,j,m,f,n),"ne",A.as(a4,a2,c,"NPR",k,q,i,l,"ne",h,o,a3,j,m,f,"\u0966"),"nl",A.as("\xa4\xa0#,##0.00;\xa4\xa0-#,##0.00",g,q,a8,k,c,i,l,"nl",h,o,e,j,m,f,n),"no",A.as(b8,g,q,"NOK",k,p,i,b4,"no",h,o,a7,j,m,f,n),"no_NO",A.as(b8,g,q,"NOK",k,p,i,b4,"no_NO",h,o,a7,j,m,f,n),"nyn",A.as(d,g,c,"UGX",k,q,i,l,"nyn",h,o,e,j,m,f,n),"or",A.as(d,a2,c,a5,k,q,i,l,"or",h,o,e,j,m,f,n),"pa",A.as(b3,a2,c,a5,k,q,i,l,"pa",h,o,a3,j,m,b6,n),"pl",A.as(a6,g,q,"PLN",k,p,i,l,"pl",h,o,e,j,m,f,n),"ps",A.as("\xa4#,##0.00;(\xa4#,##0.00)",g,"\u066b","AFN","\xd7\u06f1\u06f0^","\u066c",i,"\u200e-\u200e","ps",h,"\u066a",e,"\u0609","\u200e+\u200e",f,"\u06f0"),"pt",A.as(b0,g,q,"BRL",k,c,i,l,"pt",h,o,e,j,m,f,n),"pt_BR",A.as(b0,g,q,"BRL",k,c,i,l,"pt_BR",h,o,e,j,m,f,n),"pt_PT",A.as(a6,g,q,a8,k,p,i,l,"pt_PT",h,o,e,j,m,f,n),"ro",A.as(a6,g,q,"RON",k,c,i,l,"ro",h,o,a7,j,m,f,n),"ru",A.as(a6,g,q,"RUB",k,p,i,l,"ru","\u043d\u0435\xa0\u0447\u0438\u0441\u043b\u043e",o,a7,j,m,f,n),"si",A.as(d,g,c,"LKR",k,q,i,l,"si",h,o,e,j,m,"#",n),"sk",A.as(a6,g,q,a8,"e",p,i,l,"sk",h,o,a7,j,m,f,n),"sl",A.as(a6,g,q,a8,"e",c,i,b4,"sl",h,o,a7,j,m,f,n),"sq",A.as(a6,g,q,"ALL",k,p,i,l,"sq",h,o,e,j,m,f,n),"sr",A.as(a6,g,q,"RSD",k,c,i,l,"sr",h,o,e,j,m,f,n),"sr_Latn",A.as(a6,g,q,"RSD",k,c,i,l,"sr_Latn",h,o,e,j,m,f,n),"sv",A.as(a6,g,q,"SEK",b5,p,i,b4,"sv",h,o,a7,j,m,f,n),"sw",A.as(b0,g,c,"TZS",k,q,i,l,"sw",h,o,e,j,m,f,n),"ta",A.as(b3,a2,c,a5,k,q,i,l,"ta",h,o,a3,j,m,f,n),"te",A.as(b3,a2,c,a5,k,q,i,l,"te",h,o,e,j,m,f,n),"th",A.as(d,g,c,"THB",k,q,i,l,"th",h,o,e,j,m,f,n),"tl",A.as(d,g,c,"PHP",k,q,i,l,"tl",h,o,e,j,m,f,n),"tr",A.as(d,g,q,"TRY",k,c,i,l,"tr",h,o,"%#,##0",j,m,f,n),"uk",A.as(a6,g,q,"UAH","\u0415",p,i,l,"uk",h,o,e,j,m,f,n),"ur",A.as(d,g,c,"PKR",k,q,i,a,"ur",h,o,e,j,b,f,n),"uz",A.as(a6,g,q,"UZS",k,p,i,l,"uz","son\xa0emas",o,e,j,m,f,n),"vi",A.as(a6,g,q,"VND",k,c,i,l,"vi",h,o,e,j,m,f,n),"zh",A.as(d,g,c,"CNY",k,q,i,l,"zh",h,o,e,j,m,f,n),"zh_CN",A.as(d,g,c,"CNY",k,q,i,l,"zh_CN",h,o,e,j,m,f,n),"zh_HK",A.as(d,g,c,"HKD",k,q,i,l,"zh_HK","\u975e\u6578\u503c",o,e,j,m,f,n),"zh_TW",A.as(d,g,c,"TWD",k,q,i,l,"zh_TW","\u975e\u6578\u503c",o,e,j,m,f,n),"zu",A.as(d,g,c,"ZAR",k,q,i,l,"zu",h,o,e,j,m,f,n)],t.N,A.al("yh"))})
 r($,"bss","aRc",()=>A.b0b("initializeDateFormatting(<locale>)",$.b7N(),A.al("Qz")))
@@ -122196,7 +122197,7 @@ e=[400*h/(h+27.13),400*g/(g+27.13),400*f/(f+27.13)]
 return new A.ay9(k,(40*e[0]+20*e[1]+e[2])/20*j,j,j,b,1,q,l,A.Bs(l,0.25),1.48+p)})
 s($,"bq0","aVV",()=>{var q=t.N
 return new A.F6(A.b([],t.A1),A.b([],A.al("E<fi>")),A.w(q,t.F),A.w(q,q),A.w(q,t.y),$.aB())})
-s($,"bqZ","aW2",()=>new A.Iy(A.b([],t.cz),B.Mu,$.aB()))
+s($,"bqZ","aW2",()=>new A.Iy(A.b([],t.cz),B.Mv,$.aB()))
 s($,"brO","b6o",()=>A.aSC(B.Ke,B.Kf))
 s($,"brP","b6p",()=>new A.Qj($.b6o()))
 s($,"bnB","aVG",()=>new A.fP(B.kd,B.ma,$.aB()))
