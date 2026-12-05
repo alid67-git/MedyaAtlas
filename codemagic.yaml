@@ -1,5 +1,5 @@
 # Mac olmadan iOS → TestFlight / App Store (Codemagic)
-# Profil/sertifika: Settings → Code signing identities içindeki Reference name
+# Bundle ID Apple Identifier ile aynı olmalı: com.medyaatlas.medyaatlasMobil
 workflows:
   ios-testflight:
     name: iOS TestFlight
@@ -9,11 +9,8 @@ workflows:
       app_store_connect: Codemagic
     environment:
       ios_signing:
-        # distribution_type eşleşmesi tutmuyordu — açık reference name kullan
-        provisioning_profiles:
-          - MediaAtlas_App_Store
-        certificates:
-          - MediaAtlas Distribution
+        distribution_type: app_store
+        bundle_identifier: com.medyaatlas.medyaatlasMobil
       vars:
         XCODE_WORKSPACE: Runner.xcworkspace
         XCODE_SCHEME: Runner
