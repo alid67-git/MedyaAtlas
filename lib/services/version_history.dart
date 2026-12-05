@@ -23,6 +23,15 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.112',
+    tr: 'iOS App Store / TestFlight: Development Team + Codemagic App Store '
+        'imzalama yapılandırması (Mac olmadan IPA).',
+    en: 'iOS App Store / TestFlight: Development Team + Codemagic App Store '
+        'signing config (IPA without a Mac).',
+    de: 'iOS App Store / TestFlight: Development Team + Codemagic App-Store-'
+        'Signatur (IPA ohne Mac).',
+  ),
+  VersionHistoryEntry(
     version: '1.0.111',
     tr: 'Web/iPhone klasör ekleme artık hızlı: dosya içeriği ve GPS okunmaz, '
         'yalnızca blob önizleme + indeks; GPS sonra «Yeniden dene». '
