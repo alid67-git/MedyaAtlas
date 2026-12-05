@@ -1,5 +1,5 @@
 # Mac olmadan iOS → TestFlight / App Store (Codemagic)
-# Code signing identities'deki Reference name birebir aynı olmalı
+# Otomatik imza: App Store Connect API + CERTIFICATE_PRIVATE_KEY (env group: code-signing)
 workflows:
   ios-testflight:
     name: iOS TestFlight
@@ -8,11 +8,8 @@ workflows:
     integrations:
       app_store_connect: Codemagic
     environment:
-      ios_signing:
-        provisioning_profiles:
-          - MediaAtlas_App_Store
-        certificates:
-          - MediaAtlas Distribution
+      groups:
+        - code-signing
       vars:
         BUNDLE_ID: com.medyaatlas.medyaatlasMobil
         XCODE_WORKSPACE: Runner.xcworkspace
@@ -25,7 +22,16 @@ workflows:
         - $HOME/.pub-cache
         - $HOME/Library/Caches/CocoaPods
     scripts:
-      - name: Set up code signing profiles
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Fetch signing files from Apple
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Set up code signing on Xcode project
         script: xcode-project use-profiles
       - name: Get Flutter packages
         script: |
