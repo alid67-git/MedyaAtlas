@@ -26,10 +26,14 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Haritaya eklemek için fotoğraf veya video çekmek üzere kamera erişimi gerekir.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Haritada göstermek için galerinizdeki fotoğraf ve videolara erişim gerekiyor.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Haritada bulunduğunuz yere gitmek için konum izni gerekir.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Haritada konumunuzu göstermek ve medya ile eşlemek için konum izni gerekir.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Seçtiğiniz medyayı bu cihazda saklamak için galeri erişimi gerekiyor.</string>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
