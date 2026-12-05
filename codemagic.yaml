@@ -1,0 +1,46 @@
+# Mac olmadan iOS → TestFlight / App Store (Codemagic)
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      # Codemagic → Settings → Integrations → Developer Portal’daki anahtar adı
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.medyaatlas.medyaatlasMobile
+      vars:
+        XCODE_WORKSPACE: Runner.xcworkspace
+        XCODE_SCHEME: Runner
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Set up code signing profiles
+        script: xcode-project use-profiles
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+          flutter build ios --config-only --release
+      - name: Install CocoaPods
+        script: |
+          cd ios && pod install
+      - name: Build App Store IPA
+        script: |
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        # İlk yükleme: TestFlight’a gelsin (beta review şart değil)
+        submit_to_testflight: true
+        submit_to_app_store: false
