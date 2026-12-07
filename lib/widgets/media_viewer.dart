@@ -364,27 +364,17 @@ class _VideoPageState extends State<_VideoPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.active) {
-      if (_poster != null) {
-        return OrientedMemoryImage(_poster!, fit: BoxFit.contain);
-      }
-      return Center(
-        child: Icon(
-          kindVideoIcon(widget.media.kind),
-          size: 48,
-          color: Colors.white54,
-        ),
-      );
-    }
     final repo = context.read<MediaRepository>();
+    // active=false → pane duraklatır (sayfa kaydırınca / geri ses kesilsin).
+    // Poster-only dalı kaldırıldı: aksi halde dispose gecikince ses devam ediyordu.
     return VideoPlaybackPane(
       path: widget.media.localPath,
       name: widget.media.name,
       kind: widget.media.kind,
       posterBytes: _poster,
+      active: widget.active,
       resolveUrl: () => repo.resolvePlayableUrl(widget.media),
-      // Windows GoPro/DJI: uygulama içi player yerine sistem oynatıcı.
-      // Web: uygulama içi blob oynatma (Safari popup jest kaybında engellenir).
+      // Windows GoPro/DJI: uygulama içi HEVC zayıf → dış oynatıcı öner (otomatik değil).
       preferExternal: hostIsWindows &&
           (widget.media.kind == MediaKind.gopro ||
               widget.media.kind == MediaKind.drone),

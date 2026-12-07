@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
 Future<VideoPlayerController?> openVideoFileController(String path) async {
@@ -25,6 +27,37 @@ Future<bool> videoFileExists(String path) async {
   }
 }
 
+/// iOS güvenlik kapsamı / geçici erişim: doğrudan File başarısız olursa
+/// uygulama geçici dizinine kopyalayıp oradan dene (büyük dosyada üst sınır).
+const _copyRetryMaxBytes = 512 * 1024 * 1024; // 512 MB
+
+Future<VideoPlayerController?> _tryInit(VideoPlayerController c) async {
+  try {
+    await c.initialize();
+    return c;
+  } catch (_) {
+    try {
+      await c.dispose();
+    } catch (_) {}
+    return null;
+  }
+}
+
+Future<File?> _copyToAppTemp(File source) async {
+  try {
+    final len = await source.length();
+    if (len <= 0 || len > _copyRetryMaxBytes) return null;
+    final dir = await getTemporaryDirectory();
+    final dest = File(
+      p.join(dir.path, 'play_${DateTime.now().millisecondsSinceEpoch}_${p.basename(source.path)}'),
+    );
+    await source.copy(dest.path);
+    return dest;
+  } catch (_) {
+    return null;
+  }
+}
+
 /// Önce content URI / verilen yol; olmazsa [fallbackPath] (ör. file path).
 /// Başarılı dönüşte controller zaten [initialize] edilmiş olur.
 Future<VideoPlayerController?> openVideoControllerWithFallback({
@@ -32,17 +65,26 @@ Future<VideoPlayerController?> openVideoControllerWithFallback({
   String? fallbackPath,
   bool preferFileFirst = false,
 }) async {
-  Future<VideoPlayerController?> tryOpen(String? p) async {
-    if (p == null || p.isEmpty) return null;
-    final c = await openVideoFileController(p);
+  Future<VideoPlayerController?> tryOpen(String? path) async {
+    if (path == null || path.isEmpty) return null;
+    final c = await openVideoFileController(path);
     if (c == null) return null;
-    try {
-      await c.initialize();
-      return c;
-    } catch (_) {
-      await c.dispose();
-      return null;
+    final ok = await _tryInit(c);
+    if (ok != null) return ok;
+
+    // iOS Files / HDD: scoped access düşünce initialize düşer → temp kopya.
+    if (!path.startsWith('content://') &&
+        (Platform.isIOS || Platform.isMacOS)) {
+      final src = File(path);
+      if (await src.exists()) {
+        final copied = await _copyToAppTemp(src);
+        if (copied != null) {
+          final c2 = VideoPlayerController.file(copied);
+          return _tryInit(c2);
+        }
+      }
     }
+    return null;
   }
 
   if (preferFileFirst &&

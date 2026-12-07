@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
@@ -99,7 +100,7 @@ class _VideoThumbState extends State<VideoThumb> {
       await controller.setVolume(0);
       await controller.pause();
       if (!mounted) {
-        await controller.dispose();
+        await _safeDispose(controller);
         return;
       }
       setState(() {
@@ -107,15 +108,28 @@ class _VideoThumbState extends State<VideoThumb> {
         _loading = false;
       });
     } catch (_) {
-      await controller.dispose();
+      await _safeDispose(controller);
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Future<void> _safeDispose(VideoPlayerController c) async {
+    try {
+      await c.pause();
+    } catch (_) {}
+    try {
+      await c.setVolume(0);
+    } catch (_) {}
+    try {
+      await c.dispose();
+    } catch (_) {}
   }
 
   void _disposeController() {
     final c = _controller;
     _controller = null;
-    c?.dispose();
+    if (c == null) return;
+    unawaited(_safeDispose(c));
   }
 
   @override
@@ -178,6 +192,7 @@ class VideoPlaybackPane extends StatefulWidget {
     required this.kind,
     this.posterBytes,
     this.preferExternal = false,
+    this.active = true,
     this.resolveUrl,
   });
 
@@ -185,15 +200,18 @@ class VideoPlaybackPane extends StatefulWidget {
   final String name;
   final MediaKind kind;
   final Uint8List? posterBytes;
-  /// Windows’ta HEVC (GoPro/DJI) için önce sistem oynatıcı.
+  /// Windows’ta HEVC (GoPro/DJI) için sistem oynatıcı öner.
   final bool preferExternal;
+  /// false iken duraklat (PageView komşu sayfa / geri).
+  final bool active;
   final Future<String?> Function()? resolveUrl;
 
   @override
   State<VideoPlaybackPane> createState() => _VideoPlaybackPaneState();
 }
 
-class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
+class _VideoPlaybackPaneState extends State<VideoPlaybackPane>
+    with WidgetsBindingObserver {
   VideoPlayerController? _controller;
   String? _status;
   var _loading = true;
@@ -202,6 +220,8 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
   String? _resolvedPath;
   /// Sistem oynatıcı için dosya yolu (content:// değil).
   String? _externalOpenPath;
+  /// Web: yeni sekme tutamacı — geri gidince kapat (ses kesilsin).
+  Object? _externalTab;
 
   bool get _windowsExternalFirst =>
       widget.preferExternal && hostIsWindows;
@@ -209,7 +229,18 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _start();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      unawaited(_pauseInApp());
+    }
   }
 
   @override
@@ -218,29 +249,50 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
     if (oldWidget.path != widget.path ||
         oldWidget.resolveUrl != widget.resolveUrl) {
       _disposeController();
+      _closeExternalTab();
       _status = null;
       _loading = true;
       _openedExternal = false;
       _resolvedPath = null;
       _externalOpenPath = null;
       _start();
+      return;
+    }
+    if (oldWidget.active != widget.active) {
+      if (widget.active) {
+        if (_controller != null) {
+          unawaited(_resumeIfReady());
+        } else {
+          _loading = true;
+          _status = null;
+          unawaited(_start());
+        }
+      } else {
+        unawaited(_pauseInApp());
+      }
     }
   }
 
   Future<void> _start() async {
-    // Web: önce uygulama içi player (blob). Safari popup async jest’te
-    // engellenir; «Safari’de aç» yedek kalsın. Windows GoPro/DJI: dış oynatıcı.
-    if (_windowsExternalFirst) {
-      await _resolveSources();
-      if ((_externalOpenPath ?? _resolvedPath) != null) {
-        await _openExternally();
-      }
+    // Komşu PageView sayfası: henüz yükleme / oynatma yok (ses + CPU).
+    if (!widget.active) {
       if (mounted) {
         setState(() {
           _loading = false;
-          _status = _openedExternal
-              ? 'Windows oynatıcısında açıldı.'
-              : 'Windows oynatıcısı açılamadı.';
+          _status = null;
+        });
+      }
+      return;
+    }
+    // Windows GoPro/DJI: uygulama içi HEVC zayıf — dış oynatıcıyı öner,
+    // otomatik açma (geri gidince ses devam etmesin). Kullanıcı düğmeye bassın.
+    if (_windowsExternalFirst) {
+      await _resolveSources();
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _status =
+              'HEVC / GoPro-DJI: uygulama içi oynatma sınırlı. Windows oynatıcıda açın.';
         });
       }
       return;
@@ -309,20 +361,15 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
       preferFileFirst: preferFile,
     );
     if (controller == null) {
-      // Codec / erişim: sistem oynatıcıya düş (dosya yolu tercih).
-      await _openExternally();
+      // Codec / erişim: otomatik dış oynatıcı YOK — ses sızıntısı yapıyordu.
       if (mounted) {
         setState(() {
           _loading = false;
-          _status = _openedExternal
-              ? (kIsWeb
-                  ? 'Safari’de açıldı (HEVC / GoPro).'
-                  : hostIsAndroid
-                      ? 'Uygulama içi oynatılamadı; telefon oynatıcısında açıldı.'
-                      : 'Sistem oynatıcısında açıldı.')
-              : (kIsWeb
-                  ? 'Uygulama içi oynatılamadı. «Safari’de aç» deneyin.'
-                  : 'Video açılamadı.');
+          _status = kIsWeb
+              ? 'Uygulama içi oynatılamadı (HEVC/codec). «Safari’de aç» deneyin.'
+              : hostIsAndroid
+                  ? 'Uygulama içi oynatılamadı. İsterseniz telefon oynatıcısında açın.'
+                  : 'Uygulama içi oynatılamadı. İsterseniz sistem oynatıcıda açın.';
         });
       }
       return;
@@ -331,7 +378,7 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
     try {
       await controller.setLooping(true);
       if (!mounted) {
-        await controller.dispose();
+        await _safeDispose(controller);
         return;
       }
       controller.addListener(() {
@@ -342,36 +389,78 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
         _loading = false;
         _status = null;
       });
-      await controller.play();
+      if (widget.active) {
+        await controller.play();
+      } else {
+        await controller.pause();
+      }
     } catch (_) {
-      await controller.dispose();
-      await _openExternally();
+      await _safeDispose(controller);
       if (mounted) {
         setState(() {
           _loading = false;
-          _status = _openedExternal
-              ? (kIsWeb
-                  ? 'Safari’de açıldı (HEVC / GoPro).'
-                  : hostIsAndroid
-                      ? 'Uygulama içi oynatılamadı; telefon oynatıcısında açıldı.'
-                      : 'Sistem oynatıcısında açıldı.')
-              : (kIsWeb
-                  ? 'Uygulama içi oynatılamadı. «Safari’de aç» deneyin.'
-                  : 'Video açılamadı.');
+          _status = kIsWeb
+              ? 'Uygulama içi oynatılamadı. «Safari’de aç» deneyin.'
+              : hostIsAndroid
+                  ? 'Uygulama içi oynatılamadı. İsterseniz telefon oynatıcısında açın.'
+                  : 'Uygulama içi oynatılamadı. İsterseniz sistem oynatıcıda açın.';
         });
       }
     }
   }
 
+  Future<void> _pauseInApp() async {
+    final c = _controller;
+    if (c == null) return;
+    try {
+      await c.pause();
+    } catch (_) {}
+    try {
+      await c.setVolume(0);
+    } catch (_) {}
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _resumeIfReady() async {
+    final c = _controller;
+    if (c == null || !c.value.isInitialized) return;
+    try {
+      await c.setVolume(1);
+      await c.play();
+    } catch (_) {}
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _safeDispose(VideoPlayerController c) async {
+    try {
+      await c.pause();
+    } catch (_) {}
+    try {
+      await c.setVolume(0);
+    } catch (_) {}
+    try {
+      await c.dispose();
+    } catch (_) {}
+  }
+
   void _disposeController() {
     final c = _controller;
     _controller = null;
-    c?.dispose();
+    if (c == null) return;
+    unawaited(_safeDispose(c));
+  }
+
+  void _closeExternalTab() {
+    final tab = _externalTab;
+    _externalTab = null;
+    if (tab != null) closeOpenedTab(tab);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _disposeController();
+    _closeExternalTab();
     super.dispose();
   }
 
@@ -381,6 +470,7 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
     if (c.value.isPlaying) {
       c.pause();
     } else {
+      c.setVolume(1);
       c.play();
     }
     setState(() {});
@@ -401,12 +491,20 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
     add(_resolvedPath);
     add(widget.path);
 
+    // Önceki dış sekme / oynatma kalıntısını kapat.
+    _closeExternalTab();
+
     for (final path in candidates) {
       try {
         if (kIsWeb && isWebPlayableUrl(path)) {
-          openUrlInNewTab(path);
+          _externalTab = openUrlInNewTab(path);
           _openedExternal = true;
-          if (mounted) setState(() {});
+          if (mounted) {
+            setState(() {
+              _status =
+                  'Safari’de açıldı. Geri dönünce sekme kapanır; ses devam ederse sekmeyi kapatın.';
+            });
+          }
           return;
         }
         if (isWebPlayableUrl(path)) continue;
@@ -416,9 +514,21 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
           await OpenFilex.open(path);
         }
         _openedExternal = true;
-        if (mounted) setState(() {});
+        if (mounted) {
+          setState(() {
+            _status = hostIsAndroid
+                ? 'Telefon oynatıcısında açıldı. Geri dönünce ses devam ederse oynatıcıyı kapatın.'
+                : 'Sistem oynatıcısında açıldı. Geri dönünce ses devam ederse oynatıcıyı kapatın.';
+          });
+        }
         return;
       } catch (_) {}
+    }
+    if (mounted) {
+      setState(() {
+        _status = 'Dış oynatıcı açılamadı.';
+        _openedExternal = false;
+      });
     }
   }
 
@@ -504,7 +614,17 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
       );
     }
 
-    // Uygulama içi oynatılamadı — dış oynatıcı zaten otomatik açıldı.
+    // Pasif komşu sayfa — henüz yüklenmedi; sadece poster / ikon.
+    if (!widget.active && _controller == null && _status == null) {
+      if (poster != null) {
+        return OrientedMemoryImage(poster, fit: BoxFit.contain);
+      }
+      return Center(
+        child: Icon(kindVideoIcon(widget.kind), size: 48, color: Colors.white54),
+      );
+    }
+
+    // Uygulama içi oynatılamadı — dış oynatıcıyı kullanıcı açar (otomatik değil).
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -534,9 +654,9 @@ class _VideoPlaybackPaneState extends State<VideoPlaybackPane> {
                 style: const TextStyle(color: Colors.white54),
               ),
             ],
-            if (_openedExternal || _windowsExternalFirst || kIsWeb) ...[
+            if (widget.active) ...[
               const SizedBox(height: 16),
-              TextButton.icon(
+              FilledButton.tonalIcon(
                 onPressed: _openExternally,
                 icon: const Icon(Icons.open_in_new),
                 label: Text(kIsWeb ? 'Safari’de aç' : _externalReopenLabel()),

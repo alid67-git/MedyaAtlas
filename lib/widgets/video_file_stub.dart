@@ -22,7 +22,12 @@ Future<VideoPlayerController?> openVideoControllerWithFallback({
       await c.initialize();
       return c;
     } catch (_) {
-      await c.dispose();
+      try {
+        await c.pause();
+      } catch (_) {}
+      try {
+        await c.dispose();
+      } catch (_) {}
       return null;
     }
   }
