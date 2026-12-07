@@ -7,9 +7,12 @@ import 'package:web/web.dart' as web;
 
 import 'folder_types.dart';
 import 'host_platform.dart';
+import 'media_kind.dart';
+import 'media_mime.dart';
 import 'track_file_types.dart';
 import 'track_parse.dart';
 import 'web_media_session.dart';
+import 'web_open.dart';
 
 export 'folder_types.dart';
 
@@ -293,15 +296,17 @@ Future<FolderPickResult> _fromFileList(
     if (byName || byMime) {
       final captured = file;
       webSessionRegister(name, file.size, captured);
-      final blobUrl = web.URL.createObjectURL(captured);
-      webSessionRememberBlob(blobUrl);
+      // Dosyalar/HDD sıkça boş MIME verir; Safari <video> o zaman pasif kalır.
+      final resolvedMime = effectiveMediaMime(name: name, declaredMime: mime);
+      final blobUrl = createObjectUrlForMediaFile(captured, name, resolvedMime);
+      webSessionRememberBlobFor(name, file.size, blobUrl);
       items.add(
         FolderMediaRef(
           name: name,
           size: file.size,
           relativePath: relative.isNotEmpty ? relative : name,
           localPath: blobUrl,
-          mimeType: mime.isNotEmpty ? mime : null,
+          mimeType: resolvedMime,
           lastModified: DateTime.fromMillisecondsSinceEpoch(file.lastModified),
           readHead: (maxBytes) async {
             final end = math.min(captured.size, maxBytes);

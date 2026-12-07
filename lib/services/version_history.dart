@@ -23,6 +23,17 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.113',
+    tr: 'Video: geri gidince ses kesilsin (otomatik sistem oynatıcı kaldırıldı, '
+        'pause/dispose). Klasör/HDD MP4: boş MIME düzeltilerek uygulama içi '
+        'oynatma; iOS’ta erişim düşünce geçici kopya ile yeniden dene.',
+    en: 'Video: stop audio on back (no auto system player; pause/dispose). '
+        'Folder/HDD MP4s: fix empty MIME for in-app play; iOS retries via '
+        'temp copy when scoped access drops.',
+    de: 'Video: Ton beim Zurück stoppen (kein Auto-Systemplayer; Pause/Dispose). '
+        'Ordner/HDD-MP4: leere MIME für In-App-Play; iOS erneut mit Temp-Kopie.',
+  ),
+  VersionHistoryEntry(
     version: '1.0.112',
     tr: 'iOS App Store / TestFlight: Development Team + Codemagic App Store '
         'imzalama yapılandırması (Mac olmadan IPA).',

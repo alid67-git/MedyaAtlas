@@ -5,6 +5,8 @@ void webSessionRegister(String name, int size, Object file) {}
 
 void webSessionRememberBlob(String url) {}
 
+void webSessionRememberBlobFor(String name, int size, String url) {}
+
 bool webSessionIsLiveBlob(String? url) => false;
 
 bool webSessionHasFile(String name, int size) => false;

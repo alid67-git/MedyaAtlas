@@ -4,6 +4,9 @@ import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
+import 'media_mime.dart';
+import 'web_open.dart';
+
 final Map<String, web.File> _files = {};
 final Map<String, String> _urls = {};
 final Set<String> _liveBlobUrls = {};
@@ -21,6 +24,13 @@ void webSessionRememberBlob(String url) {
   if (url.startsWith('blob:')) _liveBlobUrls.add(url);
 }
 
+/// Klasör seçiminde üretilen (MIME’li) blob’u isim+boyut anahtarına bağla.
+void webSessionRememberBlobFor(String name, int size, String url) {
+  if (!url.startsWith('blob:')) return;
+  _urls[_key(name, size)] = url;
+  _liveBlobUrls.add(url);
+}
+
 bool webSessionIsLiveBlob(String? url) =>
     url != null && url.startsWith('blob:') && _liveBlobUrls.contains(url);
 
@@ -28,13 +38,16 @@ bool webSessionHasFile(String name, int size) =>
     _files.containsKey(_key(name, size));
 
 /// İlk oynatmada / gösterimde blob URL (lazy).
+/// Dosyalar/HDD boş MIME → uzantıdan video/mp4 vb. etiketle.
 String? webSessionBlobUrl(String name, int size) {
   final k = _key(name, size);
   final existing = _urls[k];
   if (existing != null) return existing;
   final file = _files[k];
   if (file == null) return null;
-  final url = web.URL.createObjectURL(file);
+  final mime = effectiveMediaMime(name: name, declaredMime: file.type);
+  final url = createObjectUrlForMediaFile(file, name, mime);
+  if (url.isEmpty) return null;
   _urls[k] = url;
   _liveBlobUrls.add(url);
   return url;
@@ -57,9 +70,7 @@ Future<Uint8List?> webSessionReadHead(
 
 void webSessionClear() {
   for (final url in _urls.values) {
-    try {
-      web.URL.revokeObjectURL(url);
-    } catch (_) {}
+    revokeObjectUrlSafe(url);
   }
   _urls.clear();
   _files.clear();
