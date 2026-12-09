@@ -23,6 +23,16 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.113',
+    tr: 'iPhone TestFlight: harici disk / Dosyalar klasörü security-scoped '
+        'erişim; «MP4 / foto seç» yedek yolu. HDD’deki videolar artık native '
+        'uygulamada da taranabilir.',
+    en: 'iPhone TestFlight: security-scoped Files/external-disk folder access '
+        'plus «Pick MP4/photo» fallback so HDD videos work in the native app.',
+    de: 'iPhone TestFlight: Security-Scoped Zugriff auf Dateien/externe Festplatte '
+        'plus «MP4/Foto wählen» als Fallback für HDD-Videos in der nativen App.',
+  ),
+  VersionHistoryEntry(
     version: '1.0.112',
     tr: 'iOS App Store / TestFlight: Development Team + Codemagic App Store '
         'imzalama yapılandırması (Mac olmadan IPA).',

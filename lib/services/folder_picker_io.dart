@@ -5,8 +5,13 @@ import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 
+import 'package:file_picker/file_picker.dart';
+
 import 'folder_types.dart';
 import 'file_picker_safe.dart';
+import 'host_platform.dart';
+import 'ios_scoped_folder.dart';
+import 'media_kind.dart';
 import 'scan_paths.dart';
 import 'volume_mount.dart';
 
@@ -121,15 +126,28 @@ Future<FolderPickResult?> pickMediaFolder({
   void Function(int found, String currentPath)? onProgress,
   bool Function()? isCancelled,
 }) async {
-  final dirPath = await pickDirectoryPathResilient(
-    dialogTitle: 'Medya klasörü seç (foto + video)',
-  );
+  final String? dirPath;
+  if (hostIsIOS) {
+    // Security-scoped erişim — harici HDD / Dosyalar klasörü için zorunlu.
+    dirPath = await IosScopedFolder.pickFolder();
+  } else {
+    dirPath = await pickDirectoryPathResilient(
+      dialogTitle: 'Medya klasörü seç (foto + video)',
+    );
+  }
   if (dirPath == null) return null;
-  return scanMediaDirectory(
-    dirPath,
-    onProgress: onProgress,
-    isCancelled: isCancelled,
-  );
+  try {
+    return await scanMediaDirectory(
+      dirPath,
+      onProgress: onProgress,
+      isCancelled: isCancelled,
+    );
+  } catch (e) {
+    if (hostIsIOS) {
+      await IosScopedFolder.release(dirPath);
+    }
+    rethrow;
+  }
 }
 
 /// SD kart / harici HDD / USB sürücü kökünü seçip tamamını tara.
@@ -137,6 +155,22 @@ Future<FolderPickResult?> pickExternalVolume({
   void Function(int found, String currentPath)? onProgress,
   bool Function()? isCancelled,
 }) async {
+  if (hostIsIOS) {
+    final dirPath = await IosScopedFolder.pickFolder();
+    if (dirPath == null) return null;
+    try {
+      final name = displayNameForRoot(dirPath);
+      return await scanMediaDirectory(
+        dirPath,
+        folderName: 'Disk · $name',
+        onProgress: onProgress,
+        isCancelled: isCancelled,
+      );
+    } catch (_) {
+      await IosScopedFolder.release(dirPath);
+      rethrow;
+    }
+  }
   final dirPath = await pickDirectoryPathResilient(
     dialogTitle: 'SD kart veya harici disk kökünü seç (DCIM / tüm kart)',
   );
@@ -150,8 +184,46 @@ Future<FolderPickResult?> pickExternalVolume({
   );
 }
 
+/// iOS Dosyalar / harici disk: çoklu dosya (sistem geçici kopya) — klasör taramasına yedek.
 Future<FolderPickResult?> pickMultipleMediaFiles() async {
-  throw UnsupportedError('Çoklu medya web seçicisi yalnızca tarayıcıda.');
+  final result = await pickFilesResilient(
+    type: FileType.custom,
+    allowMultiple: true,
+    allowedExtensions: allMediaExtensions,
+    withData: false,
+  );
+  if (result == null || result.files.isEmpty) return null;
+
+  final items = <FolderMediaRef>[];
+  for (final f in result.files) {
+    final name = f.name;
+    if (!isMediaName(name)) continue;
+    final path = f.path;
+    if (path == null || path.isEmpty) continue;
+    final file = File(path);
+    final size = f.size > 0 ? f.size : await file.length();
+    DateTime modified;
+    try {
+      modified = await file.lastModified();
+    } catch (_) {
+      modified = DateTime.now();
+    }
+    items.add(
+      FolderMediaRef(
+        name: name,
+        size: size,
+        relativePath: name,
+        localPath: path,
+        lastModified: modified,
+        readHead: (maxBytes) => _readHead(file, size, maxBytes),
+      ),
+    );
+  }
+  if (items.isEmpty) return null;
+  return FolderPickResult(
+    folderName: 'Seçilen dosyalar',
+    items: items,
+  );
 }
 
 Future<Uint8List> _readHead(File file, int size, int maxBytes) async {
