@@ -31,6 +31,7 @@ import '../services/folder_picker.dart';
 import '../services/geo.dart';
 import '../services/google_drive_media.dart';
 import '../services/host_platform.dart';
+import '../services/ios_scoped_folder.dart';
 import '../services/local_fs.dart';
 import '../services/media_mime.dart';
 import '../services/media_permissions.dart';
@@ -825,7 +826,9 @@ class _HomeMapScreenState extends State<HomeMapScreen>
         if (mounted) {
           setState(() {
             _beginBusy();
-            _status = 'Klasör listeleniyor…';
+            _status = hostIsIOS
+                ? 'Dosyalar: harici diskte DCIM / GoPro klasörü seçin…'
+                : 'Klasör listeleniyor…';
           });
         }
         pickFuture = pickMediaFolder(
@@ -849,15 +852,24 @@ class _HomeMapScreenState extends State<HomeMapScreen>
         _status = 'Klasör açılamadı: $e';
       });
       return;
+    } finally {
+      // İptal / boş sonuçta scope’u bırak; medya varsa ingest bitince bırakılır.
+      if (hostIsIOS &&
+          (picked == null || !picked.hasAnything || _cancel)) {
+        await IosScopedFolder.release();
+      }
     }
-    if (!mounted) return;
+    if (!mounted) {
+      if (hostIsIOS) await IosScopedFolder.release();
+      return;
+    }
     if (picked == null) {
       setState(() {
         _endBusy();
-        if (hostIsAppleWeb) {
+        if (hostIsAppleWeb || hostIsIOS) {
           _status =
-              'Klasör seçilmedi / iptal. İpucu: tüm 750GB kökü değil, '
-              'DCIM veya GoPro alt klasörünü seçin (iOS 18.4+).';
+              'Klasör seçilmedi / iptal. İpucu: tüm disk kökü değil, '
+              'DCIM veya GoPro alt klasörünü seçin.';
         }
       });
       return;
@@ -865,7 +877,10 @@ class _HomeMapScreenState extends State<HomeMapScreen>
     if (!picked.hasAnything) {
       setState(() {
         _endBusy();
-        _status = 'Klasörde foto/video veya GPX/KML bulunamadı.';
+        _status = hostIsIOS
+            ? 'Klasörde medya yok / okunamadı. Browse → harici disk → '
+                'DCIM seçin; veya «MP4/foto seç» ile dosya seçin.'
+            : 'Klasörde foto/video veya GPX/KML bulunamadı.';
       });
       return;
     }
@@ -889,49 +904,95 @@ class _HomeMapScreenState extends State<HomeMapScreen>
           _status = 'Tarama iptal edildi.';
         });
       }
+      if (hostIsIOS) await IosScopedFolder.release();
       return;
     }
-    if (picked.items.isNotEmpty) {
-      if (kIsWeb) {
-        // Web klasör: Galeri gibi — dosya içeriği / GPS / önizleme çıkarımı YOK.
-        // Blob URL yeterli; harita pin’i tarayıcıda küçültülmüş gösterir.
-        // (Eski _ingestPick her dosyada head okuyordu → 750GB klasörde dakikalar.)
-        final repo = context.read<MediaRepository>();
-        final source = await repo.ensureSource(
-          id: 'folder_web_${picked.folderName}',
-          label: picked.folderName,
-        );
-        if (!mounted || _cancel) {
-          if (mounted) {
-            setState(() {
-              _endBusy();
-              _status = 'Tarama iptal edildi.';
-            });
+    try {
+      if (picked.items.isNotEmpty) {
+        if (kIsWeb) {
+          // Web klasör: Galeri gibi — dosya içeriği / GPS / önizleme çıkarımı YOK.
+          // Blob URL yeterli; harita pin’i tarayıcıda küçültülmüş gösterir.
+          // (Eski _ingestPick her dosyada head okuyordu → 750GB klasörde dakikalar.)
+          final repo = context.read<MediaRepository>();
+          final source = await repo.ensureSource(
+            id: 'folder_web_${picked.folderName}',
+            label: picked.folderName,
+          );
+          if (!mounted || _cancel) {
+            if (mounted) {
+              setState(() {
+                _endBusy();
+                _status = 'Tarama iptal edildi.';
+              });
+            }
+            return;
           }
-          return;
+          final added = await _ingestWebQuick(picked.items, source: source);
+          if (!mounted) return;
+          setState(() {
+            _endBusy();
+            _kinds.addAll(MediaKind.values);
+            _status =
+                '"${source.label}": $added medya eklendi (hızlı — GPS için Yeniden dene)';
+          });
+          _fitVisible();
+        } else {
+          await _ingestPick(picked, alreadyBusy: true);
         }
-        final added = await _ingestWebQuick(picked.items, source: source);
-        if (!mounted) return;
-        setState(() {
-          _endBusy();
-          _kinds.addAll(MediaKind.values);
-          _status =
-              '"${source.label}": $added medya eklendi (hızlı — GPS için Yeniden dene)';
-        });
-        _fitVisible();
-      } else {
-        await _ingestPick(picked, alreadyBusy: true);
+      } else if (mounted) {
+        setState(_endBusy);
       }
-    } else if (mounted) {
+      if (!mounted || _cancel) return;
+      if (tracks.isNotEmpty) {
+        await _addPickedTracks(
+          TrackPickResult(files: tracks),
+          alreadyMenusClosed: true,
+        );
+      }
+    } finally {
+      if (hostIsIOS) await IosScopedFolder.release();
+    }
+  }
+
+  /// iOS Dosyalar / HDD: klasör yerine tek tek (çoklu) MP4·foto seç — yedek yol.
+  Future<void> _importMultipleMediaFiles() async {
+    FolderPickResult? picked;
+    try {
+      if (mounted) {
+        setState(() {
+          _beginBusy();
+          _status = 'Dosyalar’dan MP4 / foto seçin…';
+        });
+      }
+      picked = await pickMultipleMediaFiles();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _endBusy();
+        _status = 'Dosya seçilemedi: $e';
+      });
+      return;
+    }
+    if (!mounted) return;
+    if (picked == null) {
       setState(_endBusy);
+      return;
     }
-    if (!mounted || _cancel) return;
-    if (tracks.isNotEmpty) {
-      await _addPickedTracks(
-        TrackPickResult(files: tracks),
-        alreadyMenusClosed: true,
-      );
+    if (!picked.hasAnything) {
+      setState(() {
+        _endBusy();
+        _status = 'Seçilenlerde foto/video yok.';
+      });
+      return;
     }
+    if (mounted) {
+      setState(() {
+        _sourcesOpen = false;
+        _kindMenu = null;
+        _tracksOpen = false;
+      });
+    }
+    await _ingestPick(picked, alreadyBusy: true);
   }
 
   Future<void> _importTracks() async {
@@ -3502,6 +3563,16 @@ class _HomeMapScreenState extends State<HomeMapScreen>
                 },
           child: const Text('Klasör / disk (Dosyalar)'),
         ),
+        if (hostIsIOS)
+          FilledButton.tonal(
+            onPressed: _busy
+                ? null
+                : () {
+                    setState(_closeMenus);
+                    _importMultipleMediaFiles();
+                  },
+            child: const Text('MP4 / foto seç'),
+          ),
         FilledButton.tonal(
           onPressed: _busy
               ? null
@@ -3565,13 +3636,17 @@ class _HomeMapScreenState extends State<HomeMapScreen>
         ? 'Google Foto medyası telefonda: Tüm telefon / Galeri. '
               'Drive = drive.google.com dosyaları (Fotoğraflar değil). '
               'GPX: üstteki rota (İzler) ikonu.'
-        : (hostIsAppleWeb || hostIsIOS)
-        ? 'Harici disk: «Klasör / disk (Dosyalar)» — tüm disk kökünü değil '
-              'DCIM / GoPro / Camera alt klasörünü seçin (iOS 18.4+). '
-              'Kök seçmek (yüzlerce GB) Safari’de uzun sürer. GPX klasörden gelir.'
-        : (_isDesktop
-              ? 'Medya: Klasör veya Drive dosyaları. GPX: rota ikonu.'
-              : 'Medya: Galeri veya Drive dosyaları. GPX: rota ikonu.');
+        : hostIsIOS
+        ? 'Harici disk: «Klasör / disk» ile DCIM/GoPro seçin; '
+              'olmazsa «MP4 / foto seç». Galeri yalnızca Fotoğraflar uygulaması. '
+              'GPX klasörden veya İzler menüsünden.'
+        : (hostIsAppleWeb
+              ? 'Harici disk: «Klasör / disk (Dosyalar)» — tüm disk kökünü değil '
+                  'DCIM / GoPro / Camera alt klasörünü seçin (iOS 18.4+). '
+                  'Kök seçmek (yüzlerce GB) Safari’de uzun sürer. GPX klasörden gelir.'
+              : (_isDesktop
+                    ? 'Medya: Klasör veya Drive dosyaları. GPX: rota ikonu.'
+                    : 'Medya: Galeri veya Drive dosyaları. GPX: rota ikonu.'));
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxHeight: 340),
