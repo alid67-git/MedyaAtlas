@@ -26,6 +26,9 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- HTTPS dışında özel şifreleme yok → TestFlight export compliance / grup kilidi kalkar -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>Haritaya eklemek için fotoğraf veya video çekmek üzere kamera erişimi gerekir.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
