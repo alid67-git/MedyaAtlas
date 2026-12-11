@@ -452,6 +452,227 @@ class _HomeMapScreenState extends State<HomeMapScreen>
     }
   }
 
+  Future<PhoneLibraryChoice?> _pickPhoneLibraryChoice({
+    required String title,
+    required Future<List<PhoneLibraryChoice>> Function() load,
+    required String emptyText,
+    required String countLabel,
+  }) async {
+    setState(() {
+      _beginBusy();
+      _status = '$title listeleniyor…';
+    });
+    List<PhoneLibraryChoice> choices;
+    try {
+      choices = await load();
+    } catch (e) {
+      if (!mounted) return null;
+      setState(() {
+        _endBusy();
+        _status = '$title: $e';
+      });
+      return null;
+    }
+    if (!mounted) return null;
+    setState(_endBusy);
+    if (choices.isEmpty) {
+      setState(() => _status = emptyText);
+      return null;
+    }
+    return showModalBottomSheet<PhoneLibraryChoice>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) {
+        final height = MediaQuery.sizeOf(ctx).height * 0.72;
+        return SafeArea(
+          child: SizedBox(
+            height: height,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: choices.length,
+                    itemBuilder: (context, index) {
+                      final choice = choices[index];
+                      return ListTile(
+                        leading: Icon(
+                          choice.isFolder
+                              ? Icons.folder_outlined
+                              : Icons.photo_album_outlined,
+                        ),
+                        title: Text(choice.name),
+                        subtitle: Text('${choice.count} $countLabel'),
+                        onTap: () => Navigator.of(ctx).pop(choice),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _importPhoneAlbum({
+    String? albumId,
+    String? albumName,
+    String? sourceId,
+  }) async {
+    if (!hostIsIOS) {
+      setState(() => _status = 'Albümün tamamı iPhone uygulamasında okunur.');
+      return;
+    }
+    if (!await _ensureAndroidMediaAccess()) return;
+    var id = albumId;
+    var name = albumName;
+    if (id == null) {
+      final choice = await _pickPhoneLibraryChoice(
+        title: 'Albümler',
+        load: listPhoneAlbums,
+        emptyText: 'Fotoğraflar’da albüm bulunamadı.',
+        countLabel: 'medya',
+      );
+      if (choice == null || !mounted) return;
+      id = choice.id;
+      name = choice.name;
+    }
+    setState(() {
+      _beginBusy();
+      _status = '"${name ?? 'Albüm'}" okunuyor…';
+    });
+    try {
+      final knownIds = <String>{};
+      final needGpsIds = <String>{};
+      if (!mounted) return;
+      final repo = context.read<MediaRepository>();
+      final preferId = sourceId ?? phoneAlbumSourceId(id);
+      for (final m in repo.items) {
+        if (m.sourceId != preferId) continue;
+        final assetId = phoneAssetIdFromRelativePath(m.relativePath);
+        if (assetId == null) continue;
+        knownIds.add(assetId);
+        if (!m.hasLocation) needGpsIds.add(assetId);
+      }
+      final picked = await scanPhoneAlbum(
+        albumId: id,
+        albumName: name,
+        knownAssetIds: knownIds.isEmpty ? null : knownIds,
+        needGpsAssetIds: needGpsIds.isEmpty ? null : needGpsIds,
+        onProgress: (s) {
+          if (mounted && !_cancel) setState(() => _status = s);
+        },
+      );
+      if (!mounted) return;
+      if (_cancel) {
+        setState(() {
+          _endBusy();
+          _status = 'Tarama iptal edildi.';
+        });
+        return;
+      }
+      await _ingestPick(
+        picked,
+        alreadyBusy: true,
+        bulkMode: true,
+        preferSourceId: preferId,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _endBusy();
+        _status = 'Albüm: $e';
+      });
+    }
+  }
+
+  Future<void> _importPhonePhotoFolder({
+    String? folderId,
+    String? folderName,
+    String? sourceId,
+  }) async {
+    if (!hostIsIOS) {
+      setState(
+        () => _status = 'Fotoğraf klasörünün tamamı iPhone uygulamasında okunur.',
+      );
+      return;
+    }
+    if (!await _ensureAndroidMediaAccess()) return;
+    var id = folderId;
+    var name = folderName;
+    if (id == null) {
+      final choice = await _pickPhoneLibraryChoice(
+        title: 'Fotoğraf klasörleri',
+        load: listPhonePhotoFolders,
+        emptyText: 'Fotoğraflar’da klasör bulunamadı.',
+        countLabel: 'albüm',
+      );
+      if (choice == null || !mounted) return;
+      id = choice.id;
+      name = choice.name;
+    }
+    setState(() {
+      _beginBusy();
+      _status = '"${name ?? 'Klasör'}" okunuyor…';
+    });
+    try {
+      final knownIds = <String>{};
+      final needGpsIds = <String>{};
+      if (!mounted) return;
+      final repo = context.read<MediaRepository>();
+      final preferId = sourceId ?? phonePhotoFolderSourceId(id);
+      for (final m in repo.items) {
+        if (m.sourceId != preferId) continue;
+        final assetId = phoneAssetIdFromRelativePath(m.relativePath);
+        if (assetId == null) continue;
+        knownIds.add(assetId);
+        if (!m.hasLocation) needGpsIds.add(assetId);
+      }
+      final picked = await scanPhonePhotoFolder(
+        folderId: id,
+        folderName: name,
+        knownAssetIds: knownIds.isEmpty ? null : knownIds,
+        needGpsAssetIds: needGpsIds.isEmpty ? null : needGpsIds,
+        onProgress: (s) {
+          if (mounted && !_cancel) setState(() => _status = s);
+        },
+      );
+      if (!mounted) return;
+      if (_cancel) {
+        setState(() {
+          _endBusy();
+          _status = 'Tarama iptal edildi.';
+        });
+        return;
+      }
+      await _ingestPick(
+        picked,
+        alreadyBusy: true,
+        bulkMode: true,
+        preferSourceId: preferId,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _endBusy();
+        _status = 'Fotoğraf klasörü: $e';
+      });
+    }
+  }
+
   Future<void> _importFavorites() async {
     if (kIsWeb) {
       // Diyalog / await YOK — Safari kullanıcı jestini kırıp dosyaları yutuyor.
@@ -1896,7 +2117,9 @@ class _HomeMapScreenState extends State<HomeMapScreen>
   }
 
   bool _isPhoneBulkSource(MediaSource source) =>
-      source.id == phoneSourceId || isPhoneAllSourceLabel(source.label);
+      source.id == phoneSourceId ||
+      isPhoneAllSourceLabel(source.label) ||
+      isPhoneAlbumSourceId(source.id);
 
   Future<LatLng?> Function()? _phoneDjiSidecarFor(String name) {
     if (kIsWeb) return null;
@@ -2117,7 +2340,7 @@ class _HomeMapScreenState extends State<HomeMapScreen>
         var couldRead = false;
         try {
           // Telefon + belirsiz ad → video; GX012490 bölüm adı GoPro kalır.
-          final phoneLib = isPhoneAllSourceId(item.sourceId);
+          final phoneLib = isPhoneLibrarySourceId(item.sourceId);
           if (phoneLib &&
               item.kind == MediaKind.gopro &&
               !looksLikeGoproChapterName(item.name)) {
@@ -3508,6 +3731,24 @@ class _HomeMapScreenState extends State<HomeMapScreen>
       await _importEntirePhone();
       return;
     }
+    final albumId = phoneAlbumIdFromSourceId(source.id);
+    if (albumId != null) {
+      await _importPhoneAlbum(
+        albumId: albumId,
+        albumName: source.label,
+        sourceId: source.id,
+      );
+      return;
+    }
+    final photoFolderId = phonePhotoFolderIdFromSourceId(source.id);
+    if (photoFolderId != null) {
+      await _importPhonePhotoFolder(
+        folderId: photoFolderId,
+        folderName: source.label,
+        sourceId: source.id,
+      );
+      return;
+    }
 
     // Drive / etiketli kaynak — aynı akışı tekrar aç.
     if (source.label.toLowerCase().contains('drive') ||
@@ -3582,6 +3823,26 @@ class _HomeMapScreenState extends State<HomeMapScreen>
                 },
           child: const Text('Galeri (foto/video)'),
         ),
+        if (hostIsIOS) ...[
+          FilledButton.tonal(
+            onPressed: _busy
+                ? null
+                : () {
+                    setState(_closeMenus);
+                    _importPhoneAlbum();
+                  },
+            child: const Text('Albümler'),
+          ),
+          FilledButton.tonal(
+            onPressed: _busy
+                ? null
+                : () {
+                    setState(_closeMenus);
+                    _importPhonePhotoFolder();
+                  },
+            child: const Text('Fotoğraf klasörleri'),
+          ),
+        ],
       ] else if (kIsWeb) ...[
         FilledButton.tonal(
           onPressed: _busy
@@ -3638,7 +3899,8 @@ class _HomeMapScreenState extends State<HomeMapScreen>
               'GPX: üstteki rota (İzler) ikonu.'
         : hostIsIOS
         ? 'Harici disk: «Klasör / disk» ile DCIM/GoPro seçin; '
-              'olmazsa «MP4 / foto seç». Galeri yalnızca Fotoğraflar uygulaması. '
+              'olmazsa «MP4 / foto seç». «Albümler» bir albümün tamamını, '
+              '«Fotoğraf klasörleri» klasördeki albümlerin tamamını okur. '
               'GPX klasörden veya İzler menüsünden.'
         : (hostIsAppleWeb
               ? 'Harici disk: «Klasör / disk (Dosyalar)» — tüm disk kökünü değil '

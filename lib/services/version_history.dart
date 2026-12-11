@@ -23,6 +23,15 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.114',
+    tr: 'iPhone: Fotoğraflar albümleri ve klasörleri bütün olarak okunur. '
+        'Kaynaklar → Albümler veya Fotoğraf klasörleri.',
+    en: 'iPhone: Photos albums and folders can be read in full. '
+        'Sources → Albums or Photo folders.',
+    de: 'iPhone: Alben und Ordner in Fotos können vollständig gelesen werden. '
+        'Quellen → Alben oder Fotoordner.',
+  ),
+  VersionHistoryEntry(
     version: '1.0.113',
     tr: 'iPhone TestFlight: harici disk / Dosyalar klasörü security-scoped '
         'erişim; «MP4 / foto seç» yedek yolu. HDD’deki videolar artık native '
