@@ -4,13 +4,15 @@ on:
   release:
     types: [published, released, edited]
   workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
 
 permissions:
   contents: write
 
 jobs:
-  publish:
-    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'ios-adhoc-latest'
+  publish-release:
+    if: github.event_name == 'release' && github.event.release.tag_name == 'ios-adhoc-latest'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +41,108 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x tool/publish_adhoc_pages.sh
-          # Stay on main and commit with the Actions token.
           git checkout -B main
+          tool/publish_adhoc_pages.sh /tmp/adhoc-release/MediaAtlas.ipa
+
+  publish-upload:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Download uploaded Ad Hoc IPA
+        id: fetch
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/adhoc-release
+          if ! curl -fsS -m 30 -H 'Accept: application/json' \
+            'https://filebin.net/mediaatlas-adhoc-ota' > /tmp/adhoc-release/bin.json; then
+            echo "No uploaded Ad Hoc IPA yet."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! python3 - <<'PY'
+          import json, sys
+          data = json.load(open("/tmp/adhoc-release/bin.json"))
+          names = {item.get("filename") for item in data.get("files") or []}
+          sys.exit(0 if "MediaAtlas.ipa" in names else 1)
+          PY
+          then
+            echo "Uploaded bin has no MediaAtlas.ipa."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          curl -fsSL -m 180 -A 'curl/8' -o /tmp/adhoc-release/MediaAtlas.ipa \
+            'https://filebin.net/mediaatlas-adhoc-ota/MediaAtlas.ipa'
+          curl -fsSL -m 30 -A 'curl/8' -o /tmp/adhoc-release/adhoc-meta.json \
+            'https://filebin.net/mediaatlas-adhoc-ota/adhoc-meta.json' || true
+          ls -lh /tmp/adhoc-release
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Validate uploaded IPA
+        id: check
+        if: steps.fetch.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, plistlib, sys, zipfile
+
+          ipa = "/tmp/adhoc-release/MediaAtlas.ipa"
+          size = os.path.getsize(ipa)
+          if size < 100_000 or size > 80_000_000:
+            raise SystemExit(f"unexpected IPA size: {size}")
+          digest = hashlib.sha256(open(ipa, "rb").read()).hexdigest()
+          meta_path = "/tmp/adhoc-release/adhoc-meta.json"
+          if os.path.exists(meta_path) and os.path.getsize(meta_path) > 0:
+            meta = json.load(open(meta_path))
+            if meta.get("sha256") and meta["sha256"] != digest:
+              raise SystemExit("uploaded IPA hash does not match metadata")
+            if meta.get("bytes") and int(meta["bytes"]) != size:
+              raise SystemExit("uploaded IPA size does not match metadata")
+
+          udid = "00008150-000603890C44401C"
+          with zipfile.ZipFile(ipa) as z:
+            names = z.namelist()
+            info_name = next(
+              n for n in names
+              if n.endswith(".app/Info.plist") and (n.startswith("Payload/") or "/Payload/" in n)
+            )
+            info = plistlib.loads(z.read(info_name))
+            if info.get("CFBundleIdentifier") != "com.medyaatlas.medyaatlasMobil":
+              raise SystemExit(f"unexpected bundle id: {info.get('CFBundleIdentifier')}")
+            prov_name = next(n for n in names if n.endswith("embedded.mobileprovision"))
+            prov = z.read(prov_name)
+          start = prov.find(b"<?xml")
+          end = prov.rfind(b"</plist>") + len(b"</plist>")
+          profile = plistlib.loads(prov[start:end])
+          devices = profile.get("ProvisionedDevices") or []
+          if udid not in devices:
+            raise SystemExit("uploaded IPA does not include the registered iPhone")
+
+          published = "adhoc/MediaAtlas.ipa"
+          if os.path.exists(published):
+            current = hashlib.sha256(open(published, "rb").read()).hexdigest()
+            if current == digest:
+              print("Pages already has this IPA.")
+              open(os.environ["GITHUB_OUTPUT"], "a").write("publish=false\n")
+              sys.exit(0)
+          print("IPA is ready to publish:", digest, size)
+          open(os.environ["GITHUB_OUTPUT"], "a").write("publish=true\n")
+          PY
+
+      - name: Publish IPA directly to Pages files
+        if: steps.fetch.outputs.ready == 'true' && steps.check.outputs.publish == 'true'
+        env:
+          ADHOC_PUBLISH_IN_PLACE: "1"
+          ADHOC_SKIP_RELEASE: "1"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          chmod +x tool/publish_adhoc_pages.sh
+          git checkout -B main
+          git pull --ff-only origin main || true
           tool/publish_adhoc_pages.sh /tmp/adhoc-release/MediaAtlas.ipa

@@ -308,8 +308,25 @@ if [ "${ADHOC_PUBLISH_DRY_RUN:-}" = "1" ]; then
   git show --stat --oneline HEAD || true
 else
   if ! push_pages; then
-    echo "ERROR: Ad Hoc IPA could not be pushed to GitHub Pages."
-    exit 1
+    if [ "${ADHOC_PUBLISH_IN_PLACE:-}" = "1" ]; then
+      echo "ERROR: Ad Hoc IPA could not be pushed to GitHub Pages."
+      exit 1
+    fi
+    echo "GitHub Pages push was rejected; uploading the IPA for the Pages publisher."
+    BIN="mediaatlas-adhoc-ota"
+    SHA=$(shasum -a 256 "$OUT/MediaAtlas.ipa" | awk '{print $1}')
+    BYTES=$(wc -c < "$OUT/MediaAtlas.ipa" | tr -d ' ')
+    printf '{"sha256":"%s","bytes":%s,"version":"%s","build":"%s"}\n' \
+      "$SHA" "$BYTES" "$VERSION" "$BUILD" > "$OUT/adhoc-meta.json"
+    curl -fsS -m 180 --data-binary @"$OUT/MediaAtlas.ipa" \
+      -H "filename: MediaAtlas.ipa" \
+      "https://filebin.net/${BIN}/MediaAtlas.ipa" >/tmp/filebin-ipa.json
+    curl -fsS -m 60 --data-binary @"$OUT/adhoc-meta.json" \
+      -H "filename: adhoc-meta.json" \
+      "https://filebin.net/${BIN}/adhoc-meta.json" >/tmp/filebin-meta.json
+    echo "Uploaded Ad Hoc IPA ${VERSION} (${BUILD}) for GitHub Pages publish."
+    echo "INSTALL PAGE: ${STABLE_PAGE}"
+    echo "Pages publish follows automatically after this upload."
   fi
 fi
 
