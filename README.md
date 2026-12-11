@@ -13,6 +13,13 @@ Dağıtım: GitHub **Releases** (APK / Windows zip). Web derlemesi: `flutter bui
 
 Dosya adında ve indirme URL’sinde sürüm numarası yok; her release aynı isimle (`android-latest` / `windows-latest`) üzerine yazılır.
 
+## iPhone (Ad Hoc, TestFlight dışı)
+
+Codemagic workflow **iOS Ad Hoc Install** bitince iPhone Safari’de açın:
+https://alid67-git.github.io/MedyaAtlas/install-adhoc.html
+
+DayAtlas ile aynı yol: kayıtlı iPhone, Safari, eski uygulamayı silip Yükle.
+
 ## iPhone (web)
 
 Sabit adres (sürüm yok): https://alid67-git.github.io/MedyaAtlas/  

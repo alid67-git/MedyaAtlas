@@ -52,3 +52,282 @@ workflows:
         auth: integration
         submit_to_testflight: true
         submit_to_app_store: false
+
+  # TestFlight kurulumu "uygulama kullanılamıyor" derse: DayAtlas ile aynı Ad Hoc yol.
+  # iPhone UDID kayıtlı olmalı. Kurulum: Safari → install-adhoc.html
+  ios-adhoc:
+    name: iOS Ad Hoc Install
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      groups:
+        - code-signing
+      vars:
+        BUNDLE_ID: com.medyaatlas.medyaatlasMobil
+        XCODE_WORKSPACE: Runner.xcworkspace
+        XCODE_SCHEME: Runner
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Register iPhone + refresh Ad Hoc profile
+        script: |
+          set -euo pipefail
+          UDID="${REGISTER_DEVICE_UDID:-00008150-000603890C44401C}"
+          NAME="${REGISTER_DEVICE_NAME:-Ali iPhone 17}"
+          echo "Ensuring device is registered: $NAME ($UDID)"
+          app-store-connect devices register \
+            --platform IOS \
+            --udid "$UDID" \
+            --name "$NAME" \
+            --ignore-registration-errors
+
+          app-store-connect devices list --json > /tmp/devices.json
+          python3 - "$UDID" <<'PY'
+          import json, sys
+          udid = sys.argv[1]
+          data = json.load(open("/tmp/devices.json"))
+          items = data if isinstance(data, list) else data.get("data", data)
+          udids = []
+          for item in items:
+            if isinstance(item, dict):
+              attrs = item.get("attributes") or item
+              u = attrs.get("udid") or attrs.get("deviceUdid") or item.get("udid")
+              if u:
+                udids.append(u)
+          print("Registered UDIDs:", ", ".join(udids) or "(none)")
+          if udid not in udids:
+            raise SystemExit(f"FATAL: device {udid} is not registered; aborting Ad Hoc build")
+          print(f"OK: {udid} is registered")
+          PY
+
+          echo "Deleting existing MediaAtlas Ad Hoc profiles..."
+          app-store-connect profiles list --type IOS_APP_ADHOC --json > /tmp/profiles.json || echo '[]' > /tmp/profiles.json
+          python3 <<'PY'
+          import json, subprocess
+          data = json.load(open("/tmp/profiles.json"))
+          items = data if isinstance(data, list) else data.get("data", [])
+          deleted = 0
+          for item in items:
+            if not isinstance(item, dict):
+              continue
+            pid = item.get("id")
+            attrs = item.get("attributes") or item
+            name = (attrs.get("name") or "").lower()
+            bundle = str(attrs.get("bundleId") or attrs.get("bundle_id") or "").lower()
+            blob = name + " " + bundle
+            print("Ad Hoc profile:", attrs.get("name"), pid)
+            if pid and ("medyaatlas" in blob or "mediaatlas" in blob):
+              print(f"Deleting profile {pid} ({attrs.get('name')})")
+              subprocess.check_call(["app-store-connect", "profiles", "delete", pid])
+              deleted += 1
+          print(f"Deleted {deleted} MediaAtlas Ad Hoc profile(s)")
+          PY
+
+      - name: Set up keychain
+        script: keychain initialize
+
+      - name: Fetch Ad Hoc signing files from Apple
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_ADHOC \
+            --create
+
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+
+      - name: Set up code signing on Xcode project
+        script: xcode-project use-profiles
+
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+          flutter build ios --config-only --release
+
+      - name: Install CocoaPods
+        script: |
+          cd ios && pod install
+
+      - name: Build Ad Hoc IPA
+        script: |
+          if [ -f /Users/builder/export_options.plist ]; then
+            flutter build ipa --release \
+              --export-options-plist=/Users/builder/export_options.plist
+          else
+            flutter build ipa --release --export-method ad-hoc
+          fi
+
+      - name: Verify IPA includes this iPhone UDID
+        script: |
+          set -euo pipefail
+          UDID="${REGISTER_DEVICE_UDID:-00008150-000603890C44401C}"
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          python3 - "$IPA" "$UDID" <<'PY'
+          import plistlib, sys, zipfile
+          ipa, udid = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(ipa) as z:
+            names = [n for n in z.namelist() if n.endswith("embedded.mobileprovision")]
+            if not names:
+              raise SystemExit("FATAL: IPA has no embedded.mobileprovision")
+            prov = z.read(names[0])
+          start, end = prov.find(b"<?xml"), prov.rfind(b"</plist>") + len(b"</plist>")
+          data = plistlib.loads(prov[start:end])
+          devices = data.get("ProvisionedDevices") or []
+          print("Profile:", data.get("Name"))
+          print("Devices:", ", ".join(devices))
+          if udid not in devices:
+            raise SystemExit(f"FATAL: built IPA does not include device {udid}")
+          print(f"OK: IPA includes {udid}")
+          PY
+
+      - name: Publish OTA install link (GitHub Pages)
+        script: |
+          set -euo pipefail
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          test -n "$IPA"
+          echo "IPA=$IPA ($(wc -c < "$IPA") bytes)"
+
+          TOKEN="${GH_PAT:-${GITHUB_TOKEN:-${CM_GITHUB_ACCESS_TOKEN:-}}}"
+          if [ -z "$TOKEN" ]; then
+            echo "ERROR: GH_PAT / GITHUB_TOKEN yok."
+            echo "Codemagic → Environment variables → code-signing grubuna"
+            echo "GH_PAT ekleyin (GitHub classic token, repo veya public_repo)."
+            exit 1
+          fi
+          export GITHUB_TOKEN="$TOKEN"
+          export GH_TOKEN="$TOKEN"
+
+          VERSION=$(python3 -c 'import plistlib,zipfile,pathlib; z=zipfile.ZipFile(next(pathlib.Path("build/ios/ipa").glob("*.ipa"))); n=next(x for x in z.namelist() if x.endswith(".app/Info.plist") and "/Payload/" in x); print(plistlib.loads(z.read(n)).get("CFBundleShortVersionString") or "0.0.0")')
+          BUILD=$(python3 -c 'import plistlib,zipfile,pathlib; z=zipfile.ZipFile(next(pathlib.Path("build/ios/ipa").glob("*.ipa"))); n=next(x for x in z.namelist() if x.endswith(".app/Info.plist") and "/Payload/" in x); print(plistlib.loads(z.read(n)).get("CFBundleVersion") or "1")')
+          CACHE_BUST="${VERSION}-${BUILD}"
+          IPA_URL="https://alid67-git.github.io/MedyaAtlas/adhoc/MediaAtlas.ipa?v=${CACHE_BUST}"
+          MANIFEST_URL="https://alid67-git.github.io/MedyaAtlas/adhoc/manifest.plist?v=${CACHE_BUST}"
+          INSTALL_PAGE="https://alid67-git.github.io/MedyaAtlas/install-adhoc.html"
+          export MANIFEST_URL IPA_URL VERSION BUILD
+
+          OUT=$(mktemp -d)
+          cp "$IPA" "$OUT/MediaAtlas.ipa"
+          cp install-adhoc.html "$OUT/install-adhoc.html"
+          export OUT
+
+          python3 <<'PY'
+          import os, pathlib, urllib.parse, re
+          out_dir = pathlib.Path(os.environ["OUT"])
+          ipa_url = os.environ["IPA_URL"]
+          version = os.environ["VERSION"]
+          build = os.environ["BUILD"]
+          manifest_url = os.environ["MANIFEST_URL"]
+          body = (
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+            "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" "
+            "\"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
+            "<plist version=\"1.0\">\n"
+            "<dict>\n"
+            "  <key>items</key>\n"
+            "  <array>\n"
+            "    <dict>\n"
+            "      <key>assets</key>\n"
+            "      <array>\n"
+            "        <dict>\n"
+            "          <key>kind</key>\n"
+            "          <string>software-package</string>\n"
+            "          <key>url</key>\n"
+            f"          <string>{ipa_url}</string>\n"
+            "        </dict>\n"
+            "      </array>\n"
+            "      <key>metadata</key>\n"
+            "      <dict>\n"
+            "        <key>bundle-identifier</key>\n"
+            "        <string>com.medyaatlas.medyaatlasMobil</string>\n"
+            "        <key>bundle-version</key>\n"
+            f"        <string>{version}</string>\n"
+            "        <key>kind</key>\n"
+            "        <string>software</string>\n"
+            "        <key>title</key>\n"
+            "        <string>MediaAtlas</string>\n"
+            "      </dict>\n"
+            "    </dict>\n"
+            "  </array>\n"
+            "</dict>\n"
+            "</plist>\n"
+          )
+          out_dir.joinpath("manifest.plist").write_text(body, encoding="utf-8")
+          itms = "itms-services://?action=download-manifest&url=" + urllib.parse.quote(manifest_url, safe="")
+          pathlib.Path("/tmp/MEDIAATLAS_ITMS_URL.txt").write_text(itms + "\n", encoding="utf-8")
+          page = out_dir.joinpath("install-adhoc.html")
+          html = page.read_text(encoding="utf-8")
+          html = re.sub(
+            r'href="itms-services://[^"]+"',
+            "href=\"" + itms.replace("&", "&amp;") + "\"",
+            html,
+            count=1,
+          )
+          html = re.sub(
+            r"MediaAtlas’ı Yükle(?: \([^)]*\))?",
+            f"MediaAtlas’ı Yükle ({version})",
+            html,
+            count=1,
+          )
+          html = html.replace(
+            "Ad Hoc kurulum (TestFlight dışı)",
+            f"Sürüm {version} ({build}) · Ad Hoc",
+          )
+          page.write_text(html, encoding="utf-8")
+          print("ITMS:", itms)
+          print("VERSION", version, build)
+          PY
+
+          TAG=ios-adhoc-latest
+          if gh release view "$TAG" --repo alid67-git/MedyaAtlas >/dev/null 2>&1; then
+            gh release delete "$TAG" --repo alid67-git/MedyaAtlas --yes --cleanup-tag || true
+          fi
+          gh release create "$TAG" \
+            --repo alid67-git/MedyaAtlas \
+            --title "MediaAtlas iOS Ad Hoc (latest)" \
+            --notes "Ad Hoc IPA. iPhone Safari: ${INSTALL_PAGE}" \
+            "$OUT/MediaAtlas.ipa" \
+            "$OUT/manifest.plist" || echo "Release publish skipped"
+
+          git config user.email "codemagic-bot@medyaatlas.app"
+          git config user.name "Codemagic Ad Hoc"
+          git fetch origin main
+          git checkout -B adhoc-pages-publish origin/main
+          mkdir -p adhoc
+          cp "$OUT/MediaAtlas.ipa" adhoc/MediaAtlas.ipa
+          cp "$OUT/manifest.plist" adhoc/manifest.plist
+          cp "$OUT/install-adhoc.html" install-adhoc.html
+          git add adhoc/MediaAtlas.ipa adhoc/manifest.plist install-adhoc.html
+          if git diff --cached --quiet; then
+            echo "No Pages asset changes to commit"
+          else
+            git commit -m "chore(ios): publish Ad Hoc ${VERSION} (${BUILD}) to GitHub Pages"
+            git push "https://x-access-token:${TOKEN}@github.com/alid67-git/MedyaAtlas.git" HEAD:main
+          fi
+
+          echo "=========================================="
+          echo "INSTALL PAGE: ${INSTALL_PAGE}"
+          cat /tmp/MEDIAATLAS_ITMS_URL.txt
+          echo "=========================================="
+          {
+            echo "MediaAtlas Ad Hoc OTA"
+            echo "Version: ${VERSION} (${BUILD})"
+            echo "Safari: ${INSTALL_PAGE}"
+          } > /tmp/MEDIAATLAS_ADHOC_INSTALL.txt
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - /tmp/MEDIAATLAS_ADHOC_INSTALL.txt
+    publishing:
+      email:
+        recipients:
+          - alid67@gmail.com
+        notify:
+          success: true
+          failure: true
+

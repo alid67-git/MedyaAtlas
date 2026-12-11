@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <title>MediaAtlas — Ad Hoc kurulum</title>
+  <style>
+    :root {
+      --bg: #10243a;
+      --fg: #f4f7fb;
+      --accent: #2f6fad;
+      --muted: #b7c6d6;
+      --warn: #f0c674;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--fg);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #2f6fad55, transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, #16324f66, transparent 55%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+    }
+    main { width: min(28rem, 100%); text-align: center; }
+    h1 {
+      font-size: clamp(2rem, 8vw, 2.75rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 0.35rem;
+    }
+    .ver {
+      color: var(--warn);
+      font-weight: 700;
+      margin: 0 0 1rem;
+    }
+    p { color: var(--muted); line-height: 1.45; margin: 0 0 1rem; }
+    ol {
+      text-align: left;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 1.5rem;
+      padding-left: 1.25rem;
+    }
+    a.install {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 650;
+      padding: 0.95rem 1.4rem;
+      border-radius: 0.85rem;
+    }
+    small {
+      display: block;
+      margin-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MediaAtlas</h1>
+    <p class="ver">Ad Hoc kurulum (TestFlight dışı)</p>
+    <ol>
+      <li>Önce eski MediaAtlas’ı <strong>sil</strong> (uzun bas → Uygulamayı Sil).</li>
+      <li>Yalnızca <strong>Safari</strong> ile aç (Chrome OTA kuramaz).</li>
+      <li>Aşağıya bas → <strong>Yükle</strong> → ana ekranda bitsin.</li>
+      <li>Gerekirse: Ayarlar → Genel → VPN ve Cihaz Yönetimi → geliştiriciye güven.</li>
+    </ol>
+    <a class="install"
+       href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Falid67-git.github.io%2FMedyaAtlas%2Fadhoc%2Fmanifest.plist">
+      MediaAtlas’ı Yükle
+    </a>
+    <small>
+      Bu kurulum yalnızca kayıtlı iPhone’a gider (DayAtlas Ad Hoc ile aynı yol).<br />
+      İlk Ad Hoc derlemesi bitmeden Yükle çalışmaz.
+    </small>
+  </main>
+</body>
+</html>
