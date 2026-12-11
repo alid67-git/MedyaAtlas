@@ -215,19 +215,49 @@ print("MANIFEST", manifest_name)
 PY
 
 upload_for_pages() {
-  local bin="mediaatlas-adhoc-ota"
-  local sha bytes
+  local sha bytes url
   sha=$(shasum -a 256 "$OUT/MediaAtlas.ipa" | awk '{print $1}')
   bytes=$(wc -c < "$OUT/MediaAtlas.ipa" | tr -d ' ')
-  printf '{"sha256":"%s","bytes":%s,"version":"%s","build":"%s"}\n' \
-    "$sha" "$bytes" "$VERSION" "$BUILD" > "$OUT/adhoc-meta.json"
   echo "Uploading Ad Hoc IPA ${VERSION} (${BUILD}) before GitHub Pages publish."
-  curl -fsS -m 180 --data-binary @"$OUT/MediaAtlas.ipa" \
-    -H "filename: MediaAtlas.ipa" \
-    "https://filebin.net/${bin}/MediaAtlas.ipa" >/tmp/filebin-ipa.json
-  curl -fsS -m 60 --data-binary @"$OUT/adhoc-meta.json" \
-    -H "filename: adhoc-meta.json" \
-    "https://filebin.net/${bin}/adhoc-meta.json" >/tmp/filebin-meta.json
+  cp "$OUT/MediaAtlas.ipa" "$OUT/MediaAtlas.bin"
+  curl -fsS -m 180 -F "files[]=@${OUT}/MediaAtlas.bin" \
+    https://pomf.lain.la/upload.php > /tmp/pomf-ipa.json
+  url=$(python3 - <<'PY'
+import json
+data = json.load(open("/tmp/pomf-ipa.json"))
+files = data.get("files") or []
+if not data.get("success") or not files or not files[0].get("url"):
+    raise SystemExit("IPA upload did not return a download URL")
+print(files[0]["url"])
+PY
+)
+  case "$url" in
+    https://pomf2.lain.la/*|https://pomf.lain.la/*) ;;
+    *)
+      echo "Unexpected IPA download host: $url"
+      exit 1
+      ;;
+  esac
+  python3 - "$url" "$sha" "$bytes" "$VERSION" "$BUILD" <<'PY'
+import json, sys
+url, sha, size, version, build = sys.argv[1:]
+json.dump({
+    "name": "mediaatlas-adhoc-latest",
+    "data": {
+        "url": url,
+        "sha256": sha,
+        "bytes": int(size),
+        "version": version,
+        "build": build,
+    },
+}, open("/tmp/adhoc-pointer.json", "w"))
+PY
+  curl -fsS -m 60 -A 'curl/8' -X PUT -H 'Content-Type: application/json' \
+    --data-binary @/tmp/adhoc-pointer.json \
+    'https://api.restful-api.dev/objects/ff808181a2289a8e01a2648270e71537'
+  echo
+  printf '{"sha256":"%s","bytes":%s,"version":"%s","build":"%s","url":"%s"}\n' \
+    "$sha" "$bytes" "$VERSION" "$BUILD" "$url" > "$OUT/adhoc-meta.json"
   echo "Uploaded Ad Hoc IPA ${VERSION} (${BUILD}) for GitHub Pages publish."
   echo "INSTALL PAGE: ${STABLE_PAGE}"
   echo "Pages publish follows automatically after this upload."

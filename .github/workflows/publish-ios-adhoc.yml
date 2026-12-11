@@ -58,27 +58,35 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/adhoc-release
-          if ! curl -fsS -m 30 -H 'Accept: application/json' \
-            'https://filebin.net/mediaatlas-adhoc-ota' > /tmp/adhoc-release/bin.json; then
-            echo "No uploaded Ad Hoc IPA yet."
+          if ! curl -fsS -m 30 \
+            'https://api.restful-api.dev/objects/ff808181a2289a8e01a2648270e71537' \
+            > /tmp/adhoc-release/pointer.json; then
+            echo "No uploaded Ad Hoc IPA pointer yet."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if ! python3 - <<'PY'
-          import json, sys
-          data = json.load(open("/tmp/adhoc-release/bin.json"))
-          names = {item.get("filename") for item in data.get("files") or []}
-          sys.exit(0 if "MediaAtlas.ipa" in names else 1)
+          url=$(python3 - <<'PY'
+          import json
+          data = json.load(open("/tmp/adhoc-release/pointer.json")).get("data") or {}
+          url = data.get("url") or ""
+          if not url:
+              raise SystemExit(0)
+          if not (url.startswith("https://pomf2.lain.la/") or url.startswith("https://pomf.lain.la/")):
+              raise SystemExit("unexpected IPA host")
+          print(url)
           PY
-          then
-            echo "Uploaded bin has no MediaAtlas.ipa."
+          )
+          if [ -z "$url" ]; then
+            echo "Uploaded pointer has no IPA URL yet."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          curl -fsSL -m 180 -A 'curl/8' -o /tmp/adhoc-release/MediaAtlas.ipa \
-            'https://filebin.net/mediaatlas-adhoc-ota/MediaAtlas.ipa'
-          curl -fsSL -m 30 -A 'curl/8' -o /tmp/adhoc-release/adhoc-meta.json \
-            'https://filebin.net/mediaatlas-adhoc-ota/adhoc-meta.json' || true
+          curl -fsSL -m 180 -A 'curl/8' -o /tmp/adhoc-release/MediaAtlas.ipa "$url"
+          python3 - <<'PY'
+          import json
+          data = json.load(open("/tmp/adhoc-release/pointer.json")).get("data") or {}
+          json.dump(data, open("/tmp/adhoc-release/adhoc-meta.json", "w"))
+          PY
           ls -lh /tmp/adhoc-release
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
