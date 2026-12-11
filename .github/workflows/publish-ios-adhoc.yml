@@ -1,0 +1,44 @@
+name: Publish iOS Ad Hoc to GitHub Pages
+
+on:
+  release:
+    types: [published, released, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'ios-adhoc-latest'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Download Ad Hoc release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/adhoc-release
+          gh release download ios-adhoc-latest \
+            --repo "${{ github.repository }}" \
+            --dir /tmp/adhoc-release \
+            --pattern 'MediaAtlas.ipa'
+          ls -lh /tmp/adhoc-release
+
+      - name: Publish IPA directly to Pages files
+        env:
+          ADHOC_PUBLISH_IN_PLACE: "1"
+          ADHOC_SKIP_RELEASE: "1"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          chmod +x tool/publish_adhoc_pages.sh
+          # Stay on main and commit with the Actions token.
+          git checkout -B main
+          tool/publish_adhoc_pages.sh /tmp/adhoc-release/MediaAtlas.ipa

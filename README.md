@@ -15,10 +15,12 @@ Dosya adında ve indirme URL’sinde sürüm numarası yok; her release aynı is
 
 ## iPhone (Ad Hoc, TestFlight dışı)
 
-Codemagic workflow **iOS Ad Hoc Install** bitince iPhone Safari’de açın:
+Codemagic workflow **iOS Ad Hoc Install** bitince IPA doğrudan GitHub Pages’e yazılır.
+iPhone Safari’de açın:
 https://alid67-git.github.io/MedyaAtlas/install-adhoc.html
 
 DayAtlas ile aynı yol: kayıtlı iPhone, Safari, eski uygulamayı silip Yükle.
+Sayfa sürümlü kuruluma yönlenir; Yükle, `adhoc/MediaAtlas-<sürüm>-<build>.ipa` dosyasını kurar.
 
 ## iPhone (web)
 
