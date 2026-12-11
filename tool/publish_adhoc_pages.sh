@@ -293,13 +293,47 @@ else
   git commit -m "chore(ios): publish Ad Hoc ${VERSION} (${BUILD}) to GitHub Pages [skip ci]"
 fi
 
+upload_for_pages() {
+  local bin="mediaatlas-adhoc-ota"
+  local sha bytes
+  sha=$(shasum -a 256 "$OUT/MediaAtlas.ipa" | awk '{print $1}')
+  bytes=$(wc -c < "$OUT/MediaAtlas.ipa" | tr -d ' ')
+  printf '{"sha256":"%s","bytes":%s,"version":"%s","build":"%s"}\n' \
+    "$sha" "$bytes" "$VERSION" "$BUILD" > "$OUT/adhoc-meta.json"
+  curl -fsS -m 180 --data-binary @"$OUT/MediaAtlas.ipa" \
+    -H "filename: MediaAtlas.ipa" \
+    "https://filebin.net/${bin}/MediaAtlas.ipa" >/tmp/filebin-ipa.json
+  curl -fsS -m 60 --data-binary @"$OUT/adhoc-meta.json" \
+    -H "filename: adhoc-meta.json" \
+    "https://filebin.net/${bin}/adhoc-meta.json" >/tmp/filebin-meta.json
+  echo "Uploaded Ad Hoc IPA ${VERSION} (${BUILD}) for GitHub Pages publish."
+  echo "INSTALL PAGE: ${STABLE_PAGE}"
+  echo "Pages publish follows automatically after this upload."
+}
+
 push_pages() {
   export GIT_TERMINAL_PROMPT=0
-  if [ -n "${TOKEN:-}" ]; then
-    git push "https://x-access-token:${TOKEN}@github.com/alid67-git/MedyaAtlas.git" HEAD:main
-  else
-    git push origin HEAD:main
-  fi
+  python3 - "$TOKEN" <<'PY'
+import os, subprocess, sys
+token = sys.argv[1]
+env = os.environ.copy()
+env["GIT_TERMINAL_PROMPT"] = "0"
+if token:
+    cmd = [
+        "git", "push",
+        f"https://x-access-token:{token}@github.com/alid67-git/MedyaAtlas.git",
+        "HEAD:main",
+    ]
+else:
+    cmd = ["git", "push", "origin", "HEAD:main"]
+try:
+    subprocess.check_call(cmd, env=env, timeout=45)
+except subprocess.TimeoutExpired:
+    print("GitHub Pages push timed out.")
+    raise SystemExit(1)
+except subprocess.CalledProcessError as exc:
+    raise SystemExit(exc.returncode or 1)
+PY
 }
 
 if [ "${ADHOC_PUBLISH_DRY_RUN:-}" = "1" ]; then
@@ -307,26 +341,22 @@ if [ "${ADHOC_PUBLISH_DRY_RUN:-}" = "1" ]; then
   git diff --cached --stat || true
   git show --stat --oneline HEAD || true
 else
+  uploaded=0
+  if [ "${ADHOC_PUBLISH_IN_PLACE:-}" != "1" ]; then
+    upload_for_pages
+    uploaded=1
+  fi
   if ! push_pages; then
     if [ "${ADHOC_PUBLISH_IN_PLACE:-}" = "1" ]; then
       echo "ERROR: Ad Hoc IPA could not be pushed to GitHub Pages."
       exit 1
     fi
-    echo "GitHub Pages push was rejected; uploading the IPA for the Pages publisher."
-    BIN="mediaatlas-adhoc-ota"
-    SHA=$(shasum -a 256 "$OUT/MediaAtlas.ipa" | awk '{print $1}')
-    BYTES=$(wc -c < "$OUT/MediaAtlas.ipa" | tr -d ' ')
-    printf '{"sha256":"%s","bytes":%s,"version":"%s","build":"%s"}\n' \
-      "$SHA" "$BYTES" "$VERSION" "$BUILD" > "$OUT/adhoc-meta.json"
-    curl -fsS -m 180 --data-binary @"$OUT/MediaAtlas.ipa" \
-      -H "filename: MediaAtlas.ipa" \
-      "https://filebin.net/${BIN}/MediaAtlas.ipa" >/tmp/filebin-ipa.json
-    curl -fsS -m 60 --data-binary @"$OUT/adhoc-meta.json" \
-      -H "filename: adhoc-meta.json" \
-      "https://filebin.net/${BIN}/adhoc-meta.json" >/tmp/filebin-meta.json
-    echo "Uploaded Ad Hoc IPA ${VERSION} (${BUILD}) for GitHub Pages publish."
-    echo "INSTALL PAGE: ${STABLE_PAGE}"
-    echo "Pages publish follows automatically after this upload."
+    if [ "$uploaded" != "1" ]; then
+      echo "GitHub Pages push was rejected; uploading the IPA for the Pages publisher."
+      upload_for_pages
+    else
+      echo "GitHub Pages push did not finish; the uploaded IPA will be published by GitHub Actions."
+    fi
   fi
 fi
 
