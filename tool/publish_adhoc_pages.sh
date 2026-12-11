@@ -214,6 +214,31 @@ print("VERSION", version, build)
 print("MANIFEST", manifest_name)
 PY
 
+upload_for_pages() {
+  local bin="mediaatlas-adhoc-ota"
+  local sha bytes
+  sha=$(shasum -a 256 "$OUT/MediaAtlas.ipa" | awk '{print $1}')
+  bytes=$(wc -c < "$OUT/MediaAtlas.ipa" | tr -d ' ')
+  printf '{"sha256":"%s","bytes":%s,"version":"%s","build":"%s"}\n' \
+    "$sha" "$bytes" "$VERSION" "$BUILD" > "$OUT/adhoc-meta.json"
+  echo "Uploading Ad Hoc IPA ${VERSION} (${BUILD}) before GitHub Pages publish."
+  curl -fsS -m 180 --data-binary @"$OUT/MediaAtlas.ipa" \
+    -H "filename: MediaAtlas.ipa" \
+    "https://filebin.net/${bin}/MediaAtlas.ipa" >/tmp/filebin-ipa.json
+  curl -fsS -m 60 --data-binary @"$OUT/adhoc-meta.json" \
+    -H "filename: adhoc-meta.json" \
+    "https://filebin.net/${bin}/adhoc-meta.json" >/tmp/filebin-meta.json
+  echo "Uploaded Ad Hoc IPA ${VERSION} (${BUILD}) for GitHub Pages publish."
+  echo "INSTALL PAGE: ${STABLE_PAGE}"
+  echo "Pages publish follows automatically after this upload."
+}
+
+# Upload before any git fetch or push. Those steps can stall without a write token,
+# and the IPA would never reach the Pages publisher.
+if [ "${ADHOC_PUBLISH_IN_PLACE:-}" != "1" ] && [ "${ADHOC_PUBLISH_DRY_RUN:-}" != "1" ]; then
+  upload_for_pages
+fi
+
 find_token() {
   local candidate
   for candidate in \
@@ -282,34 +307,33 @@ git config user.name "Codemagic Ad Hoc"
 if [ "${ADHOC_PUBLISH_IN_PLACE:-}" = "1" ]; then
   stage_pages_files
 else
-  git fetch origin main
-  git checkout -B adhoc-pages-publish origin/main
-  stage_pages_files
+  export GIT_TERMINAL_PROMPT=0
+  if ! python3 - <<'PY'
+import os, subprocess
+env = os.environ.copy()
+env["GIT_TERMINAL_PROMPT"] = "0"
+try:
+    subprocess.check_call(["git", "fetch", "origin", "main"], env=env, timeout=45)
+except Exception as exc:
+    print(f"git fetch did not finish: {exc}")
+    raise SystemExit(2)
+PY
+  then
+    echo "Git fetch did not finish; the uploaded IPA will be published by GitHub Actions."
+    SKIP_GIT_PUBLISH=1
+  else
+    git checkout -B adhoc-pages-publish origin/main
+    stage_pages_files
+  fi
 fi
 
-if git diff --cached --quiet; then
-  echo "No Pages asset changes to commit"
-else
-  git commit -m "chore(ios): publish Ad Hoc ${VERSION} (${BUILD}) to GitHub Pages [skip ci]"
+if [ "${SKIP_GIT_PUBLISH:-}" != "1" ]; then
+  if git diff --cached --quiet; then
+    echo "No Pages asset changes to commit"
+  else
+    git commit -m "chore(ios): publish Ad Hoc ${VERSION} (${BUILD}) to GitHub Pages [skip ci]"
+  fi
 fi
-
-upload_for_pages() {
-  local bin="mediaatlas-adhoc-ota"
-  local sha bytes
-  sha=$(shasum -a 256 "$OUT/MediaAtlas.ipa" | awk '{print $1}')
-  bytes=$(wc -c < "$OUT/MediaAtlas.ipa" | tr -d ' ')
-  printf '{"sha256":"%s","bytes":%s,"version":"%s","build":"%s"}\n' \
-    "$sha" "$bytes" "$VERSION" "$BUILD" > "$OUT/adhoc-meta.json"
-  curl -fsS -m 180 --data-binary @"$OUT/MediaAtlas.ipa" \
-    -H "filename: MediaAtlas.ipa" \
-    "https://filebin.net/${bin}/MediaAtlas.ipa" >/tmp/filebin-ipa.json
-  curl -fsS -m 60 --data-binary @"$OUT/adhoc-meta.json" \
-    -H "filename: adhoc-meta.json" \
-    "https://filebin.net/${bin}/adhoc-meta.json" >/tmp/filebin-meta.json
-  echo "Uploaded Ad Hoc IPA ${VERSION} (${BUILD}) for GitHub Pages publish."
-  echo "INSTALL PAGE: ${STABLE_PAGE}"
-  echo "Pages publish follows automatically after this upload."
-}
 
 push_pages() {
   export GIT_TERMINAL_PROMPT=0
@@ -340,23 +364,15 @@ if [ "${ADHOC_PUBLISH_DRY_RUN:-}" = "1" ]; then
   echo "Dry run: staged Pages files, skipped push."
   git diff --cached --stat || true
   git show --stat --oneline HEAD || true
+elif [ "${SKIP_GIT_PUBLISH:-}" = "1" ]; then
+  echo "Skipped GitHub Pages push after the IPA upload."
 else
-  uploaded=0
-  if [ "${ADHOC_PUBLISH_IN_PLACE:-}" != "1" ]; then
-    upload_for_pages
-    uploaded=1
-  fi
   if ! push_pages; then
     if [ "${ADHOC_PUBLISH_IN_PLACE:-}" = "1" ]; then
       echo "ERROR: Ad Hoc IPA could not be pushed to GitHub Pages."
       exit 1
     fi
-    if [ "$uploaded" != "1" ]; then
-      echo "GitHub Pages push was rejected; uploading the IPA for the Pages publisher."
-      upload_for_pages
-    else
-      echo "GitHub Pages push did not finish; the uploaded IPA will be published by GitHub Actions."
-    fi
+    echo "GitHub Pages push did not finish; the uploaded IPA will be published by GitHub Actions."
   fi
 fi
 
