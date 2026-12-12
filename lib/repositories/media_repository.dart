@@ -32,6 +32,9 @@ bool isPhoneAllSourceLabel(String label) =>
 bool isPhoneAllSourceId(String id) =>
     id == phoneSourceId || id == 'phone' || id.startsWith('phone_');
 
+bool isPhoneLibrarySourceId(String id) =>
+    isPhoneAllSourceId(id) || isPhoneAlbumSourceId(id);
+
 /// Bu cihazdaki kütüphane. Dosyalar **kopyalanmaz** — yalnızca indeks
 /// (ad, yol/blob, GPS, tarih). Önizleme baytları varsa yalnızca oturum belleğinde.
 class MediaRepository extends ChangeNotifier {
@@ -135,7 +138,7 @@ class MediaRepository extends ChangeNotifier {
     var changed = false;
     for (var i = 0; i < _items.length; i++) {
       final m = _items[i];
-      if (!isPhoneAllSourceId(m.sourceId)) continue;
+      if (!isPhoneLibrarySourceId(m.sourceId)) continue;
       if (m.kind == MediaKind.video && looksLikeGoproChapterName(m.name)) {
         _items[i] = m.copyWith(kind: MediaKind.gopro);
         _itemJsonCache.remove(m.id);
@@ -163,7 +166,9 @@ class MediaRepository extends ChangeNotifier {
       }
     }
     // phone/… yolu olan öğelerin kaynağı da telefona çekilsin.
+    // Albüm ve Fotoğraflar klasörü kaynakları ayrı kalır.
     for (final m in _items) {
+      if (isPhoneAlbumSourceId(m.sourceId)) continue;
       if (phoneAssetIdFromRelativePath(m.relativePath) != null) {
         phoneishIds.add(m.sourceId);
       }
@@ -215,6 +220,7 @@ class MediaRepository extends ChangeNotifier {
 
     for (var i = 0; i < _items.length; i++) {
       final m = _items[i];
+      if (isPhoneAlbumSourceId(m.sourceId)) continue;
       final assetId = phoneAssetIdFromRelativePath(m.relativePath);
       if (assetId == null && !phoneishIds.contains(m.sourceId)) continue;
       if (assetId == null) continue; // etiket kaynaklı ama phone yolu yok
@@ -237,9 +243,10 @@ class MediaRepository extends ChangeNotifier {
         nonPhone.add(m);
         continue;
       }
-      final prev = bestByAsset[pid];
+      final key = isPhoneAlbumSourceId(m.sourceId) ? '${m.sourceId}|$pid' : pid;
+      final prev = bestByAsset[key];
       if (prev == null) {
-        bestByAsset[pid] = m;
+        bestByAsset[key] = m;
         continue;
       }
       final preferNew = (!prev.hasLocation && m.hasLocation) ||
@@ -247,7 +254,7 @@ class MediaRepository extends ChangeNotifier {
               prev.hasLocation == m.hasLocation);
       if (preferNew) {
         _itemJsonCache.remove(prev.id);
-        bestByAsset[pid] = m;
+        bestByAsset[key] = m;
       } else {
         _itemJsonCache.remove(m.id);
       }
@@ -408,9 +415,31 @@ class MediaRepository extends ChangeNotifier {
     return changed;
   }
 
-  List<LibraryMedia> get visibleItems => _items
-      .where((m) => !unavailableSourceIds.contains(m.sourceId))
-      .toList();
+  List<LibraryMedia> get visibleItems {
+    final visible = _items
+        .where((m) => !unavailableSourceIds.contains(m.sourceId))
+        .toList();
+    final seen = <String, int>{};
+    final out = <LibraryMedia>[];
+    for (final m in visible) {
+      final pid = phoneAssetIdFromRelativePath(m.relativePath);
+      if (pid == null) {
+        out.add(m);
+        continue;
+      }
+      final prevIndex = seen[pid];
+      if (prevIndex == null) {
+        seen[pid] = out.length;
+        out.add(m);
+        continue;
+      }
+      final prev = out[prevIndex];
+      if (!prev.hasLocation && m.hasLocation) {
+        out[prevIndex] = m;
+      }
+    }
+    return out;
+  }
 
   List<LibraryMedia> get withLocation =>
       visibleItems.where((m) => m.hasLocation).toList();
@@ -621,7 +650,11 @@ class MediaRepository extends ChangeNotifier {
       if (item.id == id) return item;
       // Telefon: asset id aynıysa boyut/başlık fark etmez.
       if (phoneId != null && byPhone == null) {
-        if (phoneAssetIdFromRelativePath(item.relativePath) == phoneId) {
+        final sameCollection = !(isPhoneAlbumSourceId(sourceId) ||
+                isPhoneAlbumSourceId(item.sourceId)) ||
+            item.sourceId == sourceId;
+        if (sameCollection &&
+            phoneAssetIdFromRelativePath(item.relativePath) == phoneId) {
           byPhone = item;
         }
       }

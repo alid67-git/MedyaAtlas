@@ -11,6 +11,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:photo_manager/photo_manager.dart' hide LatLng;
 
 import 'folder_types.dart';
+
+export 'phone_library_ids.dart';
 import 'geo.dart';
 import 'local_fs.dart';
 import 'video_gps.dart';
@@ -108,6 +110,178 @@ Future<FolderPickResult> scanEntirePhoneMedia({
     knownAssetIds: knownAssetIds,
     needGpsAssetIds: needGpsAssetIds,
   );
+}
+
+/// iPhone Fotoğraflar albümü veya klasörü — listeden seçilir.
+class PhoneLibraryChoice {
+  const PhoneLibraryChoice({
+    required this.id,
+    required this.name,
+    required this.count,
+    required this.isFolder,
+  });
+
+  final String id;
+  final String name;
+  final int count;
+  final bool isFolder;
+}
+
+/// Kullanıcı albümleri, akıllı albümler ve tüm fotoğraflar.
+Future<List<PhoneLibraryChoice>> listPhoneAlbums() async {
+  await _ensurePhoneMediaPermission();
+  final paths = await PhotoManager.getAssetPathList(
+    type: RequestType.common,
+    hasAll: true,
+    onlyAll: false,
+    filterOption: _phoneFilter(),
+  );
+  final out = <PhoneLibraryChoice>[];
+  for (final path in paths) {
+    if (path.albumType != 1) continue;
+    final subtype = path.albumTypeEx?.darwin?.subtype;
+    if (subtype == PMDarwinAssetCollectionSubtype.smartAlbumAllHidden) {
+      continue;
+    }
+    var count = 0;
+    try {
+      count = await path.assetCountAsync;
+    } catch (_) {}
+    final name = path.name.trim().isEmpty ? 'Albüm' : path.name.trim();
+    out.add(
+      PhoneLibraryChoice(
+        id: path.id,
+        name: name,
+        count: count,
+        isFolder: false,
+      ),
+    );
+  }
+  out.sort((a, b) {
+    if (a.name == b.name) return b.count.compareTo(a.count);
+    return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+  });
+  return out;
+}
+
+/// Fotoğraflar uygulamasındaki klasörler; iç içe klasörler de listelenir.
+Future<List<PhoneLibraryChoice>> listPhonePhotoFolders() async {
+  await _ensurePhoneMediaPermission();
+  final all = await _allPhotosAlbum();
+  if (all == null) return const [];
+  final roots = await all.getSubPathList();
+  final out = <PhoneLibraryChoice>[];
+
+  Future<int> walk(AssetPathEntity path, String prefix) async {
+    if (path.albumType != 2) return 0;
+    final rawName = path.name.trim().isEmpty ? 'Klasör' : path.name.trim();
+    final name = prefix.isEmpty ? rawName : '$prefix / $rawName';
+    List<AssetPathEntity> children = const [];
+    try {
+      children = await path.getSubPathList();
+    } catch (_) {}
+    var albums = 0;
+    for (final child in children) {
+      if (child.albumType == 2) {
+        albums += await walk(child, name);
+      } else {
+        albums++;
+      }
+    }
+    out.add(
+      PhoneLibraryChoice(
+        id: path.id,
+        name: name,
+        count: albums,
+        isFolder: true,
+      ),
+    );
+    return albums;
+  }
+
+  for (final root in roots) {
+    await walk(root, '');
+  }
+  out.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  return out;
+}
+
+/// Seçilen albümün tamamını okur.
+Future<FolderPickResult> scanPhoneAlbum({
+  required String albumId,
+  String? albumName,
+  int maxAssets = 8000,
+  void Function(String status)? onProgress,
+  Set<String>? knownAssetIds,
+  Set<String>? needGpsAssetIds,
+}) async {
+  await _ensurePhoneMediaPermission();
+  final album = await _phoneAlbumById(albumId);
+  if (album == null) {
+    throw StateError('Albüm artık Fotoğraflar’da yok.');
+  }
+  final label = (albumName ?? album.name).trim();
+  return _scanAlbumAssets(
+    album,
+    folderName: label.isEmpty ? 'Albüm' : label,
+    maxAssets: maxAssets,
+    onProgress: onProgress,
+    knownAssetIds: knownAssetIds,
+    needGpsAssetIds: needGpsAssetIds,
+  );
+}
+
+/// Seçilen Fotoğraflar klasöründeki albümlerin ve alt klasörlerin tamamını okur.
+Future<FolderPickResult> scanPhonePhotoFolder({
+  required String folderId,
+  String? folderName,
+  int maxAssets = 8000,
+  void Function(String status)? onProgress,
+  Set<String>? knownAssetIds,
+  Set<String>? needGpsAssetIds,
+}) async {
+  await _ensurePhoneMediaPermission();
+  final folder = await _phonePhotoFolderById(folderId);
+  if (folder == null) {
+    throw StateError('Klasör artık Fotoğraflar’da yok.');
+  }
+  final label = (folderName ?? folder.name).trim();
+  final folderLabel = label.isEmpty ? 'Klasör' : label;
+  final items = <FolderMediaRef>[];
+  final seen = <String>{};
+
+  Future<void> collect(AssetPathEntity path) async {
+    if (items.length >= maxAssets) return;
+    if (path.albumType == 2) {
+      final children = await path.getSubPathList();
+      for (final child in children) {
+        if (items.length >= maxAssets) return;
+        await collect(child);
+      }
+      return;
+    }
+    final remain = maxAssets - items.length;
+    if (remain <= 0) return;
+    try {
+      final picked = await _scanAlbumAssets(
+        path,
+        folderName: folderLabel,
+        maxAssets: remain,
+        onProgress: onProgress,
+        knownAssetIds: knownAssetIds,
+        needGpsAssetIds: needGpsAssetIds,
+      );
+      for (final item in picked.items) {
+        if (items.length >= maxAssets) break;
+        final key = item.relativePath ?? item.name;
+        if (seen.add(key)) items.add(item);
+      }
+    } catch (_) {}
+  }
+
+  onProgress?.call('$folderLabel klasörü okunuyor…');
+  await collect(folder);
+  return FolderPickResult(folderName: folderLabel, items: items);
 }
 
 /// Favoriler albümünün tamamı (iOS Smart Album / Android isFavorite).
@@ -220,6 +394,53 @@ Future<bool> hasPhoneMediaAccessSilently() async {
   } catch (_) {
     return false;
   }
+}
+
+Future<AssetPathEntity?> _phoneAlbumById(String albumId) async {
+  try {
+    final album = await AssetPathEntity.fromId(
+      albumId,
+      albumType: 1,
+      filterOption: _phoneFilter(),
+    );
+    return album;
+  } catch (_) {}
+  final paths = await PhotoManager.getAssetPathList(
+    type: RequestType.common,
+    hasAll: true,
+    onlyAll: false,
+    filterOption: _phoneFilter(),
+  );
+  for (final path in paths) {
+    if (path.id == albumId && path.albumType == 1) return path;
+  }
+  return null;
+}
+
+Future<AssetPathEntity?> _phonePhotoFolderById(String folderId) async {
+  final all = await _allPhotosAlbum();
+  if (all == null) return null;
+  final roots = await all.getSubPathList();
+
+  Future<AssetPathEntity?> walk(AssetPathEntity path) async {
+    if (path.albumType != 2) return null;
+    if (path.id == folderId) return path;
+    List<AssetPathEntity> children = const [];
+    try {
+      children = await path.getSubPathList();
+    } catch (_) {}
+    for (final child in children) {
+      final found = await walk(child);
+      if (found != null) return found;
+    }
+    return null;
+  }
+
+  for (final root in roots) {
+    final found = await walk(root);
+    if (found != null) return found;
+  }
+  return null;
 }
 
 Future<AssetPathEntity?> _allPhotosAlbum() async {
