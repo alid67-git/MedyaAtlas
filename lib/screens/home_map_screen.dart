@@ -31,6 +31,7 @@ import '../services/folder_picker.dart';
 import '../services/geo.dart';
 import '../services/google_drive_media.dart';
 import '../services/host_platform.dart';
+import '../services/ios_background_work.dart';
 import '../services/ios_scoped_folder.dart';
 import '../services/local_fs.dart';
 import '../services/media_mime.dart';
@@ -61,6 +62,22 @@ bool get _isDesktop => hostIsDesktop;
 
 /// İz paneli: medya pinlerini nasıl göster.
 enum _TrackMediaFilter { all, onTracks, hidden }
+
+enum _PhoneScanKind { entire, album, folder }
+
+class _PendingPhoneScan {
+  const _PendingPhoneScan({
+    required this.kind,
+    this.id,
+    this.name,
+    this.sourceId,
+  });
+
+  final _PhoneScanKind kind;
+  final String? id;
+  final String? name;
+  final String? sourceId;
+}
 
 class HomeMapScreen extends StatefulWidget {
   const HomeMapScreen({super.key});
@@ -179,12 +196,23 @@ class _HomeMapScreenState extends State<HomeMapScreen>
     _mapClusters = _safeClusters(repo);
     _busy = true;
     _cancel = false;
+    // iOS: kısa süre başka uygulamaya geçince tarama dursun / öldürülmesin.
+    unawaited(IosBackgroundWork.begin(keepScreenOn: true));
   }
 
-  void _endBusy() {
+  void _endBusy({bool clearPhoneScan = true}) {
     _busy = false;
+    if (clearPhoneScan) {
+      _pendingPhoneScan = null;
+      _resumePhoneScanOnForeground = false;
+    }
+    unawaited(IosBackgroundWork.end());
     _mapClusters = _safeClusters(context.read<MediaRepository>());
   }
+
+  /// Arka planda kesilen telefon taraması — öne gelince kaldığı yerden.
+  var _resumePhoneScanOnForeground = false;
+  _PendingPhoneScan? _pendingPhoneScan;
 
   @override
   void initState() {
@@ -206,16 +234,56 @@ class _HomeMapScreenState extends State<HomeMapScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      if (_busy && _pendingPhoneScan != null) {
+        _resumePhoneScanOnForeground = true;
+        unawaited(IosBackgroundWork.begin());
+      }
+      return;
+    }
     if (state == AppLifecycleState.resumed && mounted) {
       context.read<MediaRepository>().refreshMountStates();
       // Her resume’da sürüm kontrolü YAPMA: güncelle / kurulum ekranından
       // dönünce eski süreç aynı «1.0.91» uyarısını defalarca açıyordu.
+      if (_resumePhoneScanOnForeground && !_busy && !_cancel) {
+        final pending = _pendingPhoneScan;
+        _resumePhoneScanOnForeground = false;
+        if (pending != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted || _busy) return;
+            setState(() => _status = 'Tarama kaldığı yerden sürüyor…');
+            unawaited(_continuePendingPhoneScan(pending));
+          });
+        }
+      }
+    }
+  }
+
+  Future<void> _continuePendingPhoneScan(_PendingPhoneScan pending) async {
+    switch (pending.kind) {
+      case _PhoneScanKind.entire:
+        await _importEntirePhone();
+      case _PhoneScanKind.album:
+        await _importPhoneAlbum(
+          albumId: pending.id,
+          albumName: pending.name,
+          sourceId: pending.sourceId,
+        );
+      case _PhoneScanKind.folder:
+        await _importPhonePhotoFolder(
+          folderId: pending.id,
+          folderName: pending.name,
+          sourceId: pending.sourceId,
+        );
     }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(IosBackgroundWork.end());
     _mountTimer?.cancel();
     _mapIdleTimer?.cancel();
     _trackHitNotifier.dispose();
@@ -402,6 +470,7 @@ class _HomeMapScreenState extends State<HomeMapScreen>
     }
     if (!await _ensureAndroidMediaAccess()) return;
     final repo = context.read<MediaRepository>();
+    _pendingPhoneScan = const _PendingPhoneScan(kind: _PhoneScanKind.entire);
     setState(() {
       _beginBusy();
       _status = 'Telefon taranıyor…';
@@ -550,6 +619,13 @@ class _HomeMapScreenState extends State<HomeMapScreen>
       id = choice.id;
       name = choice.name;
     }
+    final preferId = sourceId ?? phoneAlbumSourceId(id);
+    _pendingPhoneScan = _PendingPhoneScan(
+      kind: _PhoneScanKind.album,
+      id: id,
+      name: name,
+      sourceId: preferId,
+    );
     setState(() {
       _beginBusy();
       _status = '"${name ?? 'Albüm'}" okunuyor…';
@@ -559,7 +635,6 @@ class _HomeMapScreenState extends State<HomeMapScreen>
       final needGpsIds = <String>{};
       if (!mounted) return;
       final repo = context.read<MediaRepository>();
-      final preferId = sourceId ?? phoneAlbumSourceId(id);
       for (final m in repo.items) {
         if (m.sourceId != preferId) continue;
         final assetId = phoneAssetIdFromRelativePath(m.relativePath);
@@ -626,6 +701,13 @@ class _HomeMapScreenState extends State<HomeMapScreen>
       id = choice.id;
       name = choice.name;
     }
+    final preferId = sourceId ?? phonePhotoFolderSourceId(id);
+    _pendingPhoneScan = _PendingPhoneScan(
+      kind: _PhoneScanKind.folder,
+      id: id,
+      name: name,
+      sourceId: preferId,
+    );
     setState(() {
       _beginBusy();
       _status = '"${name ?? 'Klasör'}" okunuyor…';
@@ -635,7 +717,6 @@ class _HomeMapScreenState extends State<HomeMapScreen>
       final needGpsIds = <String>{};
       if (!mounted) return;
       final repo = context.read<MediaRepository>();
-      final preferId = sourceId ?? phonePhotoFolderSourceId(id);
       for (final m in repo.items) {
         if (m.sourceId != preferId) continue;
         final assetId = phoneAssetIdFromRelativePath(m.relativePath);
@@ -3842,7 +3923,7 @@ class _HomeMapScreenState extends State<HomeMapScreen>
                     setState(_closeMenus);
                     _importPhoneAlbum();
                   },
-            child: const Text('Albümler'),
+            child: const Text('Albüm seç'),
           ),
           FilledButton.tonal(
             onPressed: _busy
@@ -3851,7 +3932,7 @@ class _HomeMapScreenState extends State<HomeMapScreen>
                     setState(_closeMenus);
                     _importPhonePhotoFolder();
                   },
-            child: const Text('Fotoğraf klasörleri'),
+            child: const Text('Fotoğraf klasörü seç'),
           ),
         ],
       ] else if (kIsWeb) ...[
@@ -3909,10 +3990,14 @@ class _HomeMapScreenState extends State<HomeMapScreen>
               'Drive = drive.google.com dosyaları (Fotoğraflar değil). '
               'GPX: üstteki rota (İzler) ikonu.'
         : hostIsIOS
-        ? '«Tüm fotoğraflar» kütüphanenin tamamını okur. '
-              '«Albümler» tek bir albümü, «Fotoğraf klasörleri» yalnızca '
-              'Fotoğraflar uygulamasındaki klasörleri listeler. '
-              'Harici disk: «Klasör / disk». GPX: İzler menüsü.'
+        ? 'Üstteki klasör ikonu → Kaynaklar. '
+              '«Tüm fotoğraflar» = kütüphane tamamı. '
+              '«Albümler» = tek albüm. '
+              '«Fotoğraf klasörleri» = Fotoğraflar uygulamasındaki klasörler '
+              '(çoğu telefonda azdır). '
+              'Harici disk/DCIM: «Klasör / disk (Dosyalar)». '
+              'Uzun tarama: uygulamayı açık tut; kısa süre başka uygulamaya '
+              'geçsen de devam eder, uzun süre kapalı kalırsa dönünce sürer.'
         : (hostIsAppleWeb
               ? 'Harici disk: «Klasör / disk (Dosyalar)» — tüm disk kökünü değil '
                   'DCIM / GoPro / Camera alt klasörünü seçin (iOS 18.4+). '

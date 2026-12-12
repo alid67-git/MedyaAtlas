@@ -191,18 +191,23 @@ html = f"""<!DOCTYPE html>
 </html>
 """
 out.joinpath(page_name).write_text(html, encoding="utf-8")
+# Query cache-bust so Safari does not keep an old install-adhoc.html
+# that still redirects to a previous versioned page.
+target = f"{page_name}?v={version}-{build}"
 redirect = f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="refresh" content="0; url={page_name}" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta http-equiv="refresh" content="0; url={target}" />
   <title>MediaAtlas — Ad Hoc → {version}</title>
-  <script>location.replace("{page_name}");</script>
+  <script>location.replace("{target}");</script>
 </head>
 <body>
-  <p><a href="{page_name}">MediaAtlas {version} kurulumuna git</a></p>
+  <p><a href="{target}">MediaAtlas {version} kurulumuna git</a></p>
 </body>
 </html>
 """
