@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var scopedFolderURLs: [String: URL] = [:]
   private var folderPickerDelegate: FolderPickerDelegate?
+  private var backgroundTaskId: UIBackgroundTaskIdentifier = .invalid
 
   override func application(
     _ application: UIApplication,
@@ -37,6 +38,54 @@ import UniformTypeIdentifiers
         result(FlutterMethodNotImplemented)
       }
     }
+
+    let bgChannel = FlutterMethodChannel(
+      name: "mediaatlas/ios_background",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    bgChannel.setMethodCallHandler { [weak self] call, result in
+      guard let self else {
+        result(FlutterError(code: "gone", message: "AppDelegate released", details: nil))
+        return
+      }
+      switch call.method {
+      case "begin":
+        let args = call.arguments as? [String: Any]
+        let name = args?["name"] as? String
+        let keepScreenOn = args?["keepScreenOn"] as? Bool ?? true
+        result(
+          self.beginBackgroundWork(
+            name: name ?? "MediaAtlasScan",
+            keepScreenOn: keepScreenOn
+          )
+        )
+      case "end":
+        self.endBackgroundWork()
+        result(nil)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  /// Uzun foto tarama: uygulama kısa süre arka plandayken işe devam etsin.
+  private func beginBackgroundWork(name: String, keepScreenOn: Bool) -> Bool {
+    if keepScreenOn {
+      UIApplication.shared.isIdleTimerDisabled = true
+    }
+    if backgroundTaskId == .invalid {
+      backgroundTaskId = UIApplication.shared.beginBackgroundTask(withName: name) { [weak self] in
+        self?.endBackgroundWork()
+      }
+    }
+    return backgroundTaskId != .invalid
+  }
+
+  private func endBackgroundWork() {
+    UIApplication.shared.isIdleTimerDisabled = false
+    guard backgroundTaskId != .invalid else { return }
+    UIApplication.shared.endBackgroundTask(backgroundTaskId)
+    backgroundTaskId = .invalid
   }
 
   private func pickSecurityScopedFolder(result: @escaping FlutterResult) {

@@ -23,6 +23,15 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.118',
+    tr: 'iPhone: uzun tarama kısa süre arka planda sürer; uygulamaya dönünce '
+        'kaldığı yerden devam. Kaynaklar’da albüm/klasör seçimi netleştirildi.',
+    en: 'iPhone: long scans keep going briefly in the background and resume '
+        'on return. Clearer album/folder source buttons.',
+    de: 'iPhone: lange Scans laufen kurz im Hintergrund weiter und setzen '
+        'beim Zurückkehren fort. Klarere Alben-/Ordner-Buttons.',
+  ),
+  VersionHistoryEntry(
     version: '1.0.117',
     tr: 'iPhone: uygulama ikonu eski MedyaAtlas marka ikonuna döndü '
         '(Flutter varsayılanı kaldırıldı).',
