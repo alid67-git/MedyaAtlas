@@ -23,6 +23,15 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.115',
+    tr: 'iPhone: ters/yan HEIC fotoğraflar düzeltilir. Kaynaklar’da '
+        '«Tüm fotoğraflar»; Albümler listesinde de en üstte. Boş klasörler gizlenir.',
+    en: 'iPhone: fixes upside-down/sideways HEIC photos. Sources adds '
+        'All photos; empty Photos folders are hidden.',
+    de: 'iPhone: korrigiert verdrehte HEIC-Fotos. Quellen: Alle Fotos; '
+        'leere Fotoordner werden ausgeblendet.',
+  ),
+  VersionHistoryEntry(
     version: '1.0.114',
     tr: 'iPhone: Fotoğraflar albümleri ve klasörleri bütün olarak okunur. '
         'Kaynaklar → Albümler veya Fotoğraf klasörleri.',

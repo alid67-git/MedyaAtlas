@@ -5,6 +5,11 @@ import 'package:flutter/widgets.dart';
 
 import '../services/photo_orient.dart';
 
+/// iOS/macOS ImageIO `Image.file` içinde EXIF yönünü zaten uygular.
+/// Aynı dönüşü bir kez daha uygulamak ters / yan görüntüye yol açar.
+bool get _platformFileDecoderOrients =>
+    Platform.isIOS || Platform.isMacOS;
+
 Widget? photoFromPath(
   String? path, {
   BoxFit fit = BoxFit.contain,
@@ -13,6 +18,14 @@ Widget? photoFromPath(
   if (path == null || path.isEmpty) return null;
   final file = File(path);
   if (!file.existsSync()) return null;
+  if (_platformFileDecoderOrients) {
+    return Image.file(
+      file,
+      fit: fit,
+      gaplessPlayback: true,
+      cacheWidth: cacheWidth,
+    );
+  }
   return _OrientedFileImage(path: path, fit: fit, cacheWidth: cacheWidth);
 }
 

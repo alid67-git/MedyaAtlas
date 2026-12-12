@@ -147,7 +147,8 @@ Future<List<PhoneLibraryChoice>> listPhoneAlbums() async {
     try {
       count = await path.assetCountAsync;
     } catch (_) {}
-    final name = path.name.trim().isEmpty ? 'Albüm' : path.name.trim();
+    final rawName = path.name.trim().isEmpty ? 'Albüm' : path.name.trim();
+    final name = path.isAll ? 'Tüm fotoğraflar' : rawName;
     out.add(
       PhoneLibraryChoice(
         id: path.id,
@@ -158,6 +159,8 @@ Future<List<PhoneLibraryChoice>> listPhoneAlbums() async {
     );
   }
   out.sort((a, b) {
+    if (a.name == 'Tüm fotoğraflar') return -1;
+    if (b.name == 'Tüm fotoğraflar') return 1;
     if (a.name == b.name) return b.count.compareTo(a.count);
     return a.name.toLowerCase().compareTo(b.name.toLowerCase());
   });
@@ -188,14 +191,17 @@ Future<List<PhoneLibraryChoice>> listPhonePhotoFolders() async {
         albums++;
       }
     }
-    out.add(
-      PhoneLibraryChoice(
-        id: path.id,
-        name: name,
-        count: albums,
-        isFolder: true,
-      ),
-    );
+    // Boş klasörleri gösterme (ör. Withings · 0 albüm).
+    if (albums > 0) {
+      out.add(
+        PhoneLibraryChoice(
+          id: path.id,
+          name: name,
+          count: albums,
+          isFolder: true,
+        ),
+      );
+    }
     return albums;
   }
 
