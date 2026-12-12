@@ -26,6 +26,18 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- Atlas Hub (Safari) → native app deep link -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.medyaatlas.medyaatlas_mobile</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>medyaatlas</string>
+			</array>
+		</dict>
+	</array>
 	<!-- HTTPS dışında özel şifreleme yok → TestFlight export compliance / grup kilidi kalkar -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
