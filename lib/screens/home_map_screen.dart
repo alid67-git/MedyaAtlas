@@ -617,7 +617,9 @@ class _HomeMapScreenState extends State<HomeMapScreen>
       final choice = await _pickPhoneLibraryChoice(
         title: 'Fotoğraf klasörleri',
         load: listPhonePhotoFolders,
-        emptyText: 'Fotoğraflar’da klasör bulunamadı.',
+        emptyText:
+            'Fotoğraflar’da albüm içeren klasör yok. '
+            'Tüm kütüphane için «Tüm fotoğraflar» veya «Albümler» kullanın.',
         countLabel: 'albüm',
       );
       if (choice == null || !mounted) return;
@@ -3829,6 +3831,15 @@ class _HomeMapScreenState extends State<HomeMapScreen>
                 ? null
                 : () {
                     setState(_closeMenus);
+                    _importEntirePhone();
+                  },
+            child: const Text('Tüm fotoğraflar'),
+          ),
+          FilledButton.tonal(
+            onPressed: _busy
+                ? null
+                : () {
+                    setState(_closeMenus);
                     _importPhoneAlbum();
                   },
             child: const Text('Albümler'),
@@ -3898,10 +3909,10 @@ class _HomeMapScreenState extends State<HomeMapScreen>
               'Drive = drive.google.com dosyaları (Fotoğraflar değil). '
               'GPX: üstteki rota (İzler) ikonu.'
         : hostIsIOS
-        ? 'Harici disk: «Klasör / disk» ile DCIM/GoPro seçin; '
-              'olmazsa «MP4 / foto seç». «Albümler» bir albümün tamamını, '
-              '«Fotoğraf klasörleri» klasördeki albümlerin tamamını okur. '
-              'GPX klasörden veya İzler menüsünden.'
+        ? '«Tüm fotoğraflar» kütüphanenin tamamını okur. '
+              '«Albümler» tek bir albümü, «Fotoğraf klasörleri» yalnızca '
+              'Fotoğraflar uygulamasındaki klasörleri listeler. '
+              'Harici disk: «Klasör / disk». GPX: İzler menüsü.'
         : (hostIsAppleWeb
               ? 'Harici disk: «Klasör / disk (Dosyalar)» — tüm disk kökünü değil '
                   'DCIM / GoPro / Camera alt klasörünü seçin (iOS 18.4+). '
