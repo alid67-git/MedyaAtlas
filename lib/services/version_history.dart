@@ -23,6 +23,15 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.117',
+    tr: 'iPhone: uygulama ikonu eski MedyaAtlas marka ikonuna döndü '
+        '(Flutter varsayılanı kaldırıldı).',
+    en: 'iPhone: restores the MedyaAtlas brand app icon '
+        '(replaces the default Flutter logo).',
+    de: 'iPhone: stellt das MedyaAtlas-Marken-App-Symbol wieder her '
+        '(ersetzt das Flutter-Standardlogo).',
+  ),
+  VersionHistoryEntry(
     version: '1.0.115',
     tr: 'iPhone: ters/yan HEIC fotoğraflar düzeltilir. Kaynaklar’da '
         '«Tüm fotoğraflar»; Albümler listesinde de en üstte. Boş klasörler gizlenir.',
