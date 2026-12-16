@@ -13,7 +13,11 @@ Dağıtım: GitHub **Releases** (APK / Windows zip). Web derlemesi: `flutter bui
 
 Dosya adında ve indirme URL’sinde sürüm numarası yok; her release aynı isimle (`android-latest` / `windows-latest`) üzerine yazılır.
 
-## iPhone (Ad Hoc, TestFlight dışı)
+## iPhone (TestFlight)
+
+Codemagic’te **iOS TestFlight** işini başlatın (main). Derleme App Store Connect’teki son yapı numarasından büyük bir numara kullanır ve IPA’yı TestFlight’a yollar. İş bitince e-posta gelir; iPhone’da TestFlight uygulamasından MediaAtlas’ı yükleyin.
+
+## iPhone (Ad Hoc, doğrudan Safari)
 
 Codemagic workflow **iOS Ad Hoc Install** bitince IPA doğrudan GitHub Pages’e yazılır.
 Depoya yazma anahtarı yoksa IPA yüklenir ve GitHub Actions onu Pages’e koyar.

@@ -23,6 +23,15 @@ class VersionHistoryEntry {
 
 const versionHistory = <VersionHistoryEntry>[
   VersionHistoryEntry(
+    version: '1.0.119',
+    tr: 'iPhone TestFlight yeniden açık: Codemagic «iOS TestFlight» '
+        'App Store Connect’teki son yapıdan büyük numara ile yükler.',
+    en: 'iPhone TestFlight is on again: Codemagic «iOS TestFlight» uploads '
+        'a build number higher than the last one on App Store Connect.',
+    de: 'iPhone TestFlight ist wieder aktiv: Codemagic «iOS TestFlight» '
+        'lädt eine höhere Build-Nummer als die letzte in App Store Connect.',
+  ),
+  VersionHistoryEntry(
     version: '1.0.118',
     tr: 'iPhone: uzun tarama kısa süre arka planda sürer; uygulamaya dönünce '
         'kaldığı yerden devam. Kaynaklar’da albüm/klasör seçimi netleştirildi.',
