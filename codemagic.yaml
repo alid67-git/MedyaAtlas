@@ -40,9 +40,30 @@ workflows:
       - name: Install CocoaPods
         script: |
           cd ios && pod install
+      - name: Next TestFlight build number
+        script: |
+          set -euo pipefail
+          # Apple rejects a build number that is not higher than the last
+          # one already on App Store Connect (DayAtlas ile aynı).
+          LATEST=$(app-store-connect get-latest-build-number "$BUNDLE_ID" || echo 0)
+          LATEST=${LATEST:-0}
+          case "$LATEST" in
+            ''|*[!0-9]*) LATEST=0 ;;
+          esac
+          PUBSPEC_BUILD=$(grep '^version:' pubspec.yaml | head -1 | sed 's/.*+//;s/[^0-9]//g')
+          PUBSPEC_BUILD=${PUBSPEC_BUILD:-0}
+          if [ "$PUBSPEC_BUILD" -gt "$LATEST" ]; then
+            BUILD_NUMBER=$PUBSPEC_BUILD
+          else
+            BUILD_NUMBER=$((LATEST + 1))
+          fi
+          echo "App Store Connect latest build: $LATEST"
+          echo "Using TestFlight build number: $BUILD_NUMBER"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
       - name: Build App Store IPA
         script: |
           flutter build ipa --release \
+            --build-number="$BUILD_NUMBER" \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
@@ -52,6 +73,12 @@ workflows:
         auth: integration
         submit_to_testflight: true
         submit_to_app_store: false
+      email:
+        recipients:
+          - alid67@gmail.com
+        notify:
+          success: true
+          failure: true
 
   # TestFlight kurulumu "uygulama kullanılamıyor" derse: DayAtlas ile aynı Ad Hoc yol.
   # iPhone UDID kayıtlı olmalı. Kurulum: Safari → install-adhoc.html
