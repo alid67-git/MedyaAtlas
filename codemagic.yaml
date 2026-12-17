@@ -206,9 +206,21 @@ workflows:
           import plistlib, sys, zipfile
           ipa, expected = sys.argv[1], sys.argv[2]
           with zipfile.ZipFile(ipa) as z:
-              name = next(n for n in z.namelist() if n.endswith(".app/Info.plist") and "/Payload/" in n)
-              info = plistlib.loads(z.read(name))
+              names = z.namelist()
+              # Zip entries are "Payload/Runner.app/Info.plist" (no leading slash).
+              apps = [
+                  n for n in names
+                  if n.endswith(".app/Info.plist")
+                  and "Payload/" in n
+                  and "/Frameworks/" not in n
+                  and "/PlugIns/" not in n
+              ]
+              if not apps:
+                  seen = [n for n in names if n.endswith("Info.plist")][:20]
+                  raise SystemExit("FATAL: no app Info.plist in IPA. Seen: " + ", ".join(seen))
+              info = plistlib.loads(z.read(apps[0]))
           got = str(info.get("CFBundleVersion"))
+          print("Info.plist", apps[0])
           print("CFBundleShortVersionString", info.get("CFBundleShortVersionString"))
           print("CFBundleVersion", got)
           if got != expected:
