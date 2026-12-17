@@ -33,38 +33,188 @@ workflows:
         script: keychain add-certificates
       - name: Set up code signing on Xcode project
         script: xcode-project use-profiles
-      - name: Get Flutter packages
-        script: |
-          flutter pub get
-          flutter build ios --config-only --release
-      - name: Install CocoaPods
-        script: |
-          cd ios && pod install
+      # Apple keeps a build number even when the upload then fails
+      # ("attribute with a value that has already been used").
+      # get-latest-build-number wants the numeric Apple ID, not the bundle id,
+      # and its log line is not a build number. Always reserve max+1.
       - name: Next TestFlight build number
         script: |
           set -euo pipefail
-          # Apple rejects a build number that is not higher than the last
-          # one already on App Store Connect (DayAtlas ile aynı).
-          LATEST=$(app-store-connect get-latest-build-number "$BUNDLE_ID" || echo 0)
-          LATEST=${LATEST:-0}
-          case "$LATEST" in
-            ''|*[!0-9]*) LATEST=0 ;;
-          esac
-          PUBSPEC_BUILD=$(grep '^version:' pubspec.yaml | head -1 | sed 's/.*+//;s/[^0-9]//g')
-          PUBSPEC_BUILD=${PUBSPEC_BUILD:-0}
-          if [ "$PUBSPEC_BUILD" -gt "$LATEST" ]; then
-            BUILD_NUMBER=$PUBSPEC_BUILD
+          python3 <<'PY'
+          import pathlib, re
+          text = pathlib.Path("pubspec.yaml").read_text()
+          match = re.search(r"^version:\s*(\S+)", text, re.M)
+          if not match:
+              raise SystemExit("pubspec version missing")
+          name, _, build = match.group(1).partition("+")
+          if not build.isdigit():
+              build = "0"
+          pathlib.Path("/tmp/tf_build_name").write_text(name)
+          pathlib.Path("/tmp/tf_pubspec_build").write_text(build)
+          print(f"pubspec {name}+{build}")
+          PY
+
+          APPLE_ID=""
+          if app-store-connect apps list -s --log-stream stderr \
+            --bundle-id-identifier "$BUNDLE_ID" \
+            --strict-match-identifier \
+            --json > /tmp/asc-apps.json; then
+            APPLE_ID=$(python3 - "$BUNDLE_ID" <<'PY'
+          import json, sys
+          want = sys.argv[1]
+          data = json.load(open("/tmp/asc-apps.json"))
+          items = data if isinstance(data, list) else data.get("data", [])
+          chosen = ""
+          for item in items:
+              if not isinstance(item, dict):
+                  continue
+              attrs = item.get("attributes") or {}
+              if attrs.get("bundleId") == want:
+                  chosen = str(item.get("id") or "")
+                  break
+          if not chosen and len(items) == 1 and isinstance(items[0], dict):
+              chosen = str(items[0].get("id") or "")
+          print(chosen)
+          PY
+          ) || true
           else
-            BUILD_NUMBER=$((LATEST + 1))
+            echo "apps list failed"
+            cat /tmp/asc-apps.json || true
           fi
-          echo "App Store Connect latest build: $LATEST"
+          if [ -z "$APPLE_ID" ]; then
+            APPLE_ID="${APP_STORE_APPLE_ID:-6843322854}"
+            echo "Using fallback Apple ID $APPLE_ID"
+          else
+            echo "Apple ID $APPLE_ID"
+          fi
+
+          LATEST=0
+          if RAW=$(app-store-connect get-latest-build-number -s --log-stream stderr --platform IOS "$APPLE_ID" 2>/tmp/asc-latest.err); then
+            echo "get-latest: [$RAW]"
+            LATEST=$(python3 -c 'import sys; raw=sys.argv[1].strip().splitlines(); last=raw[-1].strip() if raw else "0"; print(last if last.isdigit() else "0")' "$RAW")
+          else
+            echo "get-latest failed"
+            cat /tmp/asc-latest.err || true
+          fi
+
+          LIST_MAX=0
+          if app-store-connect builds list -s --log-stream stderr --json \
+            --app-id "$APPLE_ID" --platform IOS > /tmp/asc-builds.json; then
+            LIST_MAX=$(python3 <<'PY'
+          import json, sys
+          data = json.load(open("/tmp/asc-builds.json"))
+          items = data if isinstance(data, list) else data.get("data", [])
+          best = 0
+          for item in items:
+              if not isinstance(item, dict):
+                  continue
+              version = str((item.get("attributes") or {}).get("version") or "")
+              head = version.split(".")[0]
+              if head.isdigit():
+                  best = max(best, int(head))
+          print(best)
+          print(f"build records seen: {len(items)} max: {best}", file=sys.stderr)
+          PY
+          ) || LIST_MAX=0
+          else
+            echo "builds list failed"
+            cat /tmp/asc-builds.json || true
+          fi
+
+          PUBSPEC_BUILD=$(cat /tmp/tf_pubspec_build)
+          MAX=$PUBSPEC_BUILD
+          for n in "$LATEST" "$LIST_MAX"; do
+            case "$n" in
+              ''|*[!0-9]*) n=0 ;;
+            esac
+            if [ "$n" -gt "$MAX" ]; then
+              MAX=$n
+            fi
+          done
+          BUILD_NUMBER=$((MAX + 1))
+          echo "App Store Connect latest=$LATEST list_max=$LIST_MAX pubspec=$PUBSPEC_BUILD"
           echo "Using TestFlight build number: $BUILD_NUMBER"
-          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
+          printf '%s' "$BUILD_NUMBER" > /tmp/tf_build_number
+          if [ -n "${CM_ENV:-}" ]; then
+            echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
+            echo "BUILD_NAME=$(cat /tmp/tf_build_name)" >> "$CM_ENV"
+          fi
+
+          python3 - "pubspec.yaml" "$(cat /tmp/tf_build_name)" "$BUILD_NUMBER" <<'PY'
+          import pathlib, re, sys
+          path, name, number = sys.argv[1:]
+          file = pathlib.Path(path)
+          text = file.read_text()
+          updated, count = re.subn(r"^version:\s*\S+", f"version: {name}+{number}", text, count=1, flags=re.M)
+          if count != 1:
+              raise SystemExit("pubspec version line missing")
+          file.write_text(updated)
+          print(f"local pubspec -> {name}+{number}")
+          PY
+
+          TOKEN="${GH_PAT:-${GITHUB_TOKEN:-${CM_GITHUB_ACCESS_TOKEN:-}}}"
+          if [ -z "$TOKEN" ]; then
+            echo "WARNING: GH_PAT yok. Numara main'e yazılamadı; aynı kırmızı hatada işi bir kez daha başlatın."
+          else
+            RESERVE=$(mktemp -d)
+            if git clone --quiet --depth 1 "https://x-access-token:${TOKEN}@github.com/alid67-git/MedyaAtlas.git" "$RESERVE"; then
+              python3 - "$RESERVE/pubspec.yaml" "$(cat /tmp/tf_build_name)" "$BUILD_NUMBER" <<'PY'
+          import pathlib, re, sys
+          path, name, number = sys.argv[1:]
+          file = pathlib.Path(path)
+          text = file.read_text()
+          updated, count = re.subn(r"^version:\s*\S+", f"version: {name}+{number}", text, count=1, flags=re.M)
+          if count != 1:
+              raise SystemExit("pubspec version line missing")
+          file.write_text(updated)
+          PY
+              git -C "$RESERVE" config user.email "codemagic-bot@medyaatlas.app"
+              git -C "$RESERVE" config user.name "Codemagic TestFlight"
+              git -C "$RESERVE" add pubspec.yaml
+              if git -C "$RESERVE" diff --cached --quiet; then
+                echo "Build number already on main"
+              else
+                git -C "$RESERVE" commit -m "chore(ios): reserve TestFlight build ${BUILD_NUMBER} [skip ci]"
+                git -C "$RESERVE" push origin HEAD:main && echo "Reserved build $BUILD_NUMBER on main" \
+                  || echo "WARNING: could not reserve build number on main"
+              fi
+            else
+              echo "WARNING: could not clone main to reserve the build number"
+            fi
+          fi
+
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+          flutter build ios --config-only --release \
+            --build-name="$(cat /tmp/tf_build_name)" \
+            --build-number="$(cat /tmp/tf_build_number)"
+      - name: Install CocoaPods
+        script: |
+          cd ios && pod install
       - name: Build App Store IPA
         script: |
           flutter build ipa --release \
-            --build-number="$BUILD_NUMBER" \
+            --build-name="$(cat /tmp/tf_build_name)" \
+            --build-number="$(cat /tmp/tf_build_number)" \
             --export-options-plist=/Users/builder/export_options.plist
+      - name: Verify IPA build number
+        script: |
+          set -euo pipefail
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          python3 - "$IPA" "$(cat /tmp/tf_build_number)" <<'PY'
+          import plistlib, sys, zipfile
+          ipa, expected = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(ipa) as z:
+              name = next(n for n in z.namelist() if n.endswith(".app/Info.plist") and "/Payload/" in n)
+              info = plistlib.loads(z.read(name))
+          got = str(info.get("CFBundleVersion"))
+          print("CFBundleShortVersionString", info.get("CFBundleShortVersionString"))
+          print("CFBundleVersion", got)
+          if got != expected:
+              raise SystemExit(f"FATAL: IPA build {got} != reserved {expected}")
+          print("OK: IPA build number is", got)
+          PY
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
